@@ -1,0 +1,105 @@
+# ==============================================================================
+# MULE-X / AML Mule Detection — Git Ignore Rules
+# ==============================================================================
+
+# --- Raw Datasets & Archives (Multi-GB, never commit) ---
+/MULE_X_COMPLETE_DATA/
+/data/
+/archive (1)/
+*.parquet
+*.feather
+*.arrow
+*.h5
+*.hdf5
+*.npy
+*.npz
+*.csv.gz
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.rar
+
+# --- Feature Caches, Model Weights, Outputs & Submissions ---
+/features/
+/submissions/
+/output/
+/catboost_info/
+/models/*
+!/models/model_registry.json
+*.pkl
+*.pickle
+*.joblib
+*.cbm
+*.ubj
+*.pt
+*.pth
+*.onnx
+*.safetensors
+*.bin
+
+# --- Local Databases & DuckDB ---
+*.db
+*.sqlite
+*.sqlite3
+*.duckdb
+*.duckdb.wal
+*.duckdb.tmp
+
+# --- Python Environments, Bytecode & Test Caches ---
+.venv/
+.venv*/
+venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# --- Frontend / Node.js ---
+node_modules/
+frontend/dist/
+frontend/dist-ssr/
+frontend/screenshots/
+*.tsbuildinfo
+*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# --- Secrets & Environment Files ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# --- Logs, Scratch & Temporary Files ---
+logs/
+*.log
+*.tmp
+*.bak
+*.swp
+scratch_pilot_data.json
+
+# --- OS & IDE Artifacts ---
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.code-workspace

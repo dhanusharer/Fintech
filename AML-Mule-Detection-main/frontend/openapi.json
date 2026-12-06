@@ -1,0 +1,4575 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "MULE-X Intelligence Workbench",
+    "description": "Evidence-first temporal and relational mule-account intelligence workbench.\n\nServes verified account profiles, risk scoring, explainable AML indicators, temporal timelines, and Cytoscape-compatible bipartite networks.",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "System Health"
+        ],
+        "summary": "Health Check",
+        "description": "Verify system and serving data health.",
+        "operationId": "health_check_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health/live": {
+      "get": {
+        "tags": [
+          "System Health"
+        ],
+        "summary": "Liveness Probe",
+        "description": "Check if the application process is running.",
+        "operationId": "liveness_check_health_live_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health/ready": {
+      "get": {
+        "tags": [
+          "System Health"
+        ],
+        "summary": "Readiness Probe",
+        "description": "Verify serving data readiness.",
+        "operationId": "readiness_check_health_ready_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/accounts": {
+      "get": {
+        "tags": [
+          "Accounts & Triage"
+        ],
+        "summary": "Get Paginated Account Triage Queue",
+        "description": "List and filter accounts by risk tier, status, split, or search query with sorting.",
+        "operationId": "list_accounts_api_v1_accounts_get",
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Search account ID prefix or substring",
+              "title": "Query"
+            },
+            "description": "Search account ID prefix or substring"
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Alias for query",
+              "title": "Search"
+            },
+            "description": "Alias for query"
+          },
+          {
+            "name": "risk_tier",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Filter by risk tier: CRITICAL, HIGH, MEDIUM, LOW",
+              "title": "Risk Tier"
+            },
+            "description": "Filter by risk tier: CRITICAL, HIGH, MEDIUM, LOW"
+          },
+          {
+            "name": "account_status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Filter by status: active, frozen",
+              "title": "Account Status"
+            },
+            "description": "Filter by status: active, frozen"
+          },
+          {
+            "name": "split",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Filter by partition: test, train",
+              "title": "Split"
+            },
+            "description": "Filter by partition: test, train"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Page index (1-based)",
+              "default": 1,
+              "title": "Page"
+            },
+            "description": "Page index (1-based)"
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "description": "Items per page (max 100)",
+              "default": 25,
+              "title": "Page Size"
+            },
+            "description": "Items per page (max 100)"
+          },
+          {
+            "name": "sort_by",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Sort field: risk_score, avg_balance, account_age_days",
+              "default": "risk_score",
+              "title": "Sort By"
+            },
+            "description": "Sort field: risk_score, avg_balance, account_age_days"
+          },
+          {
+            "name": "sort_desc",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Sort descending if true",
+              "default": true,
+              "title": "Sort Desc"
+            },
+            "description": "Sort descending if true"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedResponse_AccountSummary_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/accounts/{account_id}": {
+      "get": {
+        "tags": [
+          "Accounts & Triage"
+        ],
+        "summary": "Get 360-Degree Account Dossier",
+        "description": "Retrieve full account and customer profile with centralized PII masking.",
+        "operationId": "get_account_dossier_api_v1_accounts__account_id__get",
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Account Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountDossier"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/accounts/{account_id}/observability": {
+      "get": {
+        "tags": [
+          "Accounts & Triage"
+        ],
+        "summary": "Get Relationship & Field Observability Profile",
+        "description": "Quantify dataset-observed counterparty resolution, transaction endpoint mix, and field coverage with explicit denominators.",
+        "operationId": "get_account_observability_api_v1_accounts__account_id__observability_get",
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Account Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountObservabilityProfile"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/accounts/{account_id}/evidence-manifest": {
+      "get": {
+        "tags": [
+          "Accounts & Triage"
+        ],
+        "summary": "Get Structured Evidence Assertion Manifest",
+        "description": "Retrieve typed evidence assertions separating observed facts, derived indicators, model inferences, and data gaps.",
+        "operationId": "get_account_evidence_manifest_api_v1_accounts__account_id__evidence_manifest_get",
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Account Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EvidenceManifestResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/accounts/{account_id}/verification-actions": {
+      "get": {
+        "tags": [
+          "Accounts & Triage"
+        ],
+        "summary": "Get Deterministic Next Verification Actions",
+        "description": "Retrieve deterministic verification steps mapped directly from identified data gaps and unobservable attributes.",
+        "operationId": "get_account_verification_actions_api_v1_accounts__account_id__verification_actions_get",
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Account Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VerificationRecommendationResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/accounts/{account_id}/sensitivity-runs": {
+      "post": {
+        "tags": [
+          "Accounts & Triage"
+        ],
+        "summary": "Execute Controlled Missingness Sensitivity Run",
+        "description": "Run controlled random and degree-biased edge masking scenarios to evaluate rank and recommendation stability under simulated missingness.",
+        "operationId": "run_account_sensitivity_api_v1_accounts__account_id__sensitivity_runs_post",
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Account Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/SensitivityRunRequest"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Request"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SensitivityRunResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Accounts & Triage"
+        ],
+        "summary": "Get Default Controlled Sensitivity Profile",
+        "description": "Retrieve default controlled edge masking scenarios (5%, 10%, 20%, 40%) under fixed seeds.",
+        "operationId": "get_account_sensitivity_api_v1_accounts__account_id__sensitivity_runs_get",
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Account Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SensitivityRunResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/accounts/{account_id}/sensitivity-runs/{run_id}": {
+      "get": {
+        "tags": [
+          "Accounts & Triage"
+        ],
+        "summary": "Get Specific Cached Sensitivity Run",
+        "description": "Retrieve the exact results and statistical summary of a previously executed sensitivity run by run_id.",
+        "operationId": "get_cached_sensitivity_run_api_v1_accounts__account_id__sensitivity_runs__run_id__get",
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Account Id"
+            }
+          },
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Run Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SensitivityRunResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/accounts/{account_id}/replay-manifest": {
+      "get": {
+        "tags": [
+          "Accounts & Triage"
+        ],
+        "summary": "Get Decision Replay Manifest",
+        "description": "Retrieve immutable dataset snapshot, model, feature, and policy versions with input/output SHA-256 hashes for point-in-time assessment replay.",
+        "operationId": "get_account_replay_manifest_api_v1_accounts__account_id__replay_manifest_get",
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Account Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReplayManifestResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/accounts/{account_id}/motifs": {
+      "get": {
+        "tags": [
+          "Accounts & Triage"
+        ],
+        "summary": "Get Account Temporal Motif Analysis",
+        "description": "Retrieve deterministic temporal motif instances, grouped episodes, rule evaluation statuses, and partition/history coverage with bounded offset/limit pagination.",
+        "operationId": "get_account_motifs_api_v1_accounts__account_id__motifs_get",
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Account Id"
+            }
+          },
+          {
+            "name": "max_events",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 500000,
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Optional cap on scanned transaction events; sets coverage_status=PARTIAL if truncation occurs.",
+              "title": "Max Events"
+            },
+            "description": "Optional cap on scanned transaction events; sets coverage_status=PARTIAL if truncation occurs."
+          },
+          {
+            "name": "motifs_offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Zero-based offset into deterministically sorted motif instances.",
+              "default": 0,
+              "title": "Motifs Offset"
+            },
+            "description": "Zero-based offset into deterministically sorted motif instances."
+          },
+          {
+            "name": "motifs_limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "description": "Maximum motif instances returned per page (1..100).",
+              "default": 25,
+              "title": "Motifs Limit"
+            },
+            "description": "Maximum motif instances returned per page (1..100)."
+          },
+          {
+            "name": "episodes_offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Zero-based offset into deterministically sorted grouped episodes.",
+              "default": 0,
+              "title": "Episodes Offset"
+            },
+            "description": "Zero-based offset into deterministically sorted grouped episodes."
+          },
+          {
+            "name": "episodes_limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "description": "Maximum grouped episodes returned per page (1..100).",
+              "default": 25,
+              "title": "Episodes Limit"
+            },
+            "description": "Maximum grouped episodes returned per page (1..100)."
+          },
+          {
+            "name": "motif_type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/MotifType"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Optional MotifType filter applied to returned motifs and episodes.",
+              "title": "Motif Type"
+            },
+            "description": "Optional MotifType filter applied to returned motifs and episodes."
+          },
+          {
+            "name": "deduplicate_transaction_refs",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "When true, removes duplicate transaction IDs and omits episode supporting_transaction_ids already present in linked motifs of the same response slice.",
+              "default": false,
+              "title": "Deduplicate Transaction Refs"
+            },
+            "description": "When true, removes duplicate transaction IDs and omits episode supporting_transaction_ids already present in linked motifs of the same response slice."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountMotifAnalysisResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/accounts/{account_id}/motif-summary": {
+      "get": {
+        "tags": [
+          "Accounts & Triage"
+        ],
+        "summary": "Get Account Temporal Motif Summary",
+        "description": "Retrieve lightweight counts, rule statuses, and history coverage for temporal motifs on an account.",
+        "operationId": "get_account_motif_summary_api_v1_accounts__account_id__motif_summary_get",
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Account Id"
+            }
+          },
+          {
+            "name": "max_events",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 500000,
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Optional cap on scanned transaction events; sets coverage_status=PARTIAL if truncation occurs.",
+              "title": "Max Events"
+            },
+            "description": "Optional cap on scanned transaction events; sets coverage_status=PARTIAL if truncation occurs."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountMotifSummaryResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/accounts/{account_id}/risk": {
+      "get": {
+        "tags": [
+          "Risk Assessment"
+        ],
+        "summary": "Get Account Risk Assessment",
+        "description": "Retrieve model score, risk tier, policy metadata, and top explanatory factors.",
+        "operationId": "get_account_risk_api_v1_accounts__account_id__risk_get",
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Account Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RiskAssessment"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/accounts/{account_id}/evidence": {
+      "get": {
+        "tags": [
+          "Evidence & Indicators"
+        ],
+        "summary": "Get Investigative Evidence Report",
+        "description": "Retrieve verifiable AML indicators (structuring, pass-through, dormancy) with provenance.",
+        "operationId": "get_account_evidence_api_v1_accounts__account_id__evidence_get",
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Account Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EvidenceReport"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/accounts/{account_id}/timeline": {
+      "get": {
+        "tags": [
+          "Temporal Timelines"
+        ],
+        "summary": "Get Account Transaction Timeline",
+        "description": "Retrieve daily or weekly credit/debit aggregates and proposed candidate anomaly windows.",
+        "operationId": "get_account_timeline_api_v1_accounts__account_id__timeline_get",
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Account Id"
+            }
+          },
+          {
+            "name": "frequency",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Aggregation granularity: daily or weekly",
+              "default": "daily",
+              "title": "Frequency"
+            },
+            "description": "Aggregation granularity: daily or weekly"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TimelineResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/accounts/{account_id}/network": {
+      "get": {
+        "tags": [
+          "Network Intelligence"
+        ],
+        "summary": "Get Bounded Account-Counterparty Graph",
+        "description": "Retrieve 1-hop Cytoscape.js network payload with external counterparty nodes and fund flows.",
+        "operationId": "get_account_network_api_v1_accounts__account_id__network_get",
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Account Id"
+            }
+          },
+          {
+            "name": "max_counterparties",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 50,
+              "minimum": 1,
+              "description": "Max counterparty nodes to return",
+              "default": 30,
+              "title": "Max Counterparties"
+            },
+            "description": "Max counterparty nodes to return"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CytoscapeGraphResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/model-metrics": {
+      "get": {
+        "tags": [
+          "Model Performance"
+        ],
+        "summary": "Get Published Model Benchmarks",
+        "description": "Retrieve verified validation metrics and ensemble weights dynamically from model_registry.json without inventing fallback scores.",
+        "operationId": "get_model_metrics_api_v1_model_metrics_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModelMetricsResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AccountDossier": {
+        "properties": {
+          "account_id": {
+            "type": "string",
+            "title": "Account Id",
+            "description": "Unique account identifier"
+          },
+          "account_status": {
+            "type": "string",
+            "title": "Account Status",
+            "description": "active or frozen"
+          },
+          "product_family": {
+            "type": "string",
+            "title": "Product Family",
+            "description": "S, K, O"
+          },
+          "product_code": {
+            "type": "integer",
+            "title": "Product Code",
+            "description": "Product classification code"
+          },
+          "scheme_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scheme Code",
+            "description": "Scheme code (PMJDY, APY, REGULAR)"
+          },
+          "account_opening_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Account Opening Date",
+            "description": "Opening date"
+          },
+          "account_age_days": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Account Age Days",
+            "description": "Age of account in days"
+          },
+          "kyc_compliant": {
+            "type": "boolean",
+            "title": "Kyc Compliant",
+            "description": "Whether account is KYC compliant"
+          },
+          "last_kyc_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Kyc Date",
+            "description": "Date of last KYC review"
+          },
+          "last_mobile_update_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Mobile Update Date",
+            "description": "Date of last mobile update"
+          },
+          "days_since_mobile_update": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Days Since Mobile Update",
+            "description": "Days since contact number changed"
+          },
+          "freeze_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Freeze Date",
+            "description": "Date frozen (if applicable)"
+          },
+          "unfreeze_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unfreeze Date",
+            "description": "Date unfrozen (if applicable)"
+          },
+          "avg_balance": {
+            "type": "number",
+            "title": "Avg Balance",
+            "description": "Average balance"
+          },
+          "monthly_avg_balance": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Monthly Avg Balance",
+            "description": "Monthly average balance"
+          },
+          "customer": {
+            "$ref": "#/components/schemas/CustomerProfile",
+            "description": "Linked customer profile with masked PII"
+          },
+          "branch": {
+            "$ref": "#/components/schemas/BranchInfo",
+            "description": "Servicing branch metadata"
+          }
+        },
+        "type": "object",
+        "required": [
+          "account_id",
+          "account_status",
+          "product_family",
+          "product_code",
+          "kyc_compliant",
+          "avg_balance",
+          "customer",
+          "branch"
+        ],
+        "title": "AccountDossier",
+        "description": "Full 360-degree account and customer dossier for case review."
+      },
+      "AccountMotifAnalysisResponse": {
+        "properties": {
+          "account_id": {
+            "type": "string",
+            "title": "Account Id"
+          },
+          "rule_catalogue_version": {
+            "type": "string",
+            "title": "Rule Catalogue Version"
+          },
+          "episode_grouping_rule_version": {
+            "type": "string",
+            "title": "Episode Grouping Rule Version",
+            "default": "episode_v1.0"
+          },
+          "observation_cutoff": {
+            "type": "string",
+            "title": "Observation Cutoff"
+          },
+          "direction_semantics_verified": {
+            "type": "boolean",
+            "title": "Direction Semantics Verified"
+          },
+          "coverage_status": {
+            "$ref": "#/components/schemas/CoverageStatus",
+            "default": "COMPLETE"
+          },
+          "partitions_examined": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Partitions Examined"
+          },
+          "raw_events_scanned": {
+            "type": "integer",
+            "title": "Raw Events Scanned",
+            "default": 0
+          },
+          "valid_events_retained": {
+            "type": "integer",
+            "title": "Valid Events Retained",
+            "default": 0
+          },
+          "excluded_events": {
+            "type": "integer",
+            "title": "Excluded Events",
+            "default": 0
+          },
+          "negative_postings_isolated": {
+            "type": "integer",
+            "title": "Negative Postings Isolated",
+            "default": 0
+          },
+          "duplicate_ids_removed": {
+            "type": "integer",
+            "title": "Duplicate Ids Removed",
+            "default": 0
+          },
+          "history_truncated": {
+            "type": "boolean",
+            "title": "History Truncated",
+            "default": false
+          },
+          "history_coverage": {
+            "$ref": "#/components/schemas/HistoryCoverageReport"
+          },
+          "total_motifs": {
+            "type": "integer",
+            "title": "Total Motifs",
+            "default": 0
+          },
+          "total_episodes": {
+            "type": "integer",
+            "title": "Total Episodes",
+            "default": 0
+          },
+          "motif_type_filter": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MotifType"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional MotifType filter applied to returned motifs and episodes."
+          },
+          "filtered_total_motifs": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Filtered Total Motifs",
+            "description": "Exact total motif instances matching the active filter (equals total_motifs when unfiltered).",
+            "default": 0
+          },
+          "filtered_total_episodes": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Filtered Total Episodes",
+            "description": "Exact total grouped episodes matching the active filter (equals total_episodes when unfiltered).",
+            "default": 0
+          },
+          "motifs_pagination": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OffsetPaginationMeta"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Offset/limit pagination metadata for the returned motifs slice."
+          },
+          "episodes_pagination": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OffsetPaginationMeta"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Offset/limit pagination metadata for the returned episodes slice."
+          },
+          "transaction_refs_deduplicated": {
+            "type": "boolean",
+            "title": "Transaction Refs Deduplicated",
+            "description": "True when duplicate intra-list refs and episode supporting_transaction_ids recoverable via supporting_motif_ids in returned motifs were omitted.",
+            "default": false
+          },
+          "transaction_refs": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Transaction Refs",
+            "description": "Optional sorted unique transaction ID lookup list; null when refs are resolved directly via returned motifs and episode supporting_transaction_ids."
+          },
+          "motifs_by_type": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Motifs By Type"
+          },
+          "episodes_by_type": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Episodes By Type"
+          },
+          "motifs": {
+            "items": {
+              "$ref": "#/components/schemas/MotifInstanceResponse"
+            },
+            "type": "array",
+            "title": "Motifs"
+          },
+          "episodes": {
+            "items": {
+              "$ref": "#/components/schemas/MotifEpisode"
+            },
+            "type": "array",
+            "title": "Episodes"
+          },
+          "rule_statuses": {
+            "items": {
+              "$ref": "#/components/schemas/MotifRuleEvaluation"
+            },
+            "type": "array",
+            "title": "Rule Statuses"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Limitations"
+          },
+          "disclaimer": {
+            "type": "string",
+            "title": "Disclaimer",
+            "default": "Temporal motifs are derived behavioural indicators, not proof of financial crime. Rule execution does not establish criminal intent or trace ownership of funds."
+          },
+          "generated_at": {
+            "type": "string",
+            "title": "Generated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "account_id",
+          "rule_catalogue_version",
+          "observation_cutoff",
+          "direction_semantics_verified",
+          "history_coverage",
+          "generated_at"
+        ],
+        "title": "AccountMotifAnalysisResponse",
+        "description": "Full account-level temporal motif, episode, rule-status, and coverage response."
+      },
+      "AccountMotifSummaryResponse": {
+        "properties": {
+          "account_id": {
+            "type": "string",
+            "title": "Account Id"
+          },
+          "rule_catalogue_version": {
+            "type": "string",
+            "title": "Rule Catalogue Version"
+          },
+          "episode_grouping_rule_version": {
+            "type": "string",
+            "title": "Episode Grouping Rule Version",
+            "default": "episode_v1.0"
+          },
+          "observation_cutoff": {
+            "type": "string",
+            "title": "Observation Cutoff"
+          },
+          "direction_semantics_verified": {
+            "type": "boolean",
+            "title": "Direction Semantics Verified"
+          },
+          "coverage_status": {
+            "$ref": "#/components/schemas/CoverageStatus",
+            "default": "COMPLETE"
+          },
+          "partitions_examined_count": {
+            "type": "integer",
+            "title": "Partitions Examined Count",
+            "default": 0
+          },
+          "partitions_examined": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Partitions Examined"
+          },
+          "raw_events_scanned": {
+            "type": "integer",
+            "title": "Raw Events Scanned",
+            "default": 0
+          },
+          "valid_events_retained": {
+            "type": "integer",
+            "title": "Valid Events Retained",
+            "default": 0
+          },
+          "excluded_events": {
+            "type": "integer",
+            "title": "Excluded Events",
+            "default": 0
+          },
+          "negative_postings_isolated": {
+            "type": "integer",
+            "title": "Negative Postings Isolated",
+            "default": 0
+          },
+          "duplicate_ids_removed": {
+            "type": "integer",
+            "title": "Duplicate Ids Removed",
+            "default": 0
+          },
+          "history_truncated": {
+            "type": "boolean",
+            "title": "History Truncated",
+            "default": false
+          },
+          "observed_span_days": {
+            "type": "integer",
+            "title": "Observed Span Days",
+            "default": 0
+          },
+          "earliest_observed_ts": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Earliest Observed Ts"
+          },
+          "latest_observed_ts": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latest Observed Ts"
+          },
+          "left_censored": {
+            "type": "boolean",
+            "title": "Left Censored",
+            "default": false
+          },
+          "total_motifs": {
+            "type": "integer",
+            "title": "Total Motifs",
+            "default": 0
+          },
+          "total_episodes": {
+            "type": "integer",
+            "title": "Total Episodes",
+            "default": 0
+          },
+          "motifs_by_type": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Motifs By Type"
+          },
+          "episodes_by_type": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Episodes By Type"
+          },
+          "rule_statuses": {
+            "items": {
+              "$ref": "#/components/schemas/MotifRuleEvaluation"
+            },
+            "type": "array",
+            "title": "Rule Statuses"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Limitations"
+          },
+          "disclaimer": {
+            "type": "string",
+            "title": "Disclaimer",
+            "default": "Temporal motifs are derived behavioural indicators, not proof of financial crime. Rule execution does not establish criminal intent or trace ownership of funds."
+          },
+          "generated_at": {
+            "type": "string",
+            "title": "Generated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "account_id",
+          "rule_catalogue_version",
+          "observation_cutoff",
+          "direction_semantics_verified",
+          "generated_at"
+        ],
+        "title": "AccountMotifSummaryResponse",
+        "description": "Lightweight summary response for account-level temporal motif counts and coverage."
+      },
+      "AccountObservabilityProfile": {
+        "properties": {
+          "account_id": {
+            "type": "string",
+            "title": "Account Id"
+          },
+          "counterparty_resolution": {
+            "$ref": "#/components/schemas/CounterpartyResolutionBreakdown"
+          },
+          "transaction_weighted_mix": {
+            "$ref": "#/components/schemas/TransactionWeightedEndpointMix"
+          },
+          "field_coverage": {
+            "$ref": "#/components/schemas/FieldCoverageProfile"
+          },
+          "temporal_coverage": {
+            "$ref": "#/components/schemas/TemporalCoverageProfile"
+          },
+          "evidence_source_reference_rate": {
+            "type": "number",
+            "title": "Evidence Source Reference Rate",
+            "description": "Percentage of factual evidence assertions possessing resolvable source file/table references"
+          },
+          "dataset_snapshot": {
+            "type": "string",
+            "title": "Dataset Snapshot",
+            "description": "Frozen dataset snapshot",
+            "default": "RBIH_NFPC_PHASE2_20250630"
+          },
+          "observability_caveat": {
+            "type": "string",
+            "title": "Observability Caveat",
+            "default": "Observability metrics quantify relationship and field resolution within this single-institution dataset extract only. They do not establish the completeness of the real-world financial network. External counterparty downstream transactions are not observable in this dataset."
+          }
+        },
+        "type": "object",
+        "required": [
+          "account_id",
+          "counterparty_resolution",
+          "transaction_weighted_mix",
+          "field_coverage",
+          "temporal_coverage",
+          "evidence_source_reference_rate"
+        ],
+        "title": "AccountObservabilityProfile",
+        "description": "Full dataset relationship and field observability profile for an account."
+      },
+      "AccountSummary": {
+        "properties": {
+          "account_id": {
+            "type": "string",
+            "title": "Account Id",
+            "description": "Unique account identifier (ACCT_######)"
+          },
+          "account_status": {
+            "type": "string",
+            "title": "Account Status",
+            "description": "Account status (active, frozen)"
+          },
+          "product_family": {
+            "type": "string",
+            "title": "Product Family",
+            "description": "Product family (S=Savings, K, O=Overdraft)"
+          },
+          "scheme_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scheme Code",
+            "description": "Government or retail scheme (PMJDY, REGULAR)"
+          },
+          "avg_balance": {
+            "type": "number",
+            "title": "Avg Balance",
+            "description": "Reported average ledger balance"
+          },
+          "risk_score": {
+            "type": "number",
+            "title": "Risk Score",
+            "description": "Model predicted mule score (0.0 to 1.0)"
+          },
+          "risk_tier": {
+            "type": "string",
+            "title": "Risk Tier",
+            "description": "Assigned risk tier (CRITICAL, HIGH, MEDIUM, LOW)"
+          },
+          "top_indicator": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Top Indicator",
+            "description": "Primary investigative indicator tag"
+          },
+          "opening_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Opening Date",
+            "description": "ISO account opening date"
+          }
+        },
+        "type": "object",
+        "required": [
+          "account_id",
+          "account_status",
+          "product_family",
+          "avg_balance",
+          "risk_score",
+          "risk_tier"
+        ],
+        "title": "AccountSummary",
+        "description": "Compact summary of an account for triage queue listings."
+      },
+      "AnomalyCandidateWindow": {
+        "properties": {
+          "start_date": {
+            "type": "string",
+            "title": "Start Date",
+            "description": "ISO start timestamp of burst interval"
+          },
+          "end_date": {
+            "type": "string",
+            "title": "End Date",
+            "description": "ISO end timestamp of burst interval"
+          },
+          "duration_days": {
+            "type": "integer",
+            "title": "Duration Days",
+            "description": "Window span in days"
+          },
+          "window_type": {
+            "type": "string",
+            "title": "Window Type",
+            "description": "Type classification: anomaly_candidate (heuristic) or ground_truth_verified",
+            "default": "anomaly_candidate"
+          },
+          "detection_method": {
+            "type": "string",
+            "title": "Detection Method",
+            "description": "Algorithm used: rolling_transaction_density, changepoint_pelt",
+            "default": "rolling_transaction_density"
+          },
+          "ground_truth_verified": {
+            "type": "boolean",
+            "title": "Ground Truth Verified",
+            "description": "Strictly false unless verified by external official evaluation label",
+            "default": false
+          },
+          "confidence_score": {
+            "type": "number",
+            "title": "Confidence Score",
+            "description": "Burst density concentration metric in [0.0, 1.0]"
+          },
+          "burst_transaction_count": {
+            "type": "integer",
+            "title": "Burst Transaction Count",
+            "description": "Transactions falling inside this window"
+          },
+          "burst_volume": {
+            "type": "number",
+            "title": "Burst Volume",
+            "description": "Total turnover volume inside this window"
+          }
+        },
+        "type": "object",
+        "required": [
+          "start_date",
+          "end_date",
+          "duration_days",
+          "confidence_score",
+          "burst_transaction_count",
+          "burst_volume"
+        ],
+        "title": "AnomalyCandidateWindow",
+        "description": "Candidate temporal interval proposed for suspicious activity review."
+      },
+      "AssertionType": {
+        "type": "string",
+        "enum": [
+          "OBSERVED_FACT",
+          "DERIVED_INDICATOR",
+          "MODEL_INFERENCE",
+          "UNKNOWN",
+          "DATA_GAP"
+        ],
+        "title": "AssertionType"
+      },
+      "BranchInfo": {
+        "properties": {
+          "branch_code": {
+            "type": "integer",
+            "title": "Branch Code",
+            "description": "Branch identifier code"
+          },
+          "branch_city": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Branch City",
+            "description": "Branch city"
+          },
+          "branch_state": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Branch State",
+            "description": "Branch state"
+          },
+          "branch_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Branch Type",
+            "description": "urban, semi-urban, rural"
+          },
+          "branch_turnover": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Branch Turnover",
+            "description": "Annual branch turnover metric"
+          }
+        },
+        "type": "object",
+        "required": [
+          "branch_code"
+        ],
+        "title": "BranchInfo",
+        "description": "Branch details associated with the account."
+      },
+      "CounterpartyResolutionBreakdown": {
+        "properties": {
+          "total_distinct_counterparties": {
+            "type": "integer",
+            "title": "Total Distinct Counterparties",
+            "description": "Denominator: total distinct counterparties observed"
+          },
+          "verified_internal_count": {
+            "type": "integer",
+            "title": "Verified Internal Count",
+            "description": "Counterparties verified in accounts.parquet dimension"
+          },
+          "verified_internal_share": {
+            "type": "number",
+            "title": "Verified Internal Share",
+            "description": "Percentage of counterparties resolving to verified internal accounts"
+          },
+          "unresolved_account_count": {
+            "type": "integer",
+            "title": "Unresolved Account Count",
+            "description": "Account-formatted (ACCT_*) counterparties absent from accounts.parquet"
+          },
+          "unresolved_account_share": {
+            "type": "number",
+            "title": "Unresolved Account Share",
+            "description": "Percentage of counterparties with unresolved account-formatted IDs"
+          },
+          "domestic_external_count": {
+            "type": "integer",
+            "title": "Domestic External Count",
+            "description": "Standard domestic external endpoints (CP_*)"
+          },
+          "domestic_external_share": {
+            "type": "number",
+            "title": "Domestic External Share",
+            "description": "Percentage of domestic external endpoints"
+          },
+          "foreign_count": {
+            "type": "integer",
+            "title": "Foreign Count",
+            "description": "Foreign endpoints (CP_FOREIGN_*)"
+          },
+          "foreign_share": {
+            "type": "number",
+            "title": "Foreign Share",
+            "description": "Percentage of foreign endpoints"
+          },
+          "account_formatted_match_rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Account Formatted Match Rate",
+            "description": "Percentage of account-formatted IDs that matched accounts dimension: verified / (verified + unresolved); null when denominator is zero"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total_distinct_counterparties",
+          "verified_internal_count",
+          "verified_internal_share",
+          "unresolved_account_count",
+          "unresolved_account_share",
+          "domestic_external_count",
+          "domestic_external_share",
+          "foreign_count",
+          "foreign_share"
+        ],
+        "title": "CounterpartyResolutionBreakdown",
+        "description": "Counts and percentages of distinct counterparty identifiers by endpoint class."
+      },
+      "CoverageStatus": {
+        "type": "string",
+        "enum": [
+          "COMPLETE",
+          "PARTIAL"
+        ],
+        "title": "CoverageStatus"
+      },
+      "CustomerProfile": {
+        "properties": {
+          "customer_id": {
+            "type": "string",
+            "title": "Customer Id",
+            "description": "Unique customer identifier"
+          },
+          "customer_age": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Customer Age",
+            "description": "Derived customer age in years"
+          },
+          "relationship_years": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Relationship Years",
+            "description": "Years since banking relationship started"
+          },
+          "masked_name": {
+            "type": "string",
+            "title": "Masked Name",
+            "description": "Privacy-masked customer name"
+          },
+          "gender": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gender",
+            "description": "Customer gender (M/F)"
+          },
+          "masked_phone": {
+            "type": "string",
+            "title": "Masked Phone",
+            "description": "Masked contact phone number"
+          },
+          "masked_address": {
+            "type": "string",
+            "title": "Masked Address",
+            "description": "Masked residential location"
+          },
+          "pan_available": {
+            "type": "boolean",
+            "title": "Pan Available",
+            "description": "PAN document on file",
+            "default": false
+          },
+          "aadhaar_available": {
+            "type": "boolean",
+            "title": "Aadhaar Available",
+            "description": "Aadhaar document on file",
+            "default": false
+          },
+          "digital_footprint_score": {
+            "type": "integer",
+            "title": "Digital Footprint Score",
+            "description": "Count of digital channels registered",
+            "default": 0
+          }
+        },
+        "type": "object",
+        "required": [
+          "customer_id",
+          "masked_name",
+          "masked_phone",
+          "masked_address"
+        ],
+        "title": "CustomerProfile",
+        "description": "Customer profile details with compliance masking."
+      },
+      "CytoscapeGraphResponse": {
+        "properties": {
+          "seed_account_id": {
+            "type": "string",
+            "title": "Seed Account Id",
+            "description": "Investigated account ID"
+          },
+          "node_count": {
+            "type": "integer",
+            "title": "Node Count",
+            "description": "Total nodes in bounded subgraph"
+          },
+          "edge_count": {
+            "type": "integer",
+            "title": "Edge Count",
+            "description": "Total edges in bounded subgraph"
+          },
+          "elements": {
+            "additionalProperties": {
+              "items": {},
+              "type": "array"
+            },
+            "type": "object",
+            "title": "Elements",
+            "description": "Cytoscape elements dictionary containing 'nodes' and 'edges'"
+          },
+          "graph_semantics": {
+            "type": "string",
+            "title": "Graph Semantics",
+            "description": "Heterogeneous typed node representation: verified ACCOUNT, UNRESOLVED_ACCOUNT_ENDPOINT, EXTERNAL_COUNTERPARTY, FOREIGN_COUNTERPARTY",
+            "default": "heterogeneous_typed_bipartite_network"
+          },
+          "fund_tracing_limitations": {
+            "type": "string",
+            "title": "Fund Tracing Limitations",
+            "description": "Explicit limitation on network graph interpretation",
+            "default": "Multi-hop fund tracing is strictly bounded: downstream transactions for external counterparties (CP_*) are unobservable in the bank ledger."
+          }
+        },
+        "type": "object",
+        "required": [
+          "seed_account_id",
+          "node_count",
+          "edge_count",
+          "elements"
+        ],
+        "title": "CytoscapeGraphResponse",
+        "description": "Bounded, Cytoscape.js-ready graph representation."
+      },
+      "DetectionStatus": {
+        "type": "string",
+        "enum": [
+          "DETECTED",
+          "NOT_DETECTED",
+          "INSUFFICIENT_HISTORY",
+          "UNSUPPORTED",
+          "DISABLED"
+        ],
+        "title": "DetectionStatus"
+      },
+      "EvidenceAssertion": {
+        "properties": {
+          "assertion_id": {
+            "type": "string",
+            "title": "Assertion Id",
+            "description": "Unique assertion identifier"
+          },
+          "account_id": {
+            "type": "string",
+            "title": "Account Id",
+            "description": "Target account identifier"
+          },
+          "assertion_type": {
+            "$ref": "#/components/schemas/AssertionType",
+            "description": "Epistemic status of the assertion"
+          },
+          "claim_code": {
+            "type": "string",
+            "title": "Claim Code",
+            "description": "Controlled versioned vocabulary code"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title",
+            "description": "Human-readable summary of the claim"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description",
+            "description": "Detailed description of what is claimed"
+          },
+          "value": {
+            "title": "Value",
+            "description": "Observed, derived, or inferred value"
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unit",
+            "description": "Unit of measurement (e.g. INR, days, ratio)"
+          },
+          "observation_window": {
+            "type": "string",
+            "title": "Observation Window",
+            "description": "Time window covered by the assertion"
+          },
+          "observation_cutoff": {
+            "type": "string",
+            "title": "Observation Cutoff",
+            "description": "Point-in-time temporal ceiling",
+            "default": "2025-06-30T23:59:59Z"
+          },
+          "source_dataset": {
+            "type": "string",
+            "title": "Source Dataset",
+            "description": "Dataset extraction namespace",
+            "default": "RBIH_NFPC_Phase2_Frozen"
+          },
+          "source_table": {
+            "type": "string",
+            "title": "Source Table",
+            "description": "Primary source parquet table or partition"
+          },
+          "source_record_id": {
+            "type": "string",
+            "title": "Source Record Id",
+            "description": "Exact primary key or transaction ID"
+          },
+          "source_refs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Source Refs",
+            "description": "Direct source file/table/record references"
+          },
+          "transformation_id": {
+            "type": "string",
+            "title": "Transformation Id",
+            "description": "Rule, query, or model artifact version"
+          },
+          "rule_version": {
+            "type": "string",
+            "title": "Rule Version",
+            "description": "Rule specification version",
+            "default": "1.0.0"
+          },
+          "identity_resolution_status": {
+            "$ref": "#/components/schemas/IdentityResolutionStatus",
+            "description": "Counterparty identity resolution status",
+            "default": "NOT_APPLICABLE"
+          },
+          "limitations": {
+            "type": "string",
+            "title": "Limitations",
+            "description": "Explicit statement of what CANNOT be inferred from this assertion"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At",
+            "description": "Timestamp when assertion was generated"
+          },
+          "snapshot_id": {
+            "type": "string",
+            "title": "Snapshot Id",
+            "description": "Dataset frozen snapshot identifier",
+            "default": "RBIH_NFPC_PHASE2_20250630"
+          }
+        },
+        "type": "object",
+        "required": [
+          "assertion_id",
+          "account_id",
+          "assertion_type",
+          "claim_code",
+          "title",
+          "description",
+          "value",
+          "observation_window",
+          "source_table",
+          "source_record_id",
+          "transformation_id",
+          "limitations",
+          "created_at"
+        ],
+        "title": "EvidenceAssertion",
+        "description": "A typed, verifiable claim grounded in source data with explicit epistemic status."
+      },
+      "EvidenceManifestResponse": {
+        "properties": {
+          "account_id": {
+            "type": "string",
+            "title": "Account Id"
+          },
+          "total_assertions": {
+            "type": "integer",
+            "title": "Total Assertions"
+          },
+          "observed_facts_count": {
+            "type": "integer",
+            "title": "Observed Facts Count"
+          },
+          "derived_indicators_count": {
+            "type": "integer",
+            "title": "Derived Indicators Count"
+          },
+          "model_inferences_count": {
+            "type": "integer",
+            "title": "Model Inferences Count"
+          },
+          "unknowns_count": {
+            "type": "integer",
+            "title": "Unknowns Count"
+          },
+          "data_gaps_count": {
+            "type": "integer",
+            "title": "Data Gaps Count"
+          },
+          "assertions": {
+            "items": {
+              "$ref": "#/components/schemas/EvidenceAssertion"
+            },
+            "type": "array",
+            "title": "Assertions"
+          },
+          "quality_profile": {
+            "$ref": "#/components/schemas/EvidenceQualityProfile",
+            "description": "Separately reported dimensions of evidentiary completeness and traceability"
+          },
+          "disclaimer": {
+            "type": "string",
+            "title": "Disclaimer",
+            "default": "Factual assertions are traced to source ledger records. Model inferences and heuristics reflect statistical ranking signals and do not constitute legal proof of financial crime."
+          }
+        },
+        "type": "object",
+        "required": [
+          "account_id",
+          "total_assertions",
+          "observed_facts_count",
+          "derived_indicators_count",
+          "model_inferences_count",
+          "unknowns_count",
+          "data_gaps_count",
+          "assertions",
+          "quality_profile"
+        ],
+        "title": "EvidenceManifestResponse",
+        "description": "Complete evidence assertion manifest for an account investigation."
+      },
+      "EvidenceQualityProfile": {
+        "properties": {
+          "source_traceability_rate": {
+            "type": "number",
+            "title": "Source Traceability Rate",
+            "description": "Share of evidence assertions with resolvable source references (0.0 to 100.0%)"
+          },
+          "identifier_resolution_rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Identifier Resolution Rate",
+            "description": "Extract account-formatted counterparty match rate (0.0 to 100.0%), or null when zero ACCT_* counterparties are present"
+          },
+          "temporal_coverage_span_days": {
+            "type": "integer",
+            "title": "Temporal Coverage Span Days",
+            "description": "Observed transaction time span in days"
+          },
+          "required_fields_availability_pct": {
+            "type": "number",
+            "title": "Required Fields Availability Pct",
+            "description": "Percentage of mandatory compliance and profile fields populated"
+          },
+          "transformation_reproducible": {
+            "type": "boolean",
+            "title": "Transformation Reproducible",
+            "description": "True if all derived indicators can be deterministically recomputed from raw records",
+            "default": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "source_traceability_rate",
+          "temporal_coverage_span_days",
+          "required_fields_availability_pct"
+        ],
+        "title": "EvidenceQualityProfile",
+        "description": "Transparent evidence-quality profile reporting separate quality dimensions."
+      },
+      "EvidenceReport": {
+        "properties": {
+          "account_id": {
+            "type": "string",
+            "title": "Account Id",
+            "description": "Unique account identifier"
+          },
+          "total_indicators_flagged": {
+            "type": "integer",
+            "title": "Total Indicators Flagged",
+            "description": "Count of triggered investigative indicators"
+          },
+          "primary_typology": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Primary Typology",
+            "description": "Dominant AML pattern observed"
+          },
+          "indicators": {
+            "items": {
+              "$ref": "#/components/schemas/InvestigativeIndicator"
+            },
+            "type": "array",
+            "title": "Indicators",
+            "description": "Detailed list of triggered investigative indicators"
+          },
+          "is_model_explanation_only": {
+            "type": "boolean",
+            "title": "Is Model Explanation Only",
+            "description": "Always false; indicators represent observed evidence, not model attribution",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "account_id",
+          "total_indicators_flagged"
+        ],
+        "title": "EvidenceReport",
+        "description": "Complete evidence package for an account case review."
+      },
+      "ExplanatoryFactor": {
+        "properties": {
+          "factor_name": {
+            "type": "string",
+            "title": "Factor Name",
+            "description": "Name of the feature or metric"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category",
+            "description": "Dormancy, Velocity, Structuring, Network, KYC"
+          },
+          "observed_value": {
+            "type": "number",
+            "title": "Observed Value",
+            "description": "Empirical value observed in account history"
+          },
+          "impact_direction": {
+            "type": "string",
+            "title": "Impact Direction",
+            "description": "HIGH_RISK, ELEVATED, or NEUTRAL"
+          },
+          "summary": {
+            "type": "string",
+            "title": "Summary",
+            "description": "Contextual explanation of this factor's significance"
+          }
+        },
+        "type": "object",
+        "required": [
+          "factor_name",
+          "category",
+          "observed_value",
+          "impact_direction",
+          "summary"
+        ],
+        "title": "ExplanatoryFactor",
+        "description": "A behavioral or profile factor contributing to the risk score."
+      },
+      "FieldCoverageProfile": {
+        "properties": {
+          "pan_available": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pan Available",
+            "description": "PAN availability from account dimension (null when unrecorded; never inferred false)"
+          },
+          "aadhaar_available": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Aadhaar Available",
+            "description": "Aadhaar availability from account dimension (null when unrecorded; never inferred false)"
+          },
+          "mobile_update_date_available": {
+            "type": "boolean",
+            "title": "Mobile Update Date Available"
+          },
+          "freeze_history_available": {
+            "type": "boolean",
+            "title": "Freeze History Available"
+          },
+          "counterparty_id_null_rate": {
+            "type": "number",
+            "title": "Counterparty Id Null Rate",
+            "description": "Null rate of counterparty_id in transactions",
+            "default": 0.0
+          },
+          "transaction_enrichment_coverage": {
+            "type": "number",
+            "title": "Transaction Enrichment Coverage",
+            "description": "Join coverage of channel and mcc_code fields",
+            "default": 1.0
+          }
+        },
+        "type": "object",
+        "required": [
+          "mobile_update_date_available",
+          "freeze_history_available"
+        ],
+        "title": "FieldCoverageProfile",
+        "description": "Presence and nullness rates of critical investigative attributes."
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "description": "'ok', 'degraded', or 'unhealthy'"
+          },
+          "app_name": {
+            "type": "string",
+            "title": "App Name",
+            "description": "Service name"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version",
+            "description": "Service version"
+          },
+          "environment": {
+            "type": "string",
+            "title": "Environment",
+            "description": "Runtime environment"
+          },
+          "serving_data_ready": {
+            "type": "boolean",
+            "title": "Serving Data Ready",
+            "description": "Whether analytical store is loaded"
+          },
+          "model_artifacts_ready": {
+            "type": "boolean",
+            "title": "Model Artifacts Ready",
+            "description": "Whether model artifacts are loaded"
+          },
+          "total_accounts_indexed": {
+            "type": "integer",
+            "title": "Total Accounts Indexed",
+            "description": "Count of indexed accounts",
+            "default": 0
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "app_name",
+          "version",
+          "environment",
+          "serving_data_ready",
+          "model_artifacts_ready"
+        ],
+        "title": "HealthResponse",
+        "description": "Liveness and readiness probe response."
+      },
+      "HistoryCoverageReport": {
+        "properties": {
+          "account_opening_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Account Opening Date"
+          },
+          "dataset_history_start": {
+            "type": "string",
+            "title": "Dataset History Start",
+            "default": "2020-07-01T00:00:00Z"
+          },
+          "observation_cutoff": {
+            "type": "string",
+            "title": "Observation Cutoff",
+            "default": "2025-06-30T23:59:59Z"
+          },
+          "coverage_status": {
+            "$ref": "#/components/schemas/CoverageStatus",
+            "default": "COMPLETE"
+          },
+          "total_source_partitions": {
+            "type": "integer",
+            "title": "Total Source Partitions",
+            "default": 0
+          },
+          "candidate_partitions_matched": {
+            "type": "integer",
+            "title": "Candidate Partitions Matched",
+            "default": 0
+          },
+          "partitions_examined": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Partitions Examined"
+          },
+          "partitions_with_rows": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Partitions With Rows"
+          },
+          "failed_partitions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Failed Partitions"
+          },
+          "left_censored": {
+            "type": "boolean",
+            "title": "Left Censored",
+            "default": false
+          },
+          "left_censoring_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Left Censoring Note"
+          },
+          "earliest_observed_ts": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Earliest Observed Ts"
+          },
+          "latest_observed_ts": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latest Observed Ts"
+          },
+          "observed_span_days": {
+            "type": "integer",
+            "title": "Observed Span Days",
+            "default": 0
+          },
+          "raw_events_scanned": {
+            "type": "integer",
+            "title": "Raw Events Scanned",
+            "default": 0
+          },
+          "valid_events_retained": {
+            "type": "integer",
+            "title": "Valid Events Retained",
+            "default": 0
+          },
+          "excluded_events_total": {
+            "type": "integer",
+            "title": "Excluded Events Total",
+            "default": 0
+          },
+          "positive_inflow_count": {
+            "type": "integer",
+            "title": "Positive Inflow Count",
+            "default": 0
+          },
+          "positive_outflow_count": {
+            "type": "integer",
+            "title": "Positive Outflow Count",
+            "default": 0
+          },
+          "post_cutoff_excluded": {
+            "type": "integer",
+            "title": "Post Cutoff Excluded",
+            "default": 0
+          },
+          "missing_timestamp_excluded": {
+            "type": "integer",
+            "title": "Missing Timestamp Excluded",
+            "default": 0
+          },
+          "duplicate_ids_removed": {
+            "type": "integer",
+            "title": "Duplicate Ids Removed",
+            "default": 0
+          },
+          "negative_postings_isolated": {
+            "type": "integer",
+            "title": "Negative Postings Isolated",
+            "default": 0
+          },
+          "negative_postings_total_delta": {
+            "type": "number",
+            "title": "Negative Postings Total Delta",
+            "default": 0.0
+          },
+          "ambiguous_direction_count": {
+            "type": "integer",
+            "title": "Ambiguous Direction Count",
+            "default": 0
+          },
+          "missing_counterparty_count": {
+            "type": "integer",
+            "title": "Missing Counterparty Count",
+            "default": 0
+          },
+          "system_counterparty_count": {
+            "type": "integer",
+            "title": "System Counterparty Count",
+            "default": 0
+          },
+          "history_truncated": {
+            "type": "boolean",
+            "title": "History Truncated",
+            "default": false
+          },
+          "truncation_limit": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Truncation Limit"
+          },
+          "additional_enrichment_available": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Additional Enrichment Available"
+          },
+          "additional_enrichment_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Additional Enrichment Note"
+          },
+          "coverage_notes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Coverage Notes"
+          }
+        },
+        "type": "object",
+        "title": "HistoryCoverageReport"
+      },
+      "IdentityResolutionStatus": {
+        "type": "string",
+        "enum": [
+          "VERIFIED_INTERNAL",
+          "UNRESOLVED",
+          "EXTERNAL",
+          "FOREIGN",
+          "NOT_APPLICABLE"
+        ],
+        "title": "IdentityResolutionStatus"
+      },
+      "InvestigativeIndicator": {
+        "properties": {
+          "indicator_id": {
+            "type": "string",
+            "title": "Indicator Id",
+            "description": "Unique rule code (e.g. STRUCT-01)"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "description": "Human-readable rule name"
+          },
+          "typology": {
+            "type": "string",
+            "title": "Typology",
+            "description": "AML Typology: Structuring, Pass-Through, Dormancy, Network"
+          },
+          "severity": {
+            "type": "string",
+            "title": "Severity",
+            "description": "HIGH, MEDIUM, LOW, INFO"
+          },
+          "observed_value": {
+            "title": "Observed Value",
+            "description": "Observed empirical metric in account history"
+          },
+          "threshold_value": {
+            "title": "Threshold Value",
+            "description": "Threshold or comparison baseline configured in policy"
+          },
+          "aggregation_window": {
+            "type": "string",
+            "title": "Aggregation Window",
+            "description": "Time window used for calculation"
+          },
+          "rule_version": {
+            "type": "string",
+            "title": "Rule Version",
+            "description": "Version of the indicator rule"
+          },
+          "provenance": {
+            "type": "string",
+            "title": "Provenance",
+            "description": "Source tables and fields used in computation"
+          },
+          "limitations": {
+            "type": "string",
+            "title": "Limitations",
+            "description": "Known limitations or caveats for this indicator"
+          }
+        },
+        "type": "object",
+        "required": [
+          "indicator_id",
+          "name",
+          "typology",
+          "severity",
+          "observed_value",
+          "threshold_value",
+          "aggregation_window",
+          "rule_version",
+          "provenance",
+          "limitations"
+        ],
+        "title": "InvestigativeIndicator",
+        "description": "A structured, verifiable investigative AML indicator."
+      },
+      "MaskingStrategy": {
+        "type": "string",
+        "enum": [
+          "RANDOM_EDGE_MASKING",
+          "DEGREE_BIASED_MASKING",
+          "VOLUME_BIASED_MASKING",
+          "UNMAPPED_ENDPOINT_MASKING",
+          "TEMPORAL_WINDOW_MASKING"
+        ],
+        "title": "MaskingStrategy"
+      },
+      "MetricScore": {
+        "properties": {
+          "metric_name": {
+            "type": "string",
+            "title": "Metric Name",
+            "description": "AUC-ROC, F1, Precision, Recall, Brier, ECE"
+          },
+          "value": {
+            "type": "number",
+            "title": "Value",
+            "description": "Metric numeric value"
+          },
+          "evaluation_protocol": {
+            "type": "string",
+            "title": "Evaluation Protocol",
+            "description": "Validation protocol context (e.g. 5-Fold Stratified OOF)"
+          }
+        },
+        "type": "object",
+        "required": [
+          "metric_name",
+          "value",
+          "evaluation_protocol"
+        ],
+        "title": "MetricScore",
+        "description": "Metric name and verified value."
+      },
+      "ModelMetricsResponse": {
+        "properties": {
+          "model_version": {
+            "type": "string",
+            "title": "Model Version",
+            "description": "Model identifier"
+          },
+          "model_family": {
+            "type": "string",
+            "title": "Model Family",
+            "description": "LightGBM + XGBoost + CatBoost Ensemble"
+          },
+          "decision_threshold": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decision Threshold",
+            "description": "Optimized F1 operating threshold"
+          },
+          "ensemble_weights": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Ensemble Weights",
+            "description": "Component weights (LGB, XGB, CB)"
+          },
+          "score_transform": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Score Transform",
+            "description": "Score calibration mapping used"
+          },
+          "features_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Features Count",
+            "description": "Number of behavioral features used"
+          },
+          "metrics": {
+            "items": {
+              "$ref": "#/components/schemas/MetricScore"
+            },
+            "type": "array",
+            "title": "Metrics",
+            "description": "List of verified performance metrics"
+          },
+          "brier_score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Brier Score",
+            "description": "Brier calibration score on validation cohort (null if unavailable)"
+          },
+          "expected_calibration_error": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expected Calibration Error",
+            "description": "10-bin ECE metric on validation cohort (null if unavailable)"
+          },
+          "binary_log_loss": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Binary Log Loss",
+            "description": "Binary log loss on validation cohort (null if unavailable)"
+          },
+          "mule_class_prevalence": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mule Class Prevalence",
+            "description": "Training class balance (null if unavailable)"
+          },
+          "registry_available": {
+            "type": "boolean",
+            "title": "Registry Available",
+            "description": "Whether authoritative model_registry.json was loaded cleanly",
+            "default": true
+          },
+          "calibration_scope": {
+            "type": "string",
+            "title": "Calibration Scope",
+            "description": "Audit verification of calibration provenance",
+            "default": "Fitted strictly on 5-fold Out-Of-Fold (OOF) training predictions; test set remained untouched."
+          }
+        },
+        "type": "object",
+        "required": [
+          "model_version",
+          "model_family"
+        ],
+        "title": "ModelMetricsResponse",
+        "description": "Published model performance benchmarks (without leaking validation sets)."
+      },
+      "MotifEpisode": {
+        "properties": {
+          "episode_id": {
+            "type": "string",
+            "title": "Episode Id"
+          },
+          "account_id": {
+            "type": "string",
+            "title": "Account Id"
+          },
+          "motif_type": {
+            "$ref": "#/components/schemas/MotifType"
+          },
+          "rule_id": {
+            "type": "string",
+            "title": "Rule Id"
+          },
+          "rule_version": {
+            "type": "string",
+            "title": "Rule Version"
+          },
+          "rule_status": {
+            "$ref": "#/components/schemas/RuleStatus"
+          },
+          "first_observed_at": {
+            "type": "string",
+            "title": "First Observed At"
+          },
+          "last_observed_at": {
+            "type": "string",
+            "title": "Last Observed At"
+          },
+          "window_count": {
+            "type": "integer",
+            "title": "Window Count"
+          },
+          "unique_transaction_count": {
+            "type": "integer",
+            "title": "Unique Transaction Count"
+          },
+          "supporting_motif_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Supporting Motif Ids"
+          },
+          "supporting_transaction_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Supporting Transaction Ids"
+          },
+          "supporting_ids_truncated": {
+            "type": "boolean",
+            "title": "Supporting Ids Truncated",
+            "default": false
+          },
+          "max_gap_hours_applied": {
+            "type": "integer",
+            "title": "Max Gap Hours Applied"
+          },
+          "episode_grouping_rule_version": {
+            "type": "string",
+            "title": "Episode Grouping Rule Version",
+            "default": "episode_v1.0"
+          },
+          "limitations": {
+            "type": "string",
+            "title": "Limitations"
+          }
+        },
+        "type": "object",
+        "required": [
+          "episode_id",
+          "account_id",
+          "motif_type",
+          "rule_id",
+          "rule_version",
+          "rule_status",
+          "first_observed_at",
+          "last_observed_at",
+          "window_count",
+          "unique_transaction_count",
+          "max_gap_hours_applied",
+          "limitations"
+        ],
+        "title": "MotifEpisode"
+      },
+      "MotifInstanceResponse": {
+        "properties": {
+          "motif_id": {
+            "type": "string",
+            "title": "Motif Id"
+          },
+          "account_id": {
+            "type": "string",
+            "title": "Account Id"
+          },
+          "motif_type": {
+            "$ref": "#/components/schemas/MotifType"
+          },
+          "rule_id": {
+            "type": "string",
+            "title": "Rule Id"
+          },
+          "rule_version": {
+            "type": "string",
+            "title": "Rule Version"
+          },
+          "rule_status": {
+            "$ref": "#/components/schemas/RuleStatus"
+          },
+          "window_start": {
+            "type": "string",
+            "title": "Window Start"
+          },
+          "window_end": {
+            "type": "string",
+            "title": "Window End"
+          },
+          "transaction_count": {
+            "type": "integer",
+            "title": "Transaction Count"
+          },
+          "counterparty_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Counterparty Count"
+          },
+          "total_inflow": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Total Inflow"
+          },
+          "total_outflow": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Total Outflow"
+          },
+          "supporting_transaction_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Supporting Transaction Ids"
+          },
+          "total_supporting_events": {
+            "type": "integer",
+            "title": "Total Supporting Events",
+            "default": 0
+          },
+          "supporting_ids_truncated": {
+            "type": "boolean",
+            "title": "Supporting Ids Truncated",
+            "default": false
+          },
+          "observation_cutoff": {
+            "type": "string",
+            "title": "Observation Cutoff"
+          },
+          "detection_status": {
+            "$ref": "#/components/schemas/DetectionStatus",
+            "default": "DETECTED"
+          },
+          "limitations": {
+            "type": "string",
+            "title": "Limitations"
+          },
+          "evidence_metadata": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Evidence Metadata"
+          },
+          "generated_at": {
+            "type": "string",
+            "title": "Generated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "motif_id",
+          "account_id",
+          "motif_type",
+          "rule_id",
+          "rule_version",
+          "rule_status",
+          "window_start",
+          "window_end",
+          "transaction_count",
+          "observation_cutoff",
+          "limitations",
+          "generated_at"
+        ],
+        "title": "MotifInstanceResponse",
+        "description": "API representation of a detected motif window without redundant per-instance coverage blobs."
+      },
+      "MotifRuleEvaluation": {
+        "properties": {
+          "rule_id": {
+            "type": "string",
+            "title": "Rule Id"
+          },
+          "rule_version": {
+            "type": "string",
+            "title": "Rule Version"
+          },
+          "motif_type": {
+            "$ref": "#/components/schemas/MotifType"
+          },
+          "rule_status": {
+            "$ref": "#/components/schemas/RuleStatus"
+          },
+          "detection_status": {
+            "$ref": "#/components/schemas/DetectionStatus"
+          },
+          "candidate_count": {
+            "type": "integer",
+            "title": "Candidate Count",
+            "default": 0
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "limitations": {
+            "type": "string",
+            "title": "Limitations"
+          }
+        },
+        "type": "object",
+        "required": [
+          "rule_id",
+          "rule_version",
+          "motif_type",
+          "rule_status",
+          "detection_status",
+          "reason",
+          "limitations"
+        ],
+        "title": "MotifRuleEvaluation"
+      },
+      "MotifType": {
+        "type": "string",
+        "enum": [
+          "FAN_IN",
+          "FAN_OUT",
+          "RAPID_INFLOW_OUTFLOW",
+          "BURST_ACTIVITY",
+          "DORMANT_TO_ACTIVE",
+          "REPEATED_AMOUNT_PATTERN"
+        ],
+        "title": "MotifType"
+      },
+      "OffsetPaginationMeta": {
+        "properties": {
+          "offset": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Offset",
+            "description": "Zero-based starting index into sorted collection"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Limit",
+            "description": "Applied page size limit (API endpoints enforce <= 100)"
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Total",
+            "description": "Exact total items matching the active query/filter"
+          },
+          "returned": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Returned",
+            "description": "Number of items returned in this slice"
+          },
+          "has_more": {
+            "type": "boolean",
+            "title": "Has More",
+            "description": "True when offset + returned < total"
+          },
+          "next_offset": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Offset",
+            "description": "Next zero-based offset when has_more is true; null otherwise"
+          }
+        },
+        "type": "object",
+        "required": [
+          "offset",
+          "limit",
+          "total",
+          "returned",
+          "has_more"
+        ],
+        "title": "OffsetPaginationMeta",
+        "description": "Explicit offset/limit pagination metadata preventing silent truncation."
+      },
+      "PaginatedResponse_AccountSummary_": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/AccountSummary"
+            },
+            "type": "array",
+            "title": "Items",
+            "description": "Page items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total",
+            "description": "Total count of items matching the query"
+          },
+          "page": {
+            "type": "integer",
+            "title": "Page",
+            "description": "Current page index (1-based)"
+          },
+          "page_size": {
+            "type": "integer",
+            "title": "Page Size",
+            "description": "Number of items per page"
+          },
+          "total_pages": {
+            "type": "integer",
+            "title": "Total Pages",
+            "description": "Total number of pages"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total",
+          "page",
+          "page_size",
+          "total_pages"
+        ],
+        "title": "PaginatedResponse[AccountSummary]"
+      },
+      "RankStabilityStatus": {
+        "type": "string",
+        "enum": [
+          "STABLE",
+          "MODERATE_SHIFT",
+          "FRAGILE"
+        ],
+        "title": "RankStabilityStatus"
+      },
+      "RecommendationStability": {
+        "type": "string",
+        "enum": [
+          "UNCHANGED",
+          "ATTENUATED",
+          "SENSITIVE_TO_MISSING_LINKS"
+        ],
+        "title": "RecommendationStability"
+      },
+      "ReplayManifestResponse": {
+        "properties": {
+          "manifest_schema_version": {
+            "type": "string",
+            "title": "Manifest Schema Version",
+            "description": "Version of the decision replay manifest schema.",
+            "default": "replay_manifest_v2.0"
+          },
+          "account_id": {
+            "type": "string",
+            "title": "Account Id"
+          },
+          "assessment_id": {
+            "type": "string",
+            "title": "Assessment Id"
+          },
+          "assessment_timestamp": {
+            "type": "string",
+            "title": "Assessment Timestamp"
+          },
+          "replay_verified_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Replay Verified At",
+            "description": "UTC ISO-8601 timestamp when replay verification metadata was generated."
+          },
+          "dataset_snapshot_id": {
+            "type": "string",
+            "title": "Dataset Snapshot Id",
+            "description": "Immutable identifier of frozen underlying dataset extract.",
+            "default": "RBIH_NFPC_PHASE_2_FROZEN_202611"
+          },
+          "dataset_checksum_manifest": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Dataset Checksum Manifest",
+            "description": "SHA-256 digests of underlying dataset parquets and frozen feature matrix."
+          },
+          "temporal_cutoff": {
+            "type": "string",
+            "title": "Temporal Cutoff",
+            "description": "Point-in-time temporal boundary; transactions after this are excluded.",
+            "default": "2025-06-30T23:59:59Z"
+          },
+          "model_version": {
+            "type": "string",
+            "title": "Model Version",
+            "description": "Model artifact version used during scoring.",
+            "default": "v7_GBDT_Ensemble"
+          },
+          "model_registry_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Registry Version",
+            "description": "Authoritative frozen model registry version read from model_registry.json."
+          },
+          "model_artifact_identifier": {
+            "type": "string",
+            "title": "Model Artifact Identifier",
+            "description": "Relative path of model artifact ensemble.",
+            "default": "models/v7_GBDT_Ensemble"
+          },
+          "model_artifact_sha256": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Model Artifact Sha256",
+            "description": "SHA-256 digests of all constituent model pickle artifacts."
+          },
+          "feature_version": {
+            "type": "string",
+            "title": "Feature Version",
+            "description": "Feature engineering pipeline contract version.",
+            "default": "v4_128_leakage_free"
+          },
+          "feature_lineage_manifest_version": {
+            "type": "string",
+            "title": "Feature Lineage Manifest Version",
+            "description": "Version of the 128-feature provenance and lineage manifest.",
+            "default": "feature_lineage_v1.0"
+          },
+          "feature_config_checksum": {
+            "type": "string",
+            "title": "Feature Config Checksum",
+            "description": "SHA-256 digest of feature column specification (feature_cols.pkl)."
+          },
+          "policy_version": {
+            "type": "string",
+            "title": "Policy Version",
+            "description": "Threshold policy and tier boundary definition version.",
+            "default": "1.0.0"
+          },
+          "graph_engine_version": {
+            "type": "string",
+            "title": "Graph Engine Version",
+            "description": "Heterogeneous typed graph schema and traversal version.",
+            "default": "hetero_bipartite_v1.2"
+          },
+          "code_commit_hash": {
+            "type": "string",
+            "title": "Code Commit Hash",
+            "description": "Git HEAD commit hash anchoring workspace base revision.",
+            "default": "UNAVAILABLE"
+          },
+          "git_working_tree_dirty": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Git Working Tree Dirty",
+            "description": "True when uncommitted or untracked changes exist in the local workspace."
+          },
+          "dirty_file_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dirty File Count",
+            "description": "Number of uncommitted/untracked entries reported by git status --porcelain."
+          },
+          "source_code_fingerprint": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Code Fingerprint",
+            "description": "SHA-256 fingerprint across active backend source, config, and training scripts."
+          },
+          "dependency_lockfile_sha256": {
+            "type": "string",
+            "title": "Dependency Lockfile Sha256",
+            "description": "SHA-256 digest of python requirements specification.",
+            "default": "MISSING_FILE"
+          },
+          "python_version": {
+            "type": "string",
+            "title": "Python Version",
+            "description": "Python runtime environment version."
+          },
+          "operating_environment": {
+            "type": "string",
+            "title": "Operating Environment",
+            "description": "Operating system platform details."
+          },
+          "package_versions": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Package Versions",
+            "description": "Runtime versions of ML and serving packages."
+          },
+          "canonical_input_features": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Canonical Input Features",
+            "description": "Non-sensitive canonical input provenance metadata (raw 128-feature vector redacted)."
+          },
+          "canonical_input_hash": {
+            "type": "string",
+            "title": "Canonical Input Hash",
+            "description": "SHA-256 digest of the canonical ordered 128 model-input vector."
+          },
+          "input_features_hash": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Input Features Hash",
+            "description": "Backward-compatible alias for canonical_input_hash."
+          },
+          "input_fingerprint_status": {
+            "type": "string",
+            "title": "Input Fingerprint Status",
+            "description": "Status of 128-feature model input fingerprint generation.",
+            "default": "VERIFIED_128_FEATURES"
+          },
+          "input_fingerprint_metadata": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Input Fingerprint Metadata",
+            "description": "Metadata describing feature ordering, cutoff, snapshot version, and null count."
+          },
+          "canonical_output_assessment": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Canonical Output Assessment",
+            "description": "Canonical output assessment payload."
+          },
+          "canonical_output_hash": {
+            "type": "string",
+            "title": "Canonical Output Hash",
+            "description": "SHA-256 digest of RFC-8785 canonicalized assessment output."
+          },
+          "output_assessment_hash": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Output Assessment Hash",
+            "description": "Backward-compatible alias for canonical_output_hash."
+          },
+          "inference_replay_status": {
+            "type": "string",
+            "title": "Inference Replay Status",
+            "description": "Result of live frozen-model inference comparison against stored model_score.",
+            "default": "NOT_EXECUTED"
+          },
+          "inference_abs_error": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Inference Abs Error",
+            "description": "Absolute difference between stored serving score and replayed frozen-model inference."
+          },
+          "inference_rel_error": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Inference Rel Error",
+            "description": "Relative difference between stored serving score and replayed frozen-model inference."
+          },
+          "determinism_verified": {
+            "type": "boolean",
+            "title": "Determinism Verified",
+            "description": "True if identical inputs and frozen artifacts reproduce output within tolerance.",
+            "default": true
+          },
+          "floating_point_tolerance": {
+            "type": "number",
+            "title": "Floating Point Tolerance",
+            "description": "Floating-point equivalence bound used during replay verification.",
+            "default": 1e-06
+          },
+          "reproducibility_notes": {
+            "type": "string",
+            "title": "Reproducibility Notes",
+            "description": "Explicit notes covering Git dirty-tree status and replay execution scope.",
+            "default": ""
+          },
+          "immutability_disclaimer": {
+            "type": "string",
+            "title": "Immutability Disclaimer",
+            "default": "Cryptographic SHA-256 digests detect content modification against a trusted external reference. They do not independently verify author identity or prevent replacement by authorized administrative users. Ordinary hash records are tamper-evident, not inherently tamper-proof."
+          }
+        },
+        "type": "object",
+        "required": [
+          "account_id",
+          "assessment_id",
+          "assessment_timestamp",
+          "feature_config_checksum",
+          "python_version",
+          "operating_environment",
+          "canonical_input_hash",
+          "canonical_output_hash"
+        ],
+        "title": "ReplayManifestResponse"
+      },
+      "RiskAssessment": {
+        "properties": {
+          "account_id": {
+            "type": "string",
+            "title": "Account Id",
+            "description": "Unique account identifier"
+          },
+          "model_score": {
+            "type": "number",
+            "title": "Model Score",
+            "description": "Raw predicted ensemble score in [0.0, 1.0] (Ranking signal)"
+          },
+          "is_calibrated": {
+            "type": "boolean",
+            "title": "Is Calibrated",
+            "description": "Whether output is a calibrated real-world probability",
+            "default": false
+          },
+          "calibrated_probability": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Calibrated Probability",
+            "description": "Calibrated probability (null if uncalibrated/unvalidated)"
+          },
+          "risk_tier": {
+            "type": "string",
+            "title": "Risk Tier",
+            "description": "Assigned policy risk tier: CRITICAL, HIGH, MEDIUM, LOW"
+          },
+          "model_version": {
+            "type": "string",
+            "title": "Model Version",
+            "description": "Version hash/tag of the serving model"
+          },
+          "feature_version": {
+            "type": "string",
+            "title": "Feature Version",
+            "description": "Feature schema version used in model",
+            "default": "v4_128_leakage_free"
+          },
+          "calibration_version": {
+            "type": "string",
+            "title": "Calibration Version",
+            "description": "Calibration method and training scope",
+            "default": "power(0.85)_oof"
+          },
+          "policy_version": {
+            "type": "string",
+            "title": "Policy Version",
+            "description": "Version of the evaluated risk policy"
+          },
+          "scored_at": {
+            "type": "string",
+            "title": "Scored At",
+            "description": "ISO timestamp when the score was evaluated"
+          },
+          "top_factors": {
+            "items": {
+              "$ref": "#/components/schemas/ExplanatoryFactor"
+            },
+            "type": "array",
+            "title": "Top Factors",
+            "description": "Ranked explanatory behavioral factors"
+          },
+          "score_disclaimer": {
+            "type": "string",
+            "title": "Score Disclaimer",
+            "description": "Regulatory and compliance disclaimer",
+            "default": "Model score is an empirical ranking metric, not a verified legal finding of financial crime."
+          }
+        },
+        "type": "object",
+        "required": [
+          "account_id",
+          "model_score",
+          "risk_tier",
+          "model_version",
+          "policy_version",
+          "scored_at"
+        ],
+        "title": "RiskAssessment",
+        "description": "Comprehensive risk assessment for an account."
+      },
+      "RuleStatus": {
+        "type": "string",
+        "enum": [
+          "EXPERIMENTAL",
+          "POLICY_ALIGNED",
+          "INTERNALLY_TESTED",
+          "DISABLED"
+        ],
+        "title": "RuleStatus"
+      },
+      "ScenarioStatisticalMetrics": {
+        "properties": {
+          "mean": {
+            "type": "number",
+            "title": "Mean"
+          },
+          "median": {
+            "type": "number",
+            "title": "Median"
+          },
+          "std_dev": {
+            "type": "number",
+            "title": "Std Dev"
+          },
+          "iqr": {
+            "type": "number",
+            "title": "Iqr"
+          },
+          "ci_95_lower": {
+            "type": "number",
+            "title": "Ci 95 Lower"
+          },
+          "ci_95_upper": {
+            "type": "number",
+            "title": "Ci 95 Upper"
+          }
+        },
+        "type": "object",
+        "required": [
+          "mean",
+          "median",
+          "std_dev",
+          "iqr",
+          "ci_95_lower",
+          "ci_95_upper"
+        ],
+        "title": "ScenarioStatisticalMetrics"
+      },
+      "SensitivityRunRequest": {
+        "properties": {
+          "strategies": {
+            "items": {
+              "$ref": "#/components/schemas/MaskingStrategy"
+            },
+            "type": "array",
+            "title": "Strategies",
+            "description": "Controlled masking strategies to evaluate.",
+            "default": [
+              "RANDOM_EDGE_MASKING",
+              "DEGREE_BIASED_MASKING",
+              "VOLUME_BIASED_MASKING",
+              "UNMAPPED_ENDPOINT_MASKING",
+              "TEMPORAL_WINDOW_MASKING"
+            ]
+          },
+          "masking_rates": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Masking Rates",
+            "description": "Controlled missingness rates (e.g. 5%, 10%, 20%, 40%).",
+            "default": [
+              0.05,
+              0.1,
+              0.2,
+              0.4
+            ]
+          },
+          "seeds": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Seeds",
+            "description": "Pseudorandom seeds. For exhaustive statistical validation, use the 30-seed benchmarking harness.",
+            "default": [
+              42,
+              1337
+            ]
+          }
+        },
+        "type": "object",
+        "title": "SensitivityRunRequest"
+      },
+      "SensitivityRunResponse": {
+        "properties": {
+          "run_id": {
+            "type": "string",
+            "title": "Run Id"
+          },
+          "account_id": {
+            "type": "string",
+            "title": "Account Id"
+          },
+          "experiment_version": {
+            "type": "string",
+            "title": "Experiment Version",
+            "description": "Experiment pipeline and algorithm version.",
+            "default": "sens_v2.0.0_multiseed"
+          },
+          "timestamp": {
+            "type": "string",
+            "title": "Timestamp"
+          },
+          "dataset_snapshot": {
+            "type": "string",
+            "title": "Dataset Snapshot",
+            "description": "Immutable identifier of frozen underlying dataset extract.",
+            "default": "RBIH_NFPC_PHASE_2_FROZEN_202611"
+          },
+          "baseline_risk_score": {
+            "type": "number",
+            "title": "Baseline Risk Score"
+          },
+          "total_runs": {
+            "type": "integer",
+            "title": "Total Runs"
+          },
+          "seeds_evaluated": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Seeds Evaluated"
+          },
+          "scenarios": {
+            "items": {
+              "$ref": "#/components/schemas/SensitivityScenarioResult"
+            },
+            "type": "array",
+            "title": "Scenarios"
+          },
+          "statistical_summary": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/ScenarioStatisticalMetrics"
+            },
+            "type": "object",
+            "title": "Statistical Summary",
+            "description": "Aggregated mean, median, std, IQR, and 95% CI metrics across seeds."
+          },
+          "overall_robustness": {
+            "type": "string",
+            "title": "Overall Robustness",
+            "description": "Structural-only network stability verdict (STRUCTURAL_STABILITY_ONLY, MODERATE_STRUCTURAL_SENSITIVITY, HIGH_STRUCTURAL_FRAGILITY)."
+          },
+          "ml_model_rescored": {
+            "type": "boolean",
+            "title": "Ml Model Rescored",
+            "description": "False because simulated graph masking does NOT re-execute GBDT model inference.",
+            "default": false
+          },
+          "evaluation_scope": {
+            "type": "string",
+            "title": "Evaluation Scope",
+            "description": "Explicit claim scope: graph topology and deterministic verification rules only; not ML model robustness.",
+            "default": "STRUCTURAL_NETWORK_ONLY"
+          },
+          "stability_scope_note": {
+            "type": "string",
+            "title": "Stability Scope Note",
+            "default": "Evaluates topological counterparty degree, turnover retention, and heuristic verification rules under simulated masking only. GBDT model inference was NOT re-executed and risk_score_delta=0.0 is fixed by construction."
+          },
+          "spearman_rank_correlation_est": {
+            "type": "number",
+            "title": "Spearman Rank Correlation Est",
+            "description": "Estimated topological stability index across simulated masking scenarios."
+          },
+          "top_k_stability_score": {
+            "type": "number",
+            "title": "Top K Stability Score",
+            "description": "Proportion of masking scenarios remaining within structural stability bounds."
+          },
+          "model_graph_dependency_verdict": {
+            "type": "string",
+            "title": "Model Graph Dependency Verdict",
+            "description": "Forensic disclosure of model input vs graph stress decoupling.",
+            "default": "Serving model risk score is invariant to ad-hoc runtime graph masking (GBDT model inference was NOT re-executed); graph masking directly stresses relationship evidence completeness and next-verification rule triggers."
+          },
+          "limitations_disclaimer": {
+            "type": "string",
+            "title": "Limitations Disclaimer",
+            "default": "Controlled simulated missingness evaluates graph topology and deterministic rule sensitivity ONLY. GBDT model inference was NOT re-scored under masking, so these results do NOT establish ML model robustness. Observed masking rates are synthetic stress parameters, not empirical hidden-link estimates."
+          }
+        },
+        "type": "object",
+        "required": [
+          "run_id",
+          "account_id",
+          "timestamp",
+          "baseline_risk_score",
+          "total_runs",
+          "seeds_evaluated",
+          "scenarios",
+          "overall_robustness",
+          "spearman_rank_correlation_est",
+          "top_k_stability_score"
+        ],
+        "title": "SensitivityRunResponse"
+      },
+      "SensitivityScenarioResult": {
+        "properties": {
+          "scenario_id": {
+            "type": "string",
+            "title": "Scenario Id"
+          },
+          "scenario_name": {
+            "type": "string",
+            "title": "Scenario Name"
+          },
+          "strategy": {
+            "$ref": "#/components/schemas/MaskingStrategy"
+          },
+          "masking_rate": {
+            "type": "number",
+            "title": "Masking Rate"
+          },
+          "seed": {
+            "type": "integer",
+            "title": "Seed"
+          },
+          "original_node_count": {
+            "type": "integer",
+            "title": "Original Node Count"
+          },
+          "original_edge_count": {
+            "type": "integer",
+            "title": "Original Edge Count"
+          },
+          "removed_edge_count": {
+            "type": "integer",
+            "title": "Removed Edge Count"
+          },
+          "removed_volume": {
+            "type": "number",
+            "title": "Removed Volume"
+          },
+          "baseline_degree": {
+            "type": "integer",
+            "title": "Baseline Degree"
+          },
+          "masked_degree": {
+            "type": "integer",
+            "title": "Masked Degree"
+          },
+          "degree_delta_pct": {
+            "type": "number",
+            "title": "Degree Delta Pct"
+          },
+          "baseline_weighted_degree": {
+            "type": "number",
+            "title": "Baseline Weighted Degree"
+          },
+          "masked_weighted_degree": {
+            "type": "number",
+            "title": "Masked Weighted Degree"
+          },
+          "baseline_volume": {
+            "type": "number",
+            "title": "Baseline Volume"
+          },
+          "masked_volume": {
+            "type": "number",
+            "title": "Masked Volume"
+          },
+          "volume_retention_pct": {
+            "type": "number",
+            "title": "Volume Retention Pct"
+          },
+          "connected_components": {
+            "type": "integer",
+            "title": "Connected Components"
+          },
+          "evidence_assertions_retained": {
+            "type": "integer",
+            "title": "Evidence Assertions Retained"
+          },
+          "evidence_assertions_dropped": {
+            "type": "integer",
+            "title": "Evidence Assertions Dropped"
+          },
+          "recommendations_retained": {
+            "type": "integer",
+            "title": "Recommendations Retained"
+          },
+          "recommendations_altered": {
+            "type": "integer",
+            "title": "Recommendations Altered"
+          },
+          "model_score_invariant": {
+            "type": "boolean",
+            "title": "Model Score Invariant",
+            "description": "True if model inference at serving time is decoupled from runtime Cytoscape graph manipulations.",
+            "default": true
+          },
+          "rank_stability": {
+            "$ref": "#/components/schemas/RankStabilityStatus"
+          },
+          "recommendation_stability": {
+            "$ref": "#/components/schemas/RecommendationStability"
+          },
+          "baseline_counterparty_volume": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Baseline Counterparty Volume"
+          },
+          "masked_counterparty_volume": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Masked Counterparty Volume"
+          },
+          "simulated_risk_score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Simulated Risk Score"
+          },
+          "risk_score_delta": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Risk Score Delta"
+          }
+        },
+        "type": "object",
+        "required": [
+          "scenario_id",
+          "scenario_name",
+          "strategy",
+          "masking_rate",
+          "seed",
+          "original_node_count",
+          "original_edge_count",
+          "removed_edge_count",
+          "removed_volume",
+          "baseline_degree",
+          "masked_degree",
+          "degree_delta_pct",
+          "baseline_weighted_degree",
+          "masked_weighted_degree",
+          "baseline_volume",
+          "masked_volume",
+          "volume_retention_pct",
+          "connected_components",
+          "evidence_assertions_retained",
+          "evidence_assertions_dropped",
+          "recommendations_retained",
+          "recommendations_altered",
+          "rank_stability",
+          "recommendation_stability"
+        ],
+        "title": "SensitivityScenarioResult"
+      },
+      "TemporalCoverageProfile": {
+        "properties": {
+          "earliest_observed_txn": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Earliest Observed Txn"
+          },
+          "latest_observed_txn": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latest Observed Txn"
+          },
+          "observation_span_days": {
+            "type": "integer",
+            "title": "Observation Span Days"
+          }
+        },
+        "type": "object",
+        "required": [
+          "earliest_observed_txn",
+          "latest_observed_txn",
+          "observation_span_days"
+        ],
+        "title": "TemporalCoverageProfile",
+        "description": "Observed time boundaries and span."
+      },
+      "TimelineBucket": {
+        "properties": {
+          "date": {
+            "type": "string",
+            "title": "Date",
+            "description": "ISO date string for bucket start (YYYY-MM-DD)"
+          },
+          "credit_amount": {
+            "type": "number",
+            "title": "Credit Amount",
+            "description": "Total inflow volume in INR",
+            "default": 0.0
+          },
+          "debit_amount": {
+            "type": "number",
+            "title": "Debit Amount",
+            "description": "Total outflow volume in INR",
+            "default": 0.0
+          },
+          "credit_count": {
+            "type": "integer",
+            "title": "Credit Count",
+            "description": "Number of incoming credit transactions",
+            "default": 0
+          },
+          "debit_count": {
+            "type": "integer",
+            "title": "Debit Count",
+            "description": "Number of outgoing debit transactions",
+            "default": 0
+          },
+          "net_flow": {
+            "type": "number",
+            "title": "Net Flow",
+            "description": "credit_amount - debit_amount",
+            "default": 0.0
+          },
+          "end_of_period_balance": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "End Of Period Balance",
+            "description": "Ledger balance after last transaction"
+          }
+        },
+        "type": "object",
+        "required": [
+          "date"
+        ],
+        "title": "TimelineBucket",
+        "description": "Aggregated transaction statistics for a single date bucket (day or week)."
+      },
+      "TimelineResponse": {
+        "properties": {
+          "account_id": {
+            "type": "string",
+            "title": "Account Id",
+            "description": "Unique account identifier"
+          },
+          "bucket_frequency": {
+            "type": "string",
+            "title": "Bucket Frequency",
+            "description": "daily or weekly",
+            "default": "daily"
+          },
+          "total_buckets": {
+            "type": "integer",
+            "title": "Total Buckets",
+            "description": "Total number of timeline intervals"
+          },
+          "earliest_transaction": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Earliest Transaction",
+            "description": "First transaction timestamp"
+          },
+          "latest_transaction": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latest Transaction",
+            "description": "Most recent transaction timestamp"
+          },
+          "buckets": {
+            "items": {
+              "$ref": "#/components/schemas/TimelineBucket"
+            },
+            "type": "array",
+            "title": "Buckets",
+            "description": "Chronological time buckets"
+          },
+          "candidate_window": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AnomalyCandidateWindow"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Heuristic proposed anomalous activity window"
+          }
+        },
+        "type": "object",
+        "required": [
+          "account_id",
+          "total_buckets"
+        ],
+        "title": "TimelineResponse",
+        "description": "Complete temporal timeline response for an account."
+      },
+      "TransactionWeightedEndpointMix": {
+        "properties": {
+          "total_transactions_with_counterparty": {
+            "type": "integer",
+            "title": "Total Transactions With Counterparty",
+            "description": "Denominator: transactions with non-null counterparty"
+          },
+          "total_volume_with_counterparty": {
+            "type": "number",
+            "title": "Total Volume With Counterparty",
+            "description": "Denominator: gross turnover amount in INR"
+          },
+          "internal_txn_count_share": {
+            "type": "number",
+            "title": "Internal Txn Count Share",
+            "description": "Share of transaction count flowing to/from verified accounts"
+          },
+          "internal_txn_amount_share": {
+            "type": "number",
+            "title": "Internal Txn Amount Share",
+            "description": "Share of transaction amount flowing to/from verified accounts"
+          },
+          "unresolved_txn_count_share": {
+            "type": "number",
+            "title": "Unresolved Txn Count Share",
+            "description": "Share of transaction count with unresolved account endpoints"
+          },
+          "unresolved_txn_amount_share": {
+            "type": "number",
+            "title": "Unresolved Txn Amount Share",
+            "description": "Share of transaction amount with unresolved account endpoints"
+          },
+          "external_txn_count_share": {
+            "type": "number",
+            "title": "External Txn Count Share",
+            "description": "Share of transaction count flowing to external merchants/endpoints"
+          },
+          "external_txn_amount_share": {
+            "type": "number",
+            "title": "External Txn Amount Share",
+            "description": "Share of transaction amount flowing to external merchants/endpoints"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total_transactions_with_counterparty",
+          "total_volume_with_counterparty",
+          "internal_txn_count_share",
+          "internal_txn_amount_share",
+          "unresolved_txn_count_share",
+          "unresolved_txn_amount_share",
+          "external_txn_count_share",
+          "external_txn_amount_share"
+        ],
+        "title": "TransactionWeightedEndpointMix",
+        "description": "Volume- and count-weighted transaction flow breakdown across endpoint classes."
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "VerificationAction": {
+        "properties": {
+          "action_id": {
+            "type": "string",
+            "title": "Action Id",
+            "description": "Unique action rule identifier (e.g. ACT-UNRESOLVED-01)"
+          },
+          "recommendation_title": {
+            "type": "string",
+            "title": "Recommendation Title",
+            "description": "Concise imperative action title"
+          },
+          "action_type": {
+            "$ref": "#/components/schemas/VerificationActionType",
+            "description": "Category of verification action"
+          },
+          "priority": {
+            "$ref": "#/components/schemas/VerificationPriority",
+            "description": "Urgency priority"
+          },
+          "priority_rationale": {
+            "type": "string",
+            "title": "Priority Rationale",
+            "description": "Justification for assigned priority tier"
+          },
+          "trigger_gap": {
+            "type": "string",
+            "title": "Trigger Gap",
+            "description": "Documented data gap or unobservable attribute triggering the action"
+          },
+          "triggering_evidence_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Triggering Evidence Ids",
+            "description": "IDs of triggering Evidence Ledger assertions"
+          },
+          "missing_information": {
+            "type": "string",
+            "title": "Missing Information",
+            "description": "Exact field or relationship missing from dataset"
+          },
+          "required_source": {
+            "type": "string",
+            "title": "Required Source",
+            "description": "Specific external database, system, or authority required"
+          },
+          "owner_role": {
+            "type": "string",
+            "title": "Owner Role",
+            "description": "Role responsible for executing the verification"
+          },
+          "required_permissions": {
+            "type": "string",
+            "title": "Required Permissions",
+            "description": "Operational or legal permission tier required"
+          },
+          "expected_verification_outcome": {
+            "type": "string",
+            "title": "Expected Verification Outcome",
+            "description": "Expected diagnostic resolution upon completing check"
+          },
+          "supporting_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Supporting Ids",
+            "description": "Referenced entity or transaction identifiers"
+          },
+          "rationale": {
+            "type": "string",
+            "title": "Rationale",
+            "description": "Why this action is justified by available records"
+          },
+          "limitations": {
+            "type": "string",
+            "title": "Limitations",
+            "description": "What this check will NOT prove or cannot achieve"
+          },
+          "rule_version": {
+            "type": "string",
+            "title": "Rule Version",
+            "description": "Rule catalog specification version",
+            "default": "1.0.0"
+          }
+        },
+        "type": "object",
+        "required": [
+          "action_id",
+          "recommendation_title",
+          "action_type",
+          "priority",
+          "priority_rationale",
+          "trigger_gap",
+          "missing_information",
+          "required_source",
+          "owner_role",
+          "required_permissions",
+          "expected_verification_outcome",
+          "rationale",
+          "limitations"
+        ],
+        "title": "VerificationAction",
+        "description": "A concrete, deterministic verification action triggered by a specific data gap."
+      },
+      "VerificationActionType": {
+        "type": "string",
+        "enum": [
+          "CORE_BANKING_LOOKUP",
+          "CLEARING_OPERATIONS_REQUEST",
+          "INTER_BANK_COORDINATION",
+          "CHANNEL_LOG_AUDIT",
+          "TRANSACTION_JOURNAL_REVIEW",
+          "KYC_RE_VERIFICATION"
+        ],
+        "title": "VerificationActionType"
+      },
+      "VerificationPriority": {
+        "type": "string",
+        "enum": [
+          "HIGH",
+          "MEDIUM",
+          "LOW"
+        ],
+        "title": "VerificationPriority"
+      },
+      "VerificationRecommendationResponse": {
+        "properties": {
+          "account_id": {
+            "type": "string",
+            "title": "Account Id"
+          },
+          "total_recommended_actions": {
+            "type": "integer",
+            "title": "Total Recommended Actions"
+          },
+          "actions": {
+            "items": {
+              "$ref": "#/components/schemas/VerificationAction"
+            },
+            "type": "array",
+            "title": "Actions"
+          },
+          "disclaimer": {
+            "type": "string",
+            "title": "Disclaimer",
+            "default": "Verification actions are deterministic diagnostic steps to resolve identifiable data gaps. They do not constitute an instruction to freeze, report, or accuse an account holder."
+          }
+        },
+        "type": "object",
+        "required": [
+          "account_id",
+          "total_recommended_actions",
+          "actions"
+        ],
+        "title": "VerificationRecommendationResponse",
+        "description": "List of deterministic verification recommendations for an account."
+      }
+    }
+  }
+}
