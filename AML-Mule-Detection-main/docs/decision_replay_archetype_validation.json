@@ -1,0 +1,118 @@
+{
+  "metadata": {
+    "timestamp": "2026-11-23T18:45:55Z",
+    "benchmark": "Decision Replay Multi-Archetype & Tamper Verification",
+    "canonical_standard": "RFC-8785 Canonical JSON",
+    "hash_algorithm": "SHA-256",
+    "floating_point_tolerance": 1e-06,
+    "governance_distinction": {
+      "cryptographic_integrity_verification": "Cryptographic integrity verification (implemented in MULE-X via RFC-8785 canonical JSON serialization and SHA-256 asset manifests) computes verifiable mathematical fingerprints of historical inputs, model weights, and output decisions. It guarantees tamper-EVIDENT verification: any modification to data, model weights, or decision thresholds causes an instantaneous cryptographic hash mismatch.",
+      "tamper_proof_storage": "Tamper-proof storage is a physical and infrastructure-level guarantee (e.g. Write-Once-Read-Many [WORM] optical/tape storage, Hardware Security Modules [HSMs], or append-only distributed ledgers) that physically prevents deletion or modification of underlying bytes. Cryptographic hashing provides proof of alteration, whereas tamper-proof media prevents the alteration itself. In institutional banking compliance, both layers must be deployed in tandem."
+    }
+  },
+  "archetype_replay_results": {
+    "Normal_Savings": {
+      "account_id": "ACCT_159056",
+      "assessment_id": "ASSESS_ACCT_159056_4e9933ec",
+      "input_hash_match": true,
+      "output_hash_match": true,
+      "tier_policy_match": true,
+      "artifact_manifest_valid": true,
+      "exact_bit_identical": true,
+      "floating_point_tolerance": 1e-06,
+      "execution_time_ms": 52.84,
+      "archetype_name": "Normal_Savings",
+      "description": "Standard Active Retail Savings Account"
+    },
+    "Critical_Burst_Mule": {
+      "account_id": "ACCT_156301",
+      "assessment_id": "ASSESS_ACCT_156301_433933de",
+      "input_hash_match": true,
+      "output_hash_match": true,
+      "tier_policy_match": true,
+      "artifact_manifest_valid": true,
+      "exact_bit_identical": true,
+      "floating_point_tolerance": 1e-06,
+      "execution_time_ms": 11.03,
+      "archetype_name": "Critical_Burst_Mule",
+      "description": "High-Velocity Burst Smurfing Mule Account"
+    },
+    "Commercial_Current": {
+      "account_id": "ACCT_006862",
+      "assessment_id": "ASSESS_ACCT_006862_21c63f3a",
+      "input_hash_match": true,
+      "output_hash_match": true,
+      "tier_policy_match": true,
+      "artifact_manifest_valid": true,
+      "exact_bit_identical": true,
+      "floating_point_tolerance": 1e-06,
+      "execution_time_ms": 8.52,
+      "archetype_name": "Commercial_Current",
+      "description": "Commercial / Current Enterprise Account"
+    },
+    "Unresolved_Endpoints": {
+      "account_id": "ACCT_156301",
+      "assessment_id": "ASSESS_ACCT_156301_433933de",
+      "input_hash_match": true,
+      "output_hash_match": true,
+      "tier_policy_match": true,
+      "artifact_manifest_valid": true,
+      "exact_bit_identical": true,
+      "floating_point_tolerance": 1e-06,
+      "execution_time_ms": 10.52,
+      "archetype_name": "Unresolved_Endpoints",
+      "description": "Account Transacting with Unmapped CBS Endpoints"
+    },
+    "Dormant_Low_Balance": {
+      "account_id": "ACCT_003324",
+      "assessment_id": "ASSESS_ACCT_003324_14db0328",
+      "input_hash_match": true,
+      "output_hash_match": true,
+      "tier_policy_match": true,
+      "artifact_manifest_valid": true,
+      "exact_bit_identical": true,
+      "floating_point_tolerance": 1e-06,
+      "execution_time_ms": 9.53,
+      "archetype_name": "Dormant_Low_Balance",
+      "description": "Dormant / Minimal Transaction Evidence Account"
+    },
+    "High_Txn_Volume": {
+      "account_id": "ACCT_097111",
+      "assessment_id": "ASSESS_ACCT_097111_d43788aa",
+      "input_hash_match": true,
+      "output_hash_match": true,
+      "tier_policy_match": true,
+      "artifact_manifest_valid": true,
+      "exact_bit_identical": true,
+      "floating_point_tolerance": 1e-06,
+      "execution_time_ms": 10.03,
+      "archetype_name": "High_Txn_Volume",
+      "description": "High Historical Transaction Volume Account"
+    }
+  },
+  "adversarial_tamper_results": {
+    "input_tamper_detected": {
+      "tamper_description": "Modified input avg_balance (+500,000 INR)",
+      "original_hash": "433933deb6b4421135e9a7c351306c22d48064b721f88614e235d942c50b15eb",
+      "tampered_hash": "9f53105be35c7f81763d169174465f2e5f3f2090398022e5869d07a665a02614",
+      "tamper_detected": true
+    },
+    "output_tamper_detected": {
+      "tamper_description": "Falsified output model_score (set to 0.05 / LOW)",
+      "original_hash": "38913c94ead72518a1ef15ce583126b571ccf5809c7959916611ebd9b32dd8e4",
+      "tampered_hash": "27d728e9a4710269c982c1fea749b6b667343b0bd6a5dee1801355eaf987da25",
+      "tamper_detected": true
+    },
+    "artifact_tamper_detected": {
+      "tamper_description": "Modified SHA-256 manifest for cb_models.pkl",
+      "expected_hash": "46f00241ac150ce241f765f5525e432c2bba8e48bce2b256c73be793146f2c0a",
+      "tampered_manifest_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "tamper_detected": true
+    },
+    "missing_artifact_handling": {
+      "path_tested": "models/non_existent_model_file.pkl",
+      "returned_sentinel": "MISSING_FILE",
+      "properly_flagged_as_missing": true
+    }
+  }
+}

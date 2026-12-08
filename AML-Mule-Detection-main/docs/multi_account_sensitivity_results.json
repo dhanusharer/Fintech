@@ -1,0 +1,1463 @@
+{
+  "benchmark_metadata": {
+    "total_accounts": 100,
+    "accounts_per_tier": 25,
+    "total_scenarios_evaluated": 60000,
+    "seeds_evaluated": 30,
+    "strategies_evaluated": 5,
+    "masking_rates": [
+      0.05,
+      0.1,
+      0.2,
+      0.4
+    ],
+    "total_execution_seconds": 589.5,
+    "model_prediction_invariance": true,
+    "model_score_stability_pct": 100.0,
+    "timestamp": "2026-11-23T17:56:21Z"
+  },
+  "strategy_summary": [
+    {
+      "strategy": "DEGREE_BIASED_MASKING",
+      "masking_rate": 0.05,
+      "total_evaluations": 3000,
+      "vol_retention_mean": 85.45,
+      "vol_retention_std": 16.95,
+      "vol_retention_median": 91.38,
+      "vol_retention_iqr": 15.71,
+      "vol_retention_ci_95": [
+        84.84,
+        86.06
+      ],
+      "degree_delta_mean": -4.61,
+      "degree_delta_std": 1.73,
+      "rank_stability_pct": 82.0,
+      "reco_stability_pct": 0.0
+    },
+    {
+      "strategy": "DEGREE_BIASED_MASKING",
+      "masking_rate": 0.1,
+      "total_evaluations": 3000,
+      "vol_retention_mean": 72.37,
+      "vol_retention_std": 24.78,
+      "vol_retention_median": 80.41,
+      "vol_retention_iqr": 27.05,
+      "vol_retention_ci_95": [
+        71.48,
+        73.26
+      ],
+      "degree_delta_mean": -9.75,
+      "degree_delta_std": 2.33,
+      "rank_stability_pct": 62.0,
+      "reco_stability_pct": 0.0
+    },
+    {
+      "strategy": "DEGREE_BIASED_MASKING",
+      "masking_rate": 0.2,
+      "total_evaluations": 3000,
+      "vol_retention_mean": 55.24,
+      "vol_retention_std": 27.98,
+      "vol_retention_median": 63.73,
+      "vol_retention_iqr": 48.36,
+      "vol_retention_ci_95": [
+        54.24,
+        56.25
+      ],
+      "degree_delta_mean": -19.83,
+      "degree_delta_std": 1.32,
+      "rank_stability_pct": 0.0,
+      "reco_stability_pct": 0.0
+    },
+    {
+      "strategy": "DEGREE_BIASED_MASKING",
+      "masking_rate": 0.4,
+      "total_evaluations": 3000,
+      "vol_retention_mean": 29.91,
+      "vol_retention_std": 25.08,
+      "vol_retention_median": 25.57,
+      "vol_retention_iqr": 47.27,
+      "vol_retention_ci_95": [
+        29.02,
+        30.81
+      ],
+      "degree_delta_mean": -40.19,
+      "degree_delta_std": 1.32,
+      "rank_stability_pct": 0.0,
+      "reco_stability_pct": 0.0
+    },
+    {
+      "strategy": "RANDOM_EDGE_MASKING",
+      "masking_rate": 0.05,
+      "total_evaluations": 3000,
+      "vol_retention_mean": 95.49,
+      "vol_retention_std": 6.65,
+      "vol_retention_median": 97.62,
+      "vol_retention_iqr": 5.52,
+      "vol_retention_ci_95": [
+        95.25,
+        95.73
+      ],
+      "degree_delta_mean": -4.61,
+      "degree_delta_std": 1.73,
+      "rank_stability_pct": 98.1,
+      "reco_stability_pct": 0.0
+    },
+    {
+      "strategy": "RANDOM_EDGE_MASKING",
+      "masking_rate": 0.1,
+      "total_evaluations": 3000,
+      "vol_retention_mean": 90.51,
+      "vol_retention_std": 9.69,
+      "vol_retention_median": 92.81,
+      "vol_retention_iqr": 9.7,
+      "vol_retention_ci_95": [
+        90.17,
+        90.86
+      ],
+      "degree_delta_mean": -9.75,
+      "degree_delta_std": 2.33,
+      "rank_stability_pct": 92.0,
+      "reco_stability_pct": 0.0
+    },
+    {
+      "strategy": "RANDOM_EDGE_MASKING",
+      "masking_rate": 0.2,
+      "total_evaluations": 3000,
+      "vol_retention_mean": 80.23,
+      "vol_retention_std": 13.4,
+      "vol_retention_median": 82.31,
+      "vol_retention_iqr": 15.06,
+      "vol_retention_ci_95": [
+        79.75,
+        80.71
+      ],
+      "degree_delta_mean": -19.83,
+      "degree_delta_std": 1.32,
+      "rank_stability_pct": 0.5,
+      "reco_stability_pct": 0.0
+    },
+    {
+      "strategy": "RANDOM_EDGE_MASKING",
+      "masking_rate": 0.4,
+      "total_evaluations": 3000,
+      "vol_retention_mean": 60.06,
+      "vol_retention_std": 16.67,
+      "vol_retention_median": 61.11,
+      "vol_retention_iqr": 20.26,
+      "vol_retention_ci_95": [
+        59.47,
+        60.66
+      ],
+      "degree_delta_mean": -40.19,
+      "degree_delta_std": 1.32,
+      "rank_stability_pct": 0.0,
+      "reco_stability_pct": 0.0
+    },
+    {
+      "strategy": "TEMPORAL_WINDOW_MASKING",
+      "masking_rate": 0.05,
+      "total_evaluations": 3000,
+      "vol_retention_mean": 94.27,
+      "vol_retention_std": 6.07,
+      "vol_retention_median": 96.26,
+      "vol_retention_iqr": 5.15,
+      "vol_retention_ci_95": [
+        94.06,
+        94.49
+      ],
+      "degree_delta_mean": -5.34,
+      "degree_delta_std": 10.99,
+      "rank_stability_pct": 86.0,
+      "reco_stability_pct": 0.0
+    },
+    {
+      "strategy": "TEMPORAL_WINDOW_MASKING",
+      "masking_rate": 0.1,
+      "total_evaluations": 3000,
+      "vol_retention_mean": 89.5,
+      "vol_retention_std": 8.19,
+      "vol_retention_median": 91.75,
+      "vol_retention_iqr": 8.1,
+      "vol_retention_ci_95": [
+        89.21,
+        89.79
+      ],
+      "degree_delta_mean": -8.54,
+      "degree_delta_std": 14.04,
+      "rank_stability_pct": 75.0,
+      "reco_stability_pct": 0.0
+    },
+    {
+      "strategy": "TEMPORAL_WINDOW_MASKING",
+      "masking_rate": 0.2,
+      "total_evaluations": 3000,
+      "vol_retention_mean": 79.4,
+      "vol_retention_std": 11.59,
+      "vol_retention_median": 82.56,
+      "vol_retention_iqr": 11.42,
+      "vol_retention_ci_95": [
+        78.98,
+        79.81
+      ],
+      "degree_delta_mean": -13.63,
+      "degree_delta_std": 17.73,
+      "rank_stability_pct": 47.0,
+      "reco_stability_pct": 0.0
+    },
+    {
+      "strategy": "TEMPORAL_WINDOW_MASKING",
+      "masking_rate": 0.4,
+      "total_evaluations": 3000,
+      "vol_retention_mean": 59.67,
+      "vol_retention_std": 13.79,
+      "vol_retention_median": 60.15,
+      "vol_retention_iqr": 16.03,
+      "vol_retention_ci_95": [
+        59.18,
+        60.17
+      ],
+      "degree_delta_mean": -20.65,
+      "degree_delta_std": 21.85,
+      "rank_stability_pct": 4.0,
+      "reco_stability_pct": 0.0
+    },
+    {
+      "strategy": "UNMAPPED_ENDPOINT_MASKING",
+      "masking_rate": 0.05,
+      "total_evaluations": 3000,
+      "vol_retention_mean": 95.53,
+      "vol_retention_std": 6.62,
+      "vol_retention_median": 97.67,
+      "vol_retention_iqr": 5.54,
+      "vol_retention_ci_95": [
+        95.29,
+        95.77
+      ],
+      "degree_delta_mean": -4.56,
+      "degree_delta_std": 1.79,
+      "rank_stability_pct": 98.2,
+      "reco_stability_pct": 0.0
+    },
+    {
+      "strategy": "UNMAPPED_ENDPOINT_MASKING",
+      "masking_rate": 0.1,
+      "total_evaluations": 3000,
+      "vol_retention_mean": 90.6,
+      "vol_retention_std": 9.68,
+      "vol_retention_median": 92.88,
+      "vol_retention_iqr": 9.8,
+      "vol_retention_ci_95": [
+        90.25,
+        90.95
+      ],
+      "degree_delta_mean": -9.65,
+      "degree_delta_std": 2.52,
+      "rank_stability_pct": 92.1,
+      "reco_stability_pct": 0.0
+    },
+    {
+      "strategy": "UNMAPPED_ENDPOINT_MASKING",
+      "masking_rate": 0.2,
+      "total_evaluations": 3000,
+      "vol_retention_mean": 80.64,
+      "vol_retention_std": 13.29,
+      "vol_retention_median": 82.55,
+      "vol_retention_iqr": 15.04,
+      "vol_retention_ci_95": [
+        80.16,
+        81.11
+      ],
+      "degree_delta_mean": -19.48,
+      "degree_delta_std": 2.77,
+      "rank_stability_pct": 2.5,
+      "reco_stability_pct": 0.0
+    },
+    {
+      "strategy": "UNMAPPED_ENDPOINT_MASKING",
+      "masking_rate": 0.4,
+      "total_evaluations": 3000,
+      "vol_retention_mean": 60.86,
+      "vol_retention_std": 17.05,
+      "vol_retention_median": 61.44,
+      "vol_retention_iqr": 20.56,
+      "vol_retention_ci_95": [
+        60.25,
+        61.47
+      ],
+      "degree_delta_mean": -39.47,
+      "degree_delta_std": 5.11,
+      "rank_stability_pct": 1.8,
+      "reco_stability_pct": 0.0
+    },
+    {
+      "strategy": "VOLUME_BIASED_MASKING",
+      "masking_rate": 0.05,
+      "total_evaluations": 3000,
+      "vol_retention_mean": 67.8,
+      "vol_retention_std": 20.27,
+      "vol_retention_median": 72.05,
+      "vol_retention_iqr": 28.34,
+      "vol_retention_ci_95": [
+        67.07,
+        68.52
+      ],
+      "degree_delta_mean": -4.61,
+      "degree_delta_std": 1.73,
+      "rank_stability_pct": 44.0,
+      "reco_stability_pct": 0.0
+    },
+    {
+      "strategy": "VOLUME_BIASED_MASKING",
+      "masking_rate": 0.1,
+      "total_evaluations": 3000,
+      "vol_retention_mean": 50.82,
+      "vol_retention_std": 22.56,
+      "vol_retention_median": 51.88,
+      "vol_retention_iqr": 33.12,
+      "vol_retention_ci_95": [
+        50.01,
+        51.63
+      ],
+      "degree_delta_mean": -9.75,
+      "degree_delta_std": 2.33,
+      "rank_stability_pct": 16.0,
+      "reco_stability_pct": 0.0
+    },
+    {
+      "strategy": "VOLUME_BIASED_MASKING",
+      "masking_rate": 0.2,
+      "total_evaluations": 3000,
+      "vol_retention_mean": 32.45,
+      "vol_retention_std": 19.41,
+      "vol_retention_median": 31.83,
+      "vol_retention_iqr": 32.13,
+      "vol_retention_ci_95": [
+        31.76,
+        33.14
+      ],
+      "degree_delta_mean": -19.83,
+      "degree_delta_std": 1.32,
+      "rank_stability_pct": 0.0,
+      "reco_stability_pct": 0.0
+    },
+    {
+      "strategy": "VOLUME_BIASED_MASKING",
+      "masking_rate": 0.4,
+      "total_evaluations": 3000,
+      "vol_retention_mean": 14.14,
+      "vol_retention_std": 12.32,
+      "vol_retention_median": 10.98,
+      "vol_retention_iqr": 20.67,
+      "vol_retention_ci_95": [
+        13.7,
+        14.58
+      ],
+      "degree_delta_mean": -40.19,
+      "degree_delta_std": 1.32,
+      "rank_stability_pct": 0.0,
+      "reco_stability_pct": 0.0
+    }
+  ],
+  "account_level_results": [
+    {
+      "account_id": "ACCT_044942",
+      "risk_tier": "CRITICAL",
+      "baseline_score": 0.9015282988548279,
+      "mean_vol_retention": 66.96,
+      "median_vol_retention": 79.19,
+      "std_vol_retention": 31.62,
+      "overall_robustness": "HIGHLY_FRAGILE",
+      "top_k_stability_score": 0.393,
+      "run_time_seconds": 18.45
+    },
+    {
+      "account_id": "ACCT_147589",
+      "risk_tier": "CRITICAL",
+      "baseline_score": 0.9775829315185547,
+      "mean_vol_retention": 71.7,
+      "median_vol_retention": 80.86,
+      "std_vol_retention": 24.66,
+      "overall_robustness": "MODERATELY_SENSITIVE",
+      "top_k_stability_score": 0.497,
+      "run_time_seconds": 11.49
+    },
+    {
+      "account_id": "ACCT_141274",
+      "risk_tier": "CRITICAL",
+      "baseline_score": 0.9791013598442078,
+      "mean_vol_retention": 54.44,
+      "median_vol_retention": 67.09,
+      "std_vol_retention": 36.2,
+      "overall_robustness": "HIGHLY_FRAGILE",
+      "top_k_stability_score": 0.337,
+      "run_time_seconds": 7.8
+    },
+    {
+      "account_id": "ACCT_166053",
+      "risk_tier": "CRITICAL",
+      "baseline_score": 0.9775256514549255,
+      "mean_vol_retention": 71.5,
+      "median_vol_retention": 87.2,
+      "std_vol_retention": 32.37,
+      "overall_robustness": "MODERATELY_SENSITIVE",
+      "top_k_stability_score": 0.477,
+      "run_time_seconds": 1.22
+    },
+    {
+      "account_id": "ACCT_030230",
+      "risk_tier": "CRITICAL",
+      "baseline_score": 0.9572569131851196,
+      "mean_vol_retention": 57.31,
+      "median_vol_retention": 64.16,
+      "std_vol_retention": 34.56,
+      "overall_robustness": "HIGHLY_FRAGILE",
+      "top_k_stability_score": 0.297,
+      "run_time_seconds": 9.42
+    },
+    {
+      "account_id": "ACCT_033850",
+      "risk_tier": "CRITICAL",
+      "baseline_score": 0.9729349613189697,
+      "mean_vol_retention": 65.58,
+      "median_vol_retention": 75.68,
+      "std_vol_retention": 30.43,
+      "overall_robustness": "HIGHLY_FRAGILE",
+      "top_k_stability_score": 0.243,
+      "run_time_seconds": 9.06
+    },
+    {
+      "account_id": "ACCT_053983",
+      "risk_tier": "CRITICAL",
+      "baseline_score": 0.9768757224082947,
+      "mean_vol_retention": 70.79,
+      "median_vol_retention": 85.03,
+      "std_vol_retention": 26.25,
+      "overall_robustness": "MODERATELY_SENSITIVE",
+      "top_k_stability_score": 0.43,
+      "run_time_seconds": 10.9
+    },
+    {
+      "account_id": "ACCT_153811",
+      "risk_tier": "CRITICAL",
+      "baseline_score": 0.8933943510055542,
+      "mean_vol_retention": 66.19,
+      "median_vol_retention": 80.34,
+      "std_vol_retention": 31.77,
+      "overall_robustness": "HIGHLY_FRAGILE",
+      "top_k_stability_score": 0.387,
+      "run_time_seconds": 10.76
+    },
+    {
+      "account_id": "ACCT_029179",
+      "risk_tier": "CRITICAL",
+      "baseline_score": 0.975255012512207,
+      "mean_vol_retention": 68.53,
+      "median_vol_retention": 68.54,
+      "std_vol_retention": 25.32,
+      "overall_robustness": "HIGHLY_FRAGILE",
+      "top_k_stability_score": 0.333,
+      "run_time_seconds": 2.23
+    },
+    {
+      "account_id": "ACCT_154652",
+      "risk_tier": "CRITICAL",
+      "baseline_score": 0.9686409831047058,
+      "mean_vol_retention": 69.25,
+      "median_vol_retention": 73.72,
+      "std_vol_retention": 26.3,
+      "overall_robustness": "MODERATELY_SENSITIVE",
+      "top_k_stability_score": 0.4,
+      "run_time_seconds": 3.15
+    },
+    {
+      "account_id": "ACCT_130839",
+      "risk_tier": "CRITICAL",
+      "baseline_score": 0.9237940907478333,
+      "mean_vol_retention": 76.45,
+      "median_vol_retention": 82.1,
+      "std_vol_retention": 21.03,
+      "overall_robustness": "MODERATELY_SENSITIVE",
+      "top_k_stability_score": 0.5,
+      "run_time_seconds": 2.56
+    },
+    {
+      "account_id": "ACCT_057795",
+      "risk_tier": "CRITICAL",
+      "baseline_score": 0.8782445192337036,
+      "mean_vol_retention": 68.07,
+      "median_vol_retention": 74.39,
+      "std_vol_retention": 29.8,
+      "overall_robustness": "HIGHLY_FRAGILE",
+      "top_k_stability_score": 0.28,
+      "run_time_seconds": 10.99
+    },
+    {
+      "account_id": "ACCT_190545",
+      "risk_tier": "CRITICAL",
+      "baseline_score": 0.9631525278091431,
+      "mean_vol_retention": 63.57,
+      "median_vol_retention": 60.96,
+      "std_vol_retention": 24.61,
+      "overall_robustness": "HIGHLY_FRAGILE",
+      "top_k_stability_score": 0.297,
+      "run_time_seconds": 8.59
+    },
+    {
+      "account_id": "ACCT_129873",
+      "risk_tier": "CRITICAL",
+      "baseline_score": 0.8803135752677917,
+      "mean_vol_retention": 70.51,
+      "median_vol_retention": 76.52,
+      "std_vol_retention": 22.36,
+      "overall_robustness": "MODERATELY_SENSITIVE",
+      "top_k_stability_score": 0.44,
+      "run_time_seconds": 3.86
+    },
+    {
+      "account_id": "ACCT_025705",
+      "risk_tier": "CRITICAL",
+      "baseline_score": 0.9289126396179199,
+      "mean_vol_retention": 65.17,
+      "median_vol_retention": 71.43,
+      "std_vol_retention": 28.28,
+      "overall_robustness": "HIGHLY_FRAGILE",
+      "top_k_stability_score": 0.347,
+      "run_time_seconds": 8.88
+    },
+    {
+      "account_id": "ACCT_085375",
+      "risk_tier": "CRITICAL",
+      "baseline_score": 0.9167754054069519,
+      "mean_vol_retention": 70.24,
+      "median_vol_retention": 81.81,
+      "std_vol_retention": 27.69,
+      "overall_robustness": "HIGHLY_FRAGILE",
+      "top_k_stability_score": 0.273,
+      "run_time_seconds": 10.88
+    },
+    {
+      "account_id": "ACCT_075716",
+      "risk_tier": "CRITICAL",
+      "baseline_score": 0.8941051959991455,
+      "mean_vol_retention": 56.28,
+      "median_vol_retention": 62.04,
+      "std_vol_retention": 34.55,
+      "overall_robustness": "HIGHLY_FRAGILE",
+      "top_k_stability_score": 0.237,
+      "run_time_seconds": 10.99
+    },
+    {
+      "account_id": "ACCT_144381",
+      "risk_tier": "CRITICAL",
+      "baseline_score": 0.8648271560668945,
+      "mean_vol_retention": 61.98,
+      "median_vol_retention": 74.35,
+      "std_vol_retention": 33.26,
+      "overall_robustness": "HIGHLY_FRAGILE",
+      "top_k_stability_score": 0.29,
+      "run_time_seconds": 10.89
+    },
+    {
+      "account_id": "ACCT_028785",
+      "risk_tier": "CRITICAL",
+      "baseline_score": 0.9614245891571045,
+      "mean_vol_retention": 75.55,
+      "median_vol_retention": 80.47,
+      "std_vol_retention": 20.73,
+      "overall_robustness": "MODERATELY_SENSITIVE",
+      "top_k_stability_score": 0.497,
+      "run_time_seconds": 10.94
+    },
+    {
+      "account_id": "ACCT_164397",
+      "risk_tier": "CRITICAL",
+      "baseline_score": 0.9591867923736572,
+      "mean_vol_retention": 52.59,
+      "median_vol_retention": 58.31,
+      "std_vol_retention": 38.54,
+      "overall_robustness": "HIGHLY_FRAGILE",
+      "top_k_stability_score": 0.16,
+      "run_time_seconds": 10.86
+    },
+    {
+      "account_id": "ACCT_016810",
+      "risk_tier": "CRITICAL",
+      "baseline_score": 0.8509148359298706,
+      "mean_vol_retention": 61.71,
+      "median_vol_retention": 70.45,
+      "std_vol_retention": 31.35,
+      "overall_robustness": "HIGHLY_FRAGILE",
+      "top_k_stability_score": 0.343,
+      "run_time_seconds": 10.91
+    },
+    {
+      "account_id": "ACCT_024046",
+      "risk_tier": "CRITICAL",
+      "baseline_score": 0.9483866095542908,
+      "mean_vol_retention": 60.33,
+      "median_vol_retention": 62.8,
+      "std_vol_retention": 32.11,
+      "overall_robustness": "HIGHLY_FRAGILE",
+      "top_k_stability_score": 0.193,
+      "run_time_seconds": 6.27
+    },
+    {
+      "account_id": "ACCT_066929",
+      "risk_tier": "CRITICAL",
+      "baseline_score": 0.9764328598976135,
+      "mean_vol_retention": 68.42,
+      "median_vol_retention": 73.14,
+      "std_vol_retention": 26.71,
+      "overall_robustness": "HIGHLY_FRAGILE",
+      "top_k_stability_score": 0.387,
+      "run_time_seconds": 11.27
+    },
+    {
+      "account_id": "ACCT_112156",
+      "risk_tier": "CRITICAL",
+      "baseline_score": 0.970366895198822,
+      "mean_vol_retention": 65.18,
+      "median_vol_retention": 72.09,
+      "std_vol_retention": 31.84,
+      "overall_robustness": "HIGHLY_FRAGILE",
+      "top_k_stability_score": 0.22,
+      "run_time_seconds": 11.06
+    },
+    {
+      "account_id": "ACCT_050229",
+      "risk_tier": "CRITICAL",
+      "baseline_score": 0.9763374924659729,
+      "mean_vol_retention": 72.26,
+      "median_vol_retention": 97.95,
+      "std_vol_retention": 34.4,
+      "overall_robustness": "MODERATELY_SENSITIVE",
+      "top_k_stability_score": 0.447,
+      "run_time_seconds": 0.69
+    },
+    {
+      "account_id": "ACCT_153436",
+      "risk_tier": "HIGH",
+      "baseline_score": 0.8202283978462219,
+      "mean_vol_retention": 60.6,
+      "median_vol_retention": 66.2,
+      "std_vol_retention": 36.35,
+      "overall_robustness": "HIGHLY_FRAGILE",
+      "top_k_stability_score": 0.187,
+      "run_time_seconds": 10.86
+    },
+    {
+      "account_id": "ACCT_100375",
+      "risk_tier": "HIGH",
+      "baseline_score": 0.7891655564308167,
+      "mean_vol_retention": 72.63,
+      "median_vol_retention": 81.73,
+      "std_vol_retention": 23.53,
+      "overall_robustness": "MODERATELY_SENSITIVE",
+      "top_k_stability_score": 0.45,
+      "run_time_seconds": 11.16
+    },
+    {
+      "account_id": "ACCT_020542",
+      "risk_tier": "HIGH",
+      "baseline_score": 0.7164702415466309,
+      "mean_vol_retention": 63.31,
+      "median_vol_retention": 73.69,
+      "std_vol_retention": 29.78,
+      "overall_robustness": "HIGHLY_FRAGILE",
+      "top_k_stability_score": 0.39,
+      "run_time_seconds": 8.59
+    },
+    {
+      "account_id": "ACCT_182651",
+      "risk_tier": "HIGH",
+      "baseline_score": 0.7747957706451416,
+      "mean_vol_retention": 69.0,
+      "median_vol_retention": 74.86,
+      "std_vol_retention": 25.28,
+      "overall_robustness": "HIGHLY_FRAGILE",
+      "top_k_stability_score": 0.3,
+      "run_time_seconds": 6.03
+    },
+    {
+      "account_id": "ACCT_025360",
+      "risk_tier": "HIGH",
+      "baseline_score": 0.8405613303184509,
+      "mean_vol_retention": 70.45,
+      "median_vol_retention": 94.08,
+      "std_vol_retention": 36.77,
+      "overall_robustness": "MODERATELY_SENSITIVE",
+      "top_k_stability_score": 0.487,
+      "run_time_seconds": 6.69
+    },
+    {
+      "account_id": "ACCT_013238",
+      "risk_tier": "HIGH",
+      "baseline_score": 0.8113925457000732,
+      "mean_vol_retention": 50.94,
+      "median_vol_retention": 62.5,
+      "std_vol_retention": 38.06,
+      "overall_robustness": "HIGHLY_FRAGILE",
+      "top_k_stability_score": 0.163,
+      "run_time_seconds": 6.04
+    },
+    {
+      "account_id": "ACCT_157332",
+      "risk_tier": "HIGH",
+      "baseline_score": 0.6960076689720154,
+      "mean_vol_retention": 48.0,
+      "median_vol_retention": 49.99,
+      "std_vol_retention": 39.93,
+      "overall_robustness": "HIGHLY_FRAGILE",
+      "top_k_stability_score": 0.277,
+      "run_time_seconds": 4.7
+    },
+    {
+      "account_id": "ACCT_149511",
+      "risk_tier": "HIGH",
+      "baseline_score": 0.7279754877090454,
+      "mean_vol_retention": 85.8,
+      "median_vol_retention": 100.0,
+      "std_vol_retention": 26.27,
+      "overall_robustness": "MODERATELY_SENSITIVE",
+      "top_k_stability_score": 0.6,
+      "run_time_seconds": 0.38
+    },
+    {
+      "account_id": "ACCT_174511",
+      "risk_tier": "HIGH",
+      "baseline_score": 0.8391125202178955,
+      "mean_vol_retention": 69.75,
+      "median_vol_retention": 75.26,
+      "std_vol_retention": 23.94,
+      "overall_robustness": "MODERATELY_SENSITIVE",
+      "top_k_stability_score": 0.45,
+      "run_time_seconds": 3.53
+    },
+    {
+      "account_id": "ACCT_016659",
+      "risk_tier": "HIGH",
+      "baseline_score": 0.7554934620857239,
+      "mean_vol_retention": 63.19,
+      "median_vol_retention": 72.61,
+      "std_vol_retention": 31.29,
+      "overall_robustness": "HIGHLY_FRAGILE",
+      "top_k_stability_score": 0.273,
+      "run_time_seconds": 2.23
+    },
+    {
+      "account_id": "ACCT_168634",
+      "risk_tier": "HIGH",
+      "baseline_score": 0.8402722477912903,
+      "mean_vol_retention": 72.7,
+      "median_vol_retention": 78.51,
+      "std_vol_retention": 22.03,
+      "overall_robustness": "MODERATELY_SENSITIVE",
+      "top_k_stability_score": 0.55,
+      "run_time_seconds": 3.47
+    },
+    {
+      "account_id": "ACCT_108350",
+      "risk_tier": "HIGH",
+      "baseline_score": 0.7953172326087952,
+      "mean_vol_retention": 74.89,
+      "median_vol_retention": 92.58,
+      "std_vol_retention": 28.23,
+      "overall_robustness": "MODERATELY_SENSITIVE",
+      "top_k_stability_score": 0.485,
+      "run_time_seconds": 0.41
+    },
+    {
+      "account_id": "ACCT_178673",
+      "risk_tier": "HIGH",
+      "baseline_score": 0.8059926629066467,
+      "mean_vol_retention": 71.33,
+      "median_vol_retention": 75.35,
+      "std_vol_retention": 23.56,
+      "overall_robustness": "MODERATELY_SENSITIVE",
+      "top_k_stability_score": 0.44,
+      "run_time_seconds": 4.0
+    },
+    {
+      "account_id": "ACCT_129675",
+      "risk_tier": "HIGH",
+      "baseline_score": 0.7569034099578857,
+      "mean_vol_retention": 65.7,
+      "median_vol_retention": 68.66,
+      "std_vol_retention": 25.83,
+      "overall_robustness": "HIGHLY_FRAGILE",
+      "top_k_stability_score": 0.287,
+      "run_time_seconds": 6.57
+    },
+    {
+      "account_id": "ACCT_118273",
+      "risk_tier": "HIGH",
+      "baseline_score": 0.7788147926330566,
+      "mean_vol_retention": 73.42,
+      "median_vol_retention": 79.58,
+      "std_vol_retention": 21.19,
+      "overall_robustness": "MODERATELY_SENSITIVE",
+      "top_k_stability_score": 0.447,
+      "run_time_seconds": 3.56
+    },
+    {
+      "account_id": "ACCT_036426",
+      "risk_tier": "HIGH",
+      "baseline_score": 0.713525116443634,
+      "mean_vol_retention": 67.54,
+      "median_vol_retention": 72.74,
+      "std_vol_retention": 28.2,
+      "overall_robustness": "HIGHLY_FRAGILE",
+      "top_k_stability_score": 0.39,
+      "run_time_seconds": 3.05
+    },
+    {
+      "account_id": "ACCT_083649",
+      "risk_tier": "HIGH",
+      "baseline_score": 0.8469261527061462,
+      "mean_vol_retention": 75.03,
+      "median_vol_retention": 80.14,
+      "std_vol_retention": 19.57,
+      "overall_robustness": "MODERATELY_SENSITIVE",
+      "top_k_stability_score": 0.5,
+      "run_time_seconds": 6.45
+    },
+    {
+      "account_id": "ACCT_006074",
+      "risk_tier": "HIGH",
+      "baseline_score": 0.8408674001693726,
+      "mean_vol_retention": 60.9,
+      "median_vol_retention": 57.21,
+      "std_vol_retention": 30.85,
+      "overall_robustness": "HIGHLY_FRAGILE",
+      "top_k_stability_score": 0.257,
+      "run_time_seconds": 3.73
+    },
+    {
+      "account_id": "ACCT_032001",
+      "risk_tier": "HIGH",
+      "baseline_score": 0.771583616733551,
+      "mean_vol_retention": 75.74,
+      "median_vol_retention": 85.18,
+      "std_vol_retention": 20.63,
+      "overall_robustness": "MODERATELY_SENSITIVE",
+      "top_k_stability_score": 0.5,
+      "run_time_seconds": 6.47
+    },
+    {
+      "account_id": "ACCT_102866",
+      "risk_tier": "HIGH",
+      "baseline_score": 0.8054820895195007,
+      "mean_vol_retention": 57.82,
+      "median_vol_retention": 68.82,
+      "std_vol_retention": 36.83,
+      "overall_robustness": "HIGHLY_FRAGILE",
+      "top_k_stability_score": 0.17,
+      "run_time_seconds": 3.77
+    },
+    {
+      "account_id": "ACCT_182148",
+      "risk_tier": "HIGH",
+      "baseline_score": 0.6977241635322571,
+      "mean_vol_retention": 60.14,
+      "median_vol_retention": 71.78,
+      "std_vol_retention": 34.89,
+      "overall_robustness": "HIGHLY_FRAGILE",
+      "top_k_stability_score": 0.23,
+      "run_time_seconds": 3.92
+    },
+    {
+      "account_id": "ACCT_045716",
+      "risk_tier": "HIGH",
+      "baseline_score": 0.7994253635406494,
+      "mean_vol_retention": 74.99,
+      "median_vol_retention": 80.05,
+      "std_vol_retention": 20.27,
+      "overall_robustness": "MODERATELY_SENSITIVE",
+      "top_k_stability_score": 0.537,
+      "run_time_seconds": 6.62
+    },
+    {
+      "account_id": "ACCT_057065",
+      "risk_tier": "HIGH",
+      "baseline_score": 0.7770118713378906,
+      "mean_vol_retention": 59.85,
+      "median_vol_retention": 65.79,
+      "std_vol_retention": 28.94,
+      "overall_robustness": "HIGHLY_FRAGILE",
+      "top_k_stability_score": 0.19,
+      "run_time_seconds": 6.46
+    },
+    {
+      "account_id": "ACCT_191181",
+      "risk_tier": "HIGH",
+      "baseline_score": 0.716644287109375,
+      "mean_vol_retention": 68.78,
+      "median_vol_retention": 71.47,
+      "std_vol_retention": 26.21,
+      "overall_robustness": "HIGHLY_FRAGILE",
+      "top_k_stability_score": 0.34,
+      "run_time_seconds": 4.21
+    },
+    {
+      "account_id": "ACCT_118299",
+      "risk_tier": "HIGH",
+      "baseline_score": 0.701103687286377,
+      "mean_vol_retention": 57.49,
+      "median_vol_retention": 83.81,
+      "std_vol_retention": 39.86,
+      "overall_robustness": "HIGHLY_FRAGILE",
+      "top_k_stability_score": 0.343,
+      "run_time_seconds": 2.27
+    },
+    {
+      "account_id": "ACCT_186509",
+      "risk_tier": "MEDIUM",
+      "baseline_score": 0.5217897295951843,
+      "mean_vol_retention": 72.6,
+      "median_vol_retention": 73.71,
+      "std_vol_retention": 25.39,
+      "overall_robustness": "MODERATELY_SENSITIVE",
+      "top_k_stability_score": 0.443,
+      "run_time_seconds": 2.36
+    },
+    {
+      "account_id": "ACCT_176413",
+      "risk_tier": "MEDIUM",
+      "baseline_score": 0.4447733163833618,
+      "mean_vol_retention": 72.28,
+      "median_vol_retention": 75.45,
+      "std_vol_retention": 21.9,
+      "overall_robustness": "MODERATELY_SENSITIVE",
+      "top_k_stability_score": 0.45,
+      "run_time_seconds": 6.56
+    },
+    {
+      "account_id": "ACCT_171175",
+      "risk_tier": "MEDIUM",
+      "baseline_score": 0.47988757491111755,
+      "mean_vol_retention": 65.12,
+      "median_vol_retention": 85.97,
+      "std_vol_retention": 33.37,
+      "overall_robustness": "HIGHLY_FRAGILE",
+      "top_k_stability_score": 0.29,
+      "run_time_seconds": 5.44
+    },
+    {
+      "account_id": "ACCT_167013",
+      "risk_tier": "MEDIUM",
+      "baseline_score": 0.6161132454872131,
+      "mean_vol_retention": 62.08,
+      "median_vol_retention": 70.24,
+      "std_vol_retention": 30.46,
+      "overall_robustness": "HIGHLY_FRAGILE",
+      "top_k_stability_score": 0.387,
+      "run_time_seconds": 5.79
+    },
+    {
+      "account_id": "ACCT_193264",
+      "risk_tier": "MEDIUM",
+      "baseline_score": 0.5903325080871582,
+      "mean_vol_retention": 61.35,
+      "median_vol_retention": 66.93,
+      "std_vol_retention": 33.04,
+      "overall_robustness": "HIGHLY_FRAGILE",
+      "top_k_stability_score": 0.243,
+      "run_time_seconds": 3.42
+    },
+    {
+      "account_id": "ACCT_168716",
+      "risk_tier": "MEDIUM",
+      "baseline_score": 0.5606786012649536,
+      "mean_vol_retention": 68.6,
+      "median_vol_retention": 95.76,
+      "std_vol_retention": 38.17,
+      "overall_robustness": "MODERATELY_SENSITIVE",
+      "top_k_stability_score": 0.443,
+      "run_time_seconds": 3.34
+    },
+    {
+      "account_id": "ACCT_039152",
+      "risk_tier": "MEDIUM",
+      "baseline_score": 0.6119312644004822,
+      "mean_vol_retention": 73.61,
+      "median_vol_retention": 78.9,
+      "std_vol_retention": 19.54,
+      "overall_robustness": "MODERATELY_SENSITIVE",
+      "top_k_stability_score": 0.497,
+      "run_time_seconds": 6.17
+    },
+    {
+      "account_id": "ACCT_088785",
+      "risk_tier": "MEDIUM",
+      "baseline_score": 0.659881055355072,
+      "mean_vol_retention": 65.43,
+      "median_vol_retention": 72.7,
+      "std_vol_retention": 28.52,
+      "overall_robustness": "HIGHLY_FRAGILE",
+      "top_k_stability_score": 0.327,
+      "run_time_seconds": 4.97
+    },
+    {
+      "account_id": "ACCT_172466",
+      "risk_tier": "MEDIUM",
+      "baseline_score": 0.6706113815307617,
+      "mean_vol_retention": 61.21,
+      "median_vol_retention": 72.15,
+      "std_vol_retention": 32.99,
+      "overall_robustness": "HIGHLY_FRAGILE",
+      "top_k_stability_score": 0.197,
+      "run_time_seconds": 6.64
+    },
+    {
+      "account_id": "ACCT_188575",
+      "risk_tier": "MEDIUM",
+      "baseline_score": 0.4007716774940491,
+      "mean_vol_retention": 55.99,
+      "median_vol_retention": 61.17,
+      "std_vol_retention": 33.96,
+      "overall_robustness": "HIGHLY_FRAGILE",
+      "top_k_stability_score": 0.283,
+      "run_time_seconds": 3.6
+    },
+    {
+      "account_id": "ACCT_086963",
+      "risk_tier": "MEDIUM",
+      "baseline_score": 0.44247791171073914,
+      "mean_vol_retention": 72.43,
+      "median_vol_retention": 76.69,
+      "std_vol_retention": 19.29,
+      "overall_robustness": "MODERATELY_SENSITIVE",
+      "top_k_stability_score": 0.45,
+      "run_time_seconds": 4.36
+    },
+    {
+      "account_id": "ACCT_133325",
+      "risk_tier": "MEDIUM",
+      "baseline_score": 0.515190064907074,
+      "mean_vol_retention": 73.28,
+      "median_vol_retention": 79.25,
+      "std_vol_retention": 21.39,
+      "overall_robustness": "MODERATELY_SENSITIVE",
+      "top_k_stability_score": 0.443,
+      "run_time_seconds": 4.85
+    },
+    {
+      "account_id": "ACCT_187646",
+      "risk_tier": "MEDIUM",
+      "baseline_score": 0.4067098796367645,
+      "mean_vol_retention": 78.21,
+      "median_vol_retention": 80.45,
+      "std_vol_retention": 17.72,
+      "overall_robustness": "MODERATELY_SENSITIVE",
+      "top_k_stability_score": 0.5,
+      "run_time_seconds": 0.45
+    },
+    {
+      "account_id": "ACCT_091121",
+      "risk_tier": "MEDIUM",
+      "baseline_score": 0.6242440342903137,
+      "mean_vol_retention": 67.75,
+      "median_vol_retention": 72.02,
+      "std_vol_retention": 24.27,
+      "overall_robustness": "HIGHLY_FRAGILE",
+      "top_k_stability_score": 0.393,
+      "run_time_seconds": 1.35
+    },
+    {
+      "account_id": "ACCT_086792",
+      "risk_tier": "MEDIUM",
+      "baseline_score": 0.5038167834281921,
+      "mean_vol_retention": 61.08,
+      "median_vol_retention": 63.68,
+      "std_vol_retention": 32.41,
+      "overall_robustness": "HIGHLY_FRAGILE",
+      "top_k_stability_score": 0.187,
+      "run_time_seconds": 6.36
+    },
+    {
+      "account_id": "ACCT_152490",
+      "risk_tier": "MEDIUM",
+      "baseline_score": 0.5736875534057617,
+      "mean_vol_retention": 58.76,
+      "median_vol_retention": 68.48,
+      "std_vol_retention": 36.69,
+      "overall_robustness": "HIGHLY_FRAGILE",
+      "top_k_stability_score": 0.29,
+      "run_time_seconds": 6.48
+    },
+    {
+      "account_id": "ACCT_080398",
+      "risk_tier": "MEDIUM",
+      "baseline_score": 0.4448811113834381,
+      "mean_vol_retention": 77.18,
+      "median_vol_retention": 80.98,
+      "std_vol_retention": 16.83,
+      "overall_robustness": "MODERATELY_SENSITIVE",
+      "top_k_stability_score": 0.5,
+      "run_time_seconds": 6.46
+    },
+    {
+      "account_id": "ACCT_179767",
+      "risk_tier": "MEDIUM",
+      "baseline_score": 0.4041524827480316,
+      "mean_vol_retention": 75.86,
+      "median_vol_retention": 81.75,
+      "std_vol_retention": 21.14,
+      "overall_robustness": "MODERATELY_SENSITIVE",
+      "top_k_stability_score": 0.5,
+      "run_time_seconds": 1.23
+    },
+    {
+      "account_id": "ACCT_173525",
+      "risk_tier": "MEDIUM",
+      "baseline_score": 0.4651799499988556,
+      "mean_vol_retention": 73.33,
+      "median_vol_retention": 78.97,
+      "std_vol_retention": 21.32,
+      "overall_robustness": "MODERATELY_SENSITIVE",
+      "top_k_stability_score": 0.497,
+      "run_time_seconds": 5.6
+    },
+    {
+      "account_id": "ACCT_010151",
+      "risk_tier": "MEDIUM",
+      "baseline_score": 0.4666537046432495,
+      "mean_vol_retention": 65.9,
+      "median_vol_retention": 99.34,
+      "std_vol_retention": 46.64,
+      "overall_robustness": "MODERATELY_SENSITIVE",
+      "top_k_stability_score": 0.447,
+      "run_time_seconds": 0.38
+    },
+    {
+      "account_id": "ACCT_165469",
+      "risk_tier": "MEDIUM",
+      "baseline_score": 0.4057636857032776,
+      "mean_vol_retention": 64.26,
+      "median_vol_retention": 76.44,
+      "std_vol_retention": 31.42,
+      "overall_robustness": "HIGHLY_FRAGILE",
+      "top_k_stability_score": 0.397,
+      "run_time_seconds": 4.8
+    },
+    {
+      "account_id": "ACCT_158684",
+      "risk_tier": "MEDIUM",
+      "baseline_score": 0.5240055322647095,
+      "mean_vol_retention": 65.98,
+      "median_vol_retention": 71.97,
+      "std_vol_retention": 28.63,
+      "overall_robustness": "HIGHLY_FRAGILE",
+      "top_k_stability_score": 0.343,
+      "run_time_seconds": 6.55
+    },
+    {
+      "account_id": "ACCT_020593",
+      "risk_tier": "MEDIUM",
+      "baseline_score": 0.4770159125328064,
+      "mean_vol_retention": 72.07,
+      "median_vol_retention": 76.72,
+      "std_vol_retention": 21.17,
+      "overall_robustness": "MODERATELY_SENSITIVE",
+      "top_k_stability_score": 0.45,
+      "run_time_seconds": 6.02
+    },
+    {
+      "account_id": "ACCT_169887",
+      "risk_tier": "MEDIUM",
+      "baseline_score": 0.5226901173591614,
+      "mean_vol_retention": 70.15,
+      "median_vol_retention": 75.71,
+      "std_vol_retention": 23.22,
+      "overall_robustness": "MODERATELY_SENSITIVE",
+      "top_k_stability_score": 0.493,
+      "run_time_seconds": 5.92
+    },
+    {
+      "account_id": "ACCT_114118",
+      "risk_tier": "MEDIUM",
+      "baseline_score": 0.575766921043396,
+      "mean_vol_retention": 70.96,
+      "median_vol_retention": 80.06,
+      "std_vol_retention": 24.76,
+      "overall_robustness": "MODERATELY_SENSITIVE",
+      "top_k_stability_score": 0.4,
+      "run_time_seconds": 6.42
+    },
+    {
+      "account_id": "ACCT_010102",
+      "risk_tier": "LOW",
+      "baseline_score": 0.037331048399209976,
+      "mean_vol_retention": 72.14,
+      "median_vol_retention": 75.07,
+      "std_vol_retention": 18.99,
+      "overall_robustness": "MODERATELY_SENSITIVE",
+      "top_k_stability_score": 0.45,
+      "run_time_seconds": 2.55
+    },
+    {
+      "account_id": "ACCT_070382",
+      "risk_tier": "LOW",
+      "baseline_score": 0.03498685732483864,
+      "mean_vol_retention": 77.17,
+      "median_vol_retention": 80.51,
+      "std_vol_retention": 17.81,
+      "overall_robustness": "MODERATELY_SENSITIVE",
+      "top_k_stability_score": 0.55,
+      "run_time_seconds": 3.91
+    },
+    {
+      "account_id": "ACCT_176005",
+      "risk_tier": "LOW",
+      "baseline_score": 0.02782924845814705,
+      "mean_vol_retention": 75.95,
+      "median_vol_retention": 81.22,
+      "std_vol_retention": 16.83,
+      "overall_robustness": "MODERATELY_SENSITIVE",
+      "top_k_stability_score": 0.5,
+      "run_time_seconds": 4.29
+    },
+    {
+      "account_id": "ACCT_167553",
+      "risk_tier": "LOW",
+      "baseline_score": 0.029405709356069565,
+      "mean_vol_retention": 73.81,
+      "median_vol_retention": 82.43,
+      "std_vol_retention": 24.21,
+      "overall_robustness": "MODERATELY_SENSITIVE",
+      "top_k_stability_score": 0.43,
+      "run_time_seconds": 6.42
+    },
+    {
+      "account_id": "ACCT_182491",
+      "risk_tier": "LOW",
+      "baseline_score": 0.06238020583987236,
+      "mean_vol_retention": 75.52,
+      "median_vol_retention": 80.05,
+      "std_vol_retention": 18.02,
+      "overall_robustness": "MODERATELY_SENSITIVE",
+      "top_k_stability_score": 0.55,
+      "run_time_seconds": 6.45
+    },
+    {
+      "account_id": "ACCT_048289",
+      "risk_tier": "LOW",
+      "baseline_score": 0.02946658432483673,
+      "mean_vol_retention": 77.86,
+      "median_vol_retention": 87.16,
+      "std_vol_retention": 23.06,
+      "overall_robustness": "MODERATELY_SENSITIVE",
+      "top_k_stability_score": 0.477,
+      "run_time_seconds": 2.39
+    },
+    {
+      "account_id": "ACCT_036824",
+      "risk_tier": "LOW",
+      "baseline_score": 0.02546560950577259,
+      "mean_vol_retention": 73.29,
+      "median_vol_retention": 83.97,
+      "std_vol_retention": 26.44,
+      "overall_robustness": "HIGHLY_FRAGILE",
+      "top_k_stability_score": 0.25,
+      "run_time_seconds": 6.52
+    },
+    {
+      "account_id": "ACCT_082885",
+      "risk_tier": "LOW",
+      "baseline_score": 0.062250860035419464,
+      "mean_vol_retention": 66.68,
+      "median_vol_retention": 72.63,
+      "std_vol_retention": 27.47,
+      "overall_robustness": "MODERATELY_SENSITIVE",
+      "top_k_stability_score": 0.4,
+      "run_time_seconds": 5.02
+    },
+    {
+      "account_id": "ACCT_191789",
+      "risk_tier": "LOW",
+      "baseline_score": 0.02798682451248169,
+      "mean_vol_retention": 80.08,
+      "median_vol_retention": 92.23,
+      "std_vol_retention": 25.05,
+      "overall_robustness": "MODERATELY_SENSITIVE",
+      "top_k_stability_score": 0.55,
+      "run_time_seconds": 7.38
+    },
+    {
+      "account_id": "ACCT_092736",
+      "risk_tier": "LOW",
+      "baseline_score": 0.273395299911499,
+      "mean_vol_retention": 69.73,
+      "median_vol_retention": 79.81,
+      "std_vol_retention": 27.35,
+      "overall_robustness": "MODERATELY_SENSITIVE",
+      "top_k_stability_score": 0.497,
+      "run_time_seconds": 7.36
+    },
+    {
+      "account_id": "ACCT_142714",
+      "risk_tier": "LOW",
+      "baseline_score": 0.028706852346658707,
+      "mean_vol_retention": 78.02,
+      "median_vol_retention": 84.88,
+      "std_vol_retention": 20.83,
+      "overall_robustness": "MODERATELY_SENSITIVE",
+      "top_k_stability_score": 0.5,
+      "run_time_seconds": 5.67
+    },
+    {
+      "account_id": "ACCT_155846",
+      "risk_tier": "LOW",
+      "baseline_score": 0.025859873741865158,
+      "mean_vol_retention": 76.88,
+      "median_vol_retention": 78.25,
+      "std_vol_retention": 15.74,
+      "overall_robustness": "MODERATELY_SENSITIVE",
+      "top_k_stability_score": 0.55,
+      "run_time_seconds": 2.37
+    },
+    {
+      "account_id": "ACCT_059633",
+      "risk_tier": "LOW",
+      "baseline_score": 0.03128942474722862,
+      "mean_vol_retention": 80.26,
+      "median_vol_retention": 91.77,
+      "std_vol_retention": 22.38,
+      "overall_robustness": "MODERATELY_SENSITIVE",
+      "top_k_stability_score": 0.55,
+      "run_time_seconds": 6.55
+    },
+    {
+      "account_id": "ACCT_156779",
+      "risk_tier": "LOW",
+      "baseline_score": 0.026004822924733162,
+      "mean_vol_retention": 77.67,
+      "median_vol_retention": 83.24,
+      "std_vol_retention": 16.66,
+      "overall_robustness": "MODERATELY_SENSITIVE",
+      "top_k_stability_score": 0.55,
+      "run_time_seconds": 6.5
+    },
+    {
+      "account_id": "ACCT_066178",
+      "risk_tier": "LOW",
+      "baseline_score": 0.04055621847510338,
+      "mean_vol_retention": 73.94,
+      "median_vol_retention": 77.71,
+      "std_vol_retention": 18.02,
+      "overall_robustness": "MODERATELY_SENSITIVE",
+      "top_k_stability_score": 0.42,
+      "run_time_seconds": 5.53
+    },
+    {
+      "account_id": "ACCT_130397",
+      "risk_tier": "LOW",
+      "baseline_score": 0.026993384584784508,
+      "mean_vol_retention": 77.75,
+      "median_vol_retention": 84.66,
+      "std_vol_retention": 18.64,
+      "overall_robustness": "MODERATELY_SENSITIVE",
+      "top_k_stability_score": 0.497,
+      "run_time_seconds": 6.49
+    },
+    {
+      "account_id": "ACCT_124293",
+      "risk_tier": "LOW",
+      "baseline_score": 0.026615137234330177,
+      "mean_vol_retention": 78.63,
+      "median_vol_retention": 82.41,
+      "std_vol_retention": 18.73,
+      "overall_robustness": "MODERATELY_SENSITIVE",
+      "top_k_stability_score": 0.55,
+      "run_time_seconds": 6.47
+    },
+    {
+      "account_id": "ACCT_141754",
+      "risk_tier": "LOW",
+      "baseline_score": 0.026733219623565674,
+      "mean_vol_retention": 82.88,
+      "median_vol_retention": 93.4,
+      "std_vol_retention": 19.16,
+      "overall_robustness": "MODERATELY_SENSITIVE",
+      "top_k_stability_score": 0.55,
+      "run_time_seconds": 3.61
+    },
+    {
+      "account_id": "ACCT_122437",
+      "risk_tier": "LOW",
+      "baseline_score": 0.04036581888794899,
+      "mean_vol_retention": 77.71,
+      "median_vol_retention": 81.28,
+      "std_vol_retention": 16.46,
+      "overall_robustness": "MODERATELY_SENSITIVE",
+      "top_k_stability_score": 0.55,
+      "run_time_seconds": 6.5
+    },
+    {
+      "account_id": "ACCT_122495",
+      "risk_tier": "LOW",
+      "baseline_score": 0.035751841962337494,
+      "mean_vol_retention": 76.11,
+      "median_vol_retention": 81.85,
+      "std_vol_retention": 17.66,
+      "overall_robustness": "MODERATELY_SENSITIVE",
+      "top_k_stability_score": 0.5,
+      "run_time_seconds": 6.29
+    },
+    {
+      "account_id": "ACCT_080758",
+      "risk_tier": "LOW",
+      "baseline_score": 0.33996763825416565,
+      "mean_vol_retention": 75.92,
+      "median_vol_retention": 81.65,
+      "std_vol_retention": 19.3,
+      "overall_robustness": "MODERATELY_SENSITIVE",
+      "top_k_stability_score": 0.45,
+      "run_time_seconds": 6.45
+    },
+    {
+      "account_id": "ACCT_119437",
+      "risk_tier": "LOW",
+      "baseline_score": 0.032346125692129135,
+      "mean_vol_retention": 72.88,
+      "median_vol_retention": 89.84,
+      "std_vol_retention": 31.8,
+      "overall_robustness": "MODERATELY_SENSITIVE",
+      "top_k_stability_score": 0.497,
+      "run_time_seconds": 2.47
+    },
+    {
+      "account_id": "ACCT_062352",
+      "risk_tier": "LOW",
+      "baseline_score": 0.0407126359641552,
+      "mean_vol_retention": 75.15,
+      "median_vol_retention": 78.59,
+      "std_vol_retention": 16.35,
+      "overall_robustness": "HIGHLY_FRAGILE",
+      "top_k_stability_score": 0.397,
+      "run_time_seconds": 6.45
+    },
+    {
+      "account_id": "ACCT_091902",
+      "risk_tier": "LOW",
+      "baseline_score": 0.025295771658420563,
+      "mean_vol_retention": 77.11,
+      "median_vol_retention": 83.12,
+      "std_vol_retention": 18.29,
+      "overall_robustness": "MODERATELY_SENSITIVE",
+      "top_k_stability_score": 0.55,
+      "run_time_seconds": 6.86
+    },
+    {
+      "account_id": "ACCT_043940",
+      "risk_tier": "LOW",
+      "baseline_score": 0.044132381677627563,
+      "mean_vol_retention": 75.59,
+      "median_vol_retention": 81.31,
+      "std_vol_retention": 16.98,
+      "overall_robustness": "MODERATELY_SENSITIVE",
+      "top_k_stability_score": 0.497,
+      "run_time_seconds": 4.04
+    }
+  ]
+}

@@ -1,0 +1,515 @@
+{
+  "tables": {
+    "accounts.parquet": {
+      "path": "data\\accounts.parquet",
+      "size_mb": 6.74,
+      "rows": 160153,
+      "cols": 22,
+      "columns": [
+        "account_id",
+        "account_status",
+        "product_code",
+        "currency_code",
+        "account_opening_date",
+        "branch_code",
+        "branch_pin",
+        "avg_balance",
+        "product_family",
+        "nomination_flag",
+        "cheque_allowed",
+        "cheque_availed",
+        "num_chequebooks",
+        "last_mobile_update_date",
+        "kyc_compliant",
+        "last_kyc_date",
+        "rural_branch",
+        "monthly_avg_balance",
+        "quarterly_avg_balance",
+        "daily_avg_balance",
+        "freeze_date",
+        "unfreeze_date"
+      ],
+      "dtypes": {
+        "account_id": "object",
+        "account_status": "object",
+        "product_code": "int64",
+        "currency_code": "int64",
+        "account_opening_date": "object",
+        "branch_code": "int64",
+        "branch_pin": "float64",
+        "avg_balance": "float64",
+        "product_family": "object",
+        "nomination_flag": "object",
+        "cheque_allowed": "object",
+        "cheque_availed": "object",
+        "num_chequebooks": "int64",
+        "last_mobile_update_date": "object",
+        "kyc_compliant": "object",
+        "last_kyc_date": "object",
+        "rural_branch": "object",
+        "monthly_avg_balance": "float64",
+        "quarterly_avg_balance": "float64",
+        "daily_avg_balance": "float64",
+        "freeze_date": "object",
+        "unfreeze_date": "object"
+      },
+      "null_rates": {
+        "branch_pin": 0.0968,
+        "avg_balance": 0.0591,
+        "last_mobile_update_date": 0.8487,
+        "monthly_avg_balance": 0.0591,
+        "freeze_date": 0.9264,
+        "unfreeze_date": 0.9769
+      },
+      "unique_key_count": 160153,
+      "duplicate_key_count": 0
+    },
+    "customers.parquet": {
+      "path": "data\\customers.parquet",
+      "size_mb": 2.34,
+      "rows": 159416,
+      "cols": 14,
+      "columns": [
+        "customer_id",
+        "date_of_birth",
+        "relationship_start_date",
+        "pan_available",
+        "aadhaar_available",
+        "passport_available",
+        "mobile_banking_flag",
+        "internet_banking_flag",
+        "atm_card_flag",
+        "demat_flag",
+        "credit_card_flag",
+        "fastag_flag",
+        "customer_pin",
+        "permanent_pin"
+      ],
+      "dtypes": {
+        "customer_id": "object",
+        "date_of_birth": "object",
+        "relationship_start_date": "object",
+        "pan_available": "object",
+        "aadhaar_available": "object",
+        "passport_available": "object",
+        "mobile_banking_flag": "object",
+        "internet_banking_flag": "object",
+        "atm_card_flag": "object",
+        "demat_flag": "object",
+        "credit_card_flag": "object",
+        "fastag_flag": "object",
+        "customer_pin": "int64",
+        "permanent_pin": "int64"
+      },
+      "null_rates": {
+        "aadhaar_available": 0.4254
+      },
+      "unique_key_count": 159416,
+      "duplicate_key_count": 0
+    },
+    "customer_account_linkage.parquet": {
+      "path": "data\\customer_account_linkage.parquet",
+      "size_mb": 1.77,
+      "rows": 160153,
+      "cols": 2,
+      "columns": [
+        "customer_id",
+        "account_id"
+      ],
+      "dtypes": {
+        "customer_id": "object",
+        "account_id": "object"
+      },
+      "null_rates": {},
+      "composite_unique_count": 160153,
+      "duplicate_composite_count": 0
+    },
+    "demographics.parquet": {
+      "path": "data\\demographics.parquet",
+      "size_mb": 4.61,
+      "rows": 159416,
+      "cols": 9,
+      "columns": [
+        "customer_id",
+        "name",
+        "gender",
+        "address_last_update_date",
+        "address",
+        "phone_number",
+        "passbook_last_update_date",
+        "joint_account_flag",
+        "nri_flag"
+      ],
+      "dtypes": {
+        "customer_id": "object",
+        "name": "object",
+        "gender": "object",
+        "address_last_update_date": "object",
+        "address": "object",
+        "phone_number": "object",
+        "passbook_last_update_date": "object",
+        "joint_account_flag": "object",
+        "nri_flag": "object"
+      },
+      "null_rates": {
+        "passbook_last_update_date": 0.3004
+      },
+      "unique_key_count": 159416,
+      "duplicate_key_count": 0
+    },
+    "accounts-additional.parquet": {
+      "path": "data\\accounts-additional.parquet",
+      "size_mb": 0.94,
+      "rows": 160153,
+      "cols": 2,
+      "columns": [
+        "account_id",
+        "scheme_code"
+      ],
+      "dtypes": {
+        "account_id": "object",
+        "scheme_code": "object"
+      },
+      "null_rates": {},
+      "unique_key_count": 160153,
+      "duplicate_key_count": 0
+    },
+    "branch.parquet": {
+      "path": "data\\branch.parquet",
+      "size_mb": 0.25,
+      "rows": 9000,
+      "cols": 9,
+      "columns": [
+        "branch_code",
+        "branch_address",
+        "branch_pin_code",
+        "branch_city",
+        "branch_state",
+        "branch_employee_count",
+        "branch_turnover",
+        "branch_asset_size",
+        "branch_type"
+      ],
+      "dtypes": {
+        "branch_code": "int64",
+        "branch_address": "object",
+        "branch_pin_code": "int64",
+        "branch_city": "object",
+        "branch_state": "object",
+        "branch_employee_count": "int64",
+        "branch_turnover": "float64",
+        "branch_asset_size": "float64",
+        "branch_type": "object"
+      },
+      "null_rates": {},
+      "unique_key_count": 9000,
+      "duplicate_key_count": 0
+    },
+    "product_details.parquet": {
+      "path": "data\\product_details.parquet",
+      "size_mb": 2.89,
+      "rows": 159416,
+      "cols": 11,
+      "columns": [
+        "customer_id",
+        "loan_sum",
+        "loan_count",
+        "cc_sum",
+        "cc_count",
+        "od_sum",
+        "od_count",
+        "ka_sum",
+        "ka_count",
+        "sa_sum",
+        "sa_count"
+      ],
+      "dtypes": {
+        "customer_id": "object",
+        "loan_sum": "float64",
+        "loan_count": "int64",
+        "cc_sum": "float64",
+        "cc_count": "int64",
+        "od_sum": "float64",
+        "od_count": "int64",
+        "ka_sum": "float64",
+        "ka_count": "int64",
+        "sa_sum": "float64",
+        "sa_count": "int64"
+      },
+      "null_rates": {
+        "loan_sum": 0.791,
+        "cc_sum": 0.8392
+      },
+      "unique_key_count": 159416,
+      "duplicate_key_count": 0
+    },
+    "train_labels.parquet": {
+      "path": "data\\train_labels.parquet",
+      "size_mb": 0.63,
+      "rows": 96091,
+      "cols": 5,
+      "columns": [
+        "account_id",
+        "is_mule",
+        "mule_flag_date",
+        "alert_reason",
+        "flagged_by_branch"
+      ],
+      "dtypes": {
+        "account_id": "object",
+        "is_mule": "int64",
+        "mule_flag_date": "object",
+        "alert_reason": "object",
+        "flagged_by_branch": "float64"
+      },
+      "null_rates": {
+        "mule_flag_date": 0.9721,
+        "alert_reason": 0.9746,
+        "flagged_by_branch": 0.9721
+      },
+      "unique_key_count": 96091,
+      "duplicate_key_count": 0
+    },
+    "test_accounts.parquet": {
+      "path": "data\\test_accounts.parquet",
+      "size_mb": 0.42,
+      "rows": 64062,
+      "cols": 1,
+      "columns": [
+        "account_id"
+      ],
+      "dtypes": {
+        "account_id": "object"
+      },
+      "null_rates": {},
+      "unique_key_count": 64062,
+      "duplicate_key_count": 0
+    }
+  },
+  "joins": {
+    "accounts_in_linkage_coverage": {
+      "accounts_total": 160153,
+      "in_linkage": 160153,
+      "missing_in_linkage": 0,
+      "unmatched_linkage_accounts": 0
+    },
+    "customers_in_linkage_coverage": {
+      "customers_total": 159416,
+      "in_linkage": 159416,
+      "missing_in_linkage": 0,
+      "unmatched_linkage_customers": 0
+    },
+    "accounts_to_acc_additional": {
+      "overlap": 160153,
+      "missing_in_acc_add": 0
+    },
+    "branch_code_coverage": {
+      "unique_branches_in_accounts": 9000,
+      "in_branch_table": 9000,
+      "unmatched_branches": 0
+    },
+    "train_test_split": {
+      "train_accounts": 96091,
+      "test_accounts": 64062,
+      "overlap_train_test": 0,
+      "sum_train_plus_test": 160153,
+      "total_accounts": 160153,
+      "unaccounted_accounts": 0
+    },
+    "train_label_distribution": {
+      "total_train": 96091,
+      "mules": 2683,
+      "non_mules": 93408,
+      "mule_rate": 0.02792,
+      "mules_with_flag_date": 2683,
+      "non_mules_with_flag_date": 0,
+      "unique_alert_reasons": [
+        "Income-Transaction Mismatch",
+        "Routine Investigation",
+        "Layered Transaction Pattern",
+        "Salary Cycle Anomaly",
+        "Dormant Account Reactivation",
+        "High-Value Activity on New Account",
+        "Branch Cluster Investigation",
+        "Rapid Movement of Funds",
+        "Structuring Transactions Below Threshold",
+        "MCC-Amount Distribution Anomaly",
+        "Round Amount Pattern",
+        "Geographic Anomaly Detected",
+        "Unusual Fund Flow Pattern",
+        "Post-Contact-Update Spike"
+      ],
+      "alert_reasons_distribution": {
+        "Routine Investigation": 705,
+        "Dormant Account Reactivation": 188,
+        "Rapid Movement of Funds": 177,
+        "MCC-Amount Distribution Anomaly": 150,
+        "Structuring Transactions Below Threshold": 146,
+        "Geographic Anomaly Detected": 144,
+        "Unusual Fund Flow Pattern": 141,
+        "Income-Transaction Mismatch": 134,
+        "Branch Cluster Investigation": 128,
+        "High-Value Activity on New Account": 120,
+        "Post-Contact-Update Spike": 109,
+        "Round Amount Pattern": 105,
+        "Layered Transaction Pattern": 98,
+        "Salary Cycle Anomaly": 93
+      }
+    }
+  },
+  "transactions": {
+    "txn_files_count": 396,
+    "txn_add_files_count": 311,
+    "sample_files_inspected": [
+      {
+        "file": "part_0001.parquet",
+        "rows": 1000000,
+        "min_ts": "2020-07-01 00:38:54",
+        "max_ts": "2025-06-29 23:37:43",
+        "min_amount": -6980900.0,
+        "max_amount": 500000000.0,
+        "median_amount": 1000.0
+      },
+      {
+        "file": "part_0199.parquet",
+        "rows": 1000000,
+        "min_ts": "2020-07-01 03:38:38",
+        "max_ts": "2025-06-29 22:52:20",
+        "min_amount": -11018700.0,
+        "max_amount": 330871468.98,
+        "median_amount": 1000.0
+      },
+      {
+        "file": "part_0396.parquet",
+        "rows": 670496,
+        "min_ts": "2020-07-01 00:34:22",
+        "max_ts": "2025-07-12 18:00:00",
+        "min_amount": -4238200.0,
+        "max_amount": 86138000.0,
+        "median_amount": 15000.0
+      }
+    ],
+    "approx_min_timestamp": "2020-07-01 00:34:22",
+    "approx_max_timestamp": "2025-07-12 18:00:00",
+    "channels_found_sample": [
+      "APD",
+      "ASD",
+      "ATW",
+      "CCL",
+      "CHD",
+      "CHQ",
+      "CSD",
+      "CTC",
+      "END",
+      "ETD",
+      "FTC",
+      "FTD",
+      "IAD",
+      "IFC",
+      "IFD",
+      "IPM",
+      "MAC",
+      "MAD",
+      "MCR",
+      "NTD",
+      "NWD",
+      "OCD",
+      "OPI",
+      "P2A",
+      "PCA",
+      "RCD",
+      "RTD",
+      "SCW",
+      "SID",
+      "STC",
+      "STD",
+      "TPC",
+      "TPD",
+      "UPC",
+      "UPD"
+    ],
+    "sample_negative_amounts_pct": 0.408,
+    "sample_zero_amounts_pct": 0.0,
+    "sample_counterparty_in_accounts_overlap": 0,
+    "sample_counterparties_total_tested": 14230,
+    "counterparty_id_sample": [
+      "CP_038557",
+      "CP_081360",
+      "CP_033427",
+      "CP_074255",
+      "CP_036916",
+      "CP_011774",
+      "CP_070934",
+      "CP_020168",
+      "CP_084536",
+      "CP_032728"
+    ],
+    "account_id_sample": [
+      "ACCT_064395",
+      "ACCT_039124",
+      "ACCT_186040",
+      "ACCT_095356",
+      "ACCT_143573",
+      "ACCT_103823",
+      "ACCT_064779",
+      "ACCT_095254",
+      "ACCT_157644",
+      "ACCT_075944"
+    ]
+  },
+  "models": {
+    "best_threshold.pkl": {
+      "size_kb": 0.02,
+      "type": "float",
+      "value": 0.68
+    },
+    "cb_models.pkl": {
+      "size_kb": 2802.59,
+      "type": "list",
+      "length": 5,
+      "element_type": "CatBoostClassifier",
+      "n_features": 0
+    },
+    "ensemble_weights.pkl": {
+      "size_kb": 0.15,
+      "type": "tuple"
+    },
+    "feature_cols.pkl": {
+      "size_kb": 2.58,
+      "type": "list",
+      "length": 132,
+      "element_type": "str"
+    },
+    "lgb_models.pkl": {
+      "size_kb": 6436.22,
+      "type": "list",
+      "length": 3,
+      "element_type": "LGBMClassifier",
+      "n_features": 132
+    },
+    "meta_model.pkl": {
+      "size_kb": 0.87,
+      "type": "LogisticRegression"
+    },
+    "meta_scaler.pkl": {
+      "size_kb": 0.62,
+      "load_error": "No module named 'numpy._core'"
+    },
+    "score_transform.pkl": {
+      "size_kb": 0.06,
+      "type": "dict",
+      "keys": [
+        "method",
+        "param",
+        "model"
+      ]
+    },
+    "xgb_models.pkl": {
+      "size_kb": 7988.02,
+      "type": "list",
+      "length": 5,
+      "element_type": "XGBClassifier",
+      "n_features": 132
+    }
+  }
+}

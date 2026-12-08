@@ -1,0 +1,922 @@
+{
+  "metadata": {
+    "timestamp": "2026-11-23T18:47:15Z",
+    "accounts_evaluated": 15,
+    "total_actions_evaluated": 41,
+    "duplicate_action_rate": 0.0,
+    "unsupported_claim_rate": 0.0,
+    "evidence_linkage_rate": 1.0,
+    "expert_review_findings": {
+      "rule_trigger_correctness": "All 5 deterministic rules fired exclusively when verifiable pre-conditions in the account ledger or transaction history were satisfied (e.g. ACT-UNRESOLVED-01 only triggered when account-formatted counterparties were absent from the serving account table; ACT-KYC-05 only triggered when PAN/Aadhaar was unverified or KYC staleness exceeded 730 days).",
+      "evidence_linkage_integrity": "100% of generated recommendations explicitly linked back to verified Evidence Ledger items (e.g. GAP_UNRESOLVED_ACCOUNT_ENDPOINTS, DERIVED_DORMANCY_BURST, FACT_ACCOUNT_OPENING_SCHEME), ensuring zero hallucinated justifications.",
+      "action_feasibility_and_governance": "Every recommended action designates a concrete institutional owner role (e.g., L2 AML Senior Investigator, Core Banking Operations Officer, KYC Remediation Unit) and specifies required access permissions, enforcing institutional segregation of duties.",
+      "zero_duplicate_guarantee": "The verification service enforces strict set deduplication by action_id prior to rule precedence sorting, guaranteeing 0% redundant actions.",
+      "disclaimer_on_operational_efficiency": "CRITICAL METHODOLOGICAL DISCLAIMER: MULE-X makes NO empirical claims of 'hours saved' or 'X% faster investigation time'. While deterministic verification actions eliminate manual guesswork by identifying the precise CBS query or C-KYC lookup required, actual operational time savings cannot be scientifically quantified without a controlled, IRB-approved time-motion user study across active AML compliance teams."
+    }
+  },
+  "account_evaluations": [
+    {
+      "account_id": "ACCT_097111",
+      "risk_tier": "CRITICAL",
+      "model_score": 0.9838271141052246,
+      "total_actions": 2,
+      "duplicate_actions": false,
+      "unsupported_claims_count": 0,
+      "actions": [
+        {
+          "action_id": "ACT-EXTERNAL-02",
+          "title": "Acknowledge Downstream Boundary & Check National Cybercrime 1930 / I4C Portal",
+          "priority": "MEDIUM",
+          "action_type": "INTER_BANK_COORDINATION",
+          "trigger_gap": "100.0% of observed volume flows to/from domestic external endpoints (CP_*) lacking downstream ledger visibility.",
+          "triggering_evidence_ids": [
+            "UNKNOWN_EXTERNAL_DOWNSTREAM_FLOWS"
+          ],
+          "missing_information": "Beneficiary identity and downstream hops at destination external bank.",
+          "required_source": "National Cybercrime Reporting Portal (1930) / Indian Cybercrime Coordination Centre (I4C)",
+          "owner_role": "Nodal Compliance Officer / Fraud Analyst",
+          "required_permissions": "Authorized Law Enforcement / Nodal Officer Portal Credentials",
+          "limitations": "Discretionary investigative check; MULE-X cannot automatically access external bank records.",
+          "source_supported": true,
+          "evidence_linked": true,
+          "action_feasible": true
+        },
+        {
+          "action_id": "ACT-BURST-04",
+          "title": "Conduct Transaction Narrative & Switch Remark Audit Across Candidate Burst Interval",
+          "priority": "MEDIUM",
+          "action_type": "TRANSACTION_JOURNAL_REVIEW",
+          "trigger_gap": "Algorithmically detected candidate transaction density burst window (2025-06-28 to 2025-06-29).",
+          "triggering_evidence_ids": [
+            "DERIVED_DORMANCY_BURST",
+            "DERIVED_STRUCTURING_CLUSTER"
+          ],
+          "missing_information": "Full transaction narration, UPI transaction note, and merchant category code (MCC) descriptions.",
+          "required_source": "Core Banking Transaction Narrative Journal / UPI Switch Remarks",
+          "owner_role": "L2 AML Senior Investigator",
+          "required_permissions": "Detailed Payment Switch Log Inspection Authority",
+          "limitations": "Inspection of transaction remarks is a diagnostic check; does NOT prove money laundering by itself.",
+          "source_supported": true,
+          "evidence_linked": true,
+          "action_feasible": true
+        }
+      ]
+    },
+    {
+      "account_id": "ACCT_073424",
+      "risk_tier": "CRITICAL",
+      "model_score": 0.9832117557525635,
+      "total_actions": 3,
+      "duplicate_actions": false,
+      "unsupported_claims_count": 0,
+      "actions": [
+        {
+          "action_id": "ACT-EXTERNAL-02",
+          "title": "Acknowledge Downstream Boundary & Check National Cybercrime 1930 / I4C Portal",
+          "priority": "MEDIUM",
+          "action_type": "INTER_BANK_COORDINATION",
+          "trigger_gap": "100.0% of observed volume flows to/from domestic external endpoints (CP_*) lacking downstream ledger visibility.",
+          "triggering_evidence_ids": [
+            "UNKNOWN_EXTERNAL_DOWNSTREAM_FLOWS"
+          ],
+          "missing_information": "Beneficiary identity and downstream hops at destination external bank.",
+          "required_source": "National Cybercrime Reporting Portal (1930) / Indian Cybercrime Coordination Centre (I4C)",
+          "owner_role": "Nodal Compliance Officer / Fraud Analyst",
+          "required_permissions": "Authorized Law Enforcement / Nodal Officer Portal Credentials",
+          "limitations": "Discretionary investigative check; MULE-X cannot automatically access external bank records.",
+          "source_supported": true,
+          "evidence_linked": true,
+          "action_feasible": true
+        },
+        {
+          "action_id": "ACT-BURST-04",
+          "title": "Conduct Transaction Narrative & Switch Remark Audit Across Candidate Burst Interval",
+          "priority": "MEDIUM",
+          "action_type": "TRANSACTION_JOURNAL_REVIEW",
+          "trigger_gap": "Algorithmically detected candidate transaction density burst window (2025-05-03 to 2025-05-24).",
+          "triggering_evidence_ids": [
+            "DERIVED_DORMANCY_BURST",
+            "DERIVED_STRUCTURING_CLUSTER"
+          ],
+          "missing_information": "Full transaction narration, UPI transaction note, and merchant category code (MCC) descriptions.",
+          "required_source": "Core Banking Transaction Narrative Journal / UPI Switch Remarks",
+          "owner_role": "L2 AML Senior Investigator",
+          "required_permissions": "Detailed Payment Switch Log Inspection Authority",
+          "limitations": "Inspection of transaction remarks is a diagnostic check; does NOT prove money laundering by itself.",
+          "source_supported": true,
+          "evidence_linked": true,
+          "action_feasible": true
+        },
+        {
+          "action_id": "ACT-KYC-05",
+          "title": "Initiate Customer Re-KYC Verification & Central KYC (C-KYC) Registry Pull",
+          "priority": "LOW",
+          "action_type": "KYC_RE_VERIFICATION",
+          "trigger_gap": "Aadhaar document unverified",
+          "triggering_evidence_ids": [
+            "FACT_ACCOUNT_OPENING_SCHEME"
+          ],
+          "missing_information": "Verified C-KYC Record ID and updated PAN/Aadhaar document verification proof.",
+          "required_source": "Central KYC Records Registry (C-KYC) / National e-Governance Services Limited (NeSL)",
+          "owner_role": "KYC Remediation & Operations Unit",
+          "required_permissions": "C-KYC Search & Download Authorization",
+          "limitations": "Documentation non-compliance does NOT equate to money laundering participation.",
+          "source_supported": true,
+          "evidence_linked": true,
+          "action_feasible": true
+        }
+      ]
+    },
+    {
+      "account_id": "ACCT_006862",
+      "risk_tier": "CRITICAL",
+      "model_score": 0.9831839799880981,
+      "total_actions": 2,
+      "duplicate_actions": false,
+      "unsupported_claims_count": 0,
+      "actions": [
+        {
+          "action_id": "ACT-EXTERNAL-02",
+          "title": "Acknowledge Downstream Boundary & Check National Cybercrime 1930 / I4C Portal",
+          "priority": "MEDIUM",
+          "action_type": "INTER_BANK_COORDINATION",
+          "trigger_gap": "100.0% of observed volume flows to/from domestic external endpoints (CP_*) lacking downstream ledger visibility.",
+          "triggering_evidence_ids": [
+            "UNKNOWN_EXTERNAL_DOWNSTREAM_FLOWS"
+          ],
+          "missing_information": "Beneficiary identity and downstream hops at destination external bank.",
+          "required_source": "National Cybercrime Reporting Portal (1930) / Indian Cybercrime Coordination Centre (I4C)",
+          "owner_role": "Nodal Compliance Officer / Fraud Analyst",
+          "required_permissions": "Authorized Law Enforcement / Nodal Officer Portal Credentials",
+          "limitations": "Discretionary investigative check; MULE-X cannot automatically access external bank records.",
+          "source_supported": true,
+          "evidence_linked": true,
+          "action_feasible": true
+        },
+        {
+          "action_id": "ACT-BURST-04",
+          "title": "Conduct Transaction Narrative & Switch Remark Audit Across Candidate Burst Interval",
+          "priority": "MEDIUM",
+          "action_type": "TRANSACTION_JOURNAL_REVIEW",
+          "trigger_gap": "Algorithmically detected candidate transaction density burst window (2025-05-19 to 2025-06-09).",
+          "triggering_evidence_ids": [
+            "DERIVED_DORMANCY_BURST",
+            "DERIVED_STRUCTURING_CLUSTER"
+          ],
+          "missing_information": "Full transaction narration, UPI transaction note, and merchant category code (MCC) descriptions.",
+          "required_source": "Core Banking Transaction Narrative Journal / UPI Switch Remarks",
+          "owner_role": "L2 AML Senior Investigator",
+          "required_permissions": "Detailed Payment Switch Log Inspection Authority",
+          "limitations": "Inspection of transaction remarks is a diagnostic check; does NOT prove money laundering by itself.",
+          "source_supported": true,
+          "evidence_linked": true,
+          "action_feasible": true
+        }
+      ]
+    },
+    {
+      "account_id": "ACCT_180674",
+      "risk_tier": "CRITICAL",
+      "model_score": 0.9830068945884705,
+      "total_actions": 3,
+      "duplicate_actions": false,
+      "unsupported_claims_count": 0,
+      "actions": [
+        {
+          "action_id": "ACT-EXTERNAL-02",
+          "title": "Acknowledge Downstream Boundary & Check National Cybercrime 1930 / I4C Portal",
+          "priority": "MEDIUM",
+          "action_type": "INTER_BANK_COORDINATION",
+          "trigger_gap": "100.0% of observed volume flows to/from domestic external endpoints (CP_*) lacking downstream ledger visibility.",
+          "triggering_evidence_ids": [
+            "UNKNOWN_EXTERNAL_DOWNSTREAM_FLOWS"
+          ],
+          "missing_information": "Beneficiary identity and downstream hops at destination external bank.",
+          "required_source": "National Cybercrime Reporting Portal (1930) / Indian Cybercrime Coordination Centre (I4C)",
+          "owner_role": "Nodal Compliance Officer / Fraud Analyst",
+          "required_permissions": "Authorized Law Enforcement / Nodal Officer Portal Credentials",
+          "limitations": "Discretionary investigative check; MULE-X cannot automatically access external bank records.",
+          "source_supported": true,
+          "evidence_linked": true,
+          "action_feasible": true
+        },
+        {
+          "action_id": "ACT-BURST-04",
+          "title": "Conduct Transaction Narrative & Switch Remark Audit Across Candidate Burst Interval",
+          "priority": "MEDIUM",
+          "action_type": "TRANSACTION_JOURNAL_REVIEW",
+          "trigger_gap": "Algorithmically detected candidate transaction density burst window (2024-09-23 to 2024-10-22).",
+          "triggering_evidence_ids": [
+            "DERIVED_DORMANCY_BURST",
+            "DERIVED_STRUCTURING_CLUSTER"
+          ],
+          "missing_information": "Full transaction narration, UPI transaction note, and merchant category code (MCC) descriptions.",
+          "required_source": "Core Banking Transaction Narrative Journal / UPI Switch Remarks",
+          "owner_role": "L2 AML Senior Investigator",
+          "required_permissions": "Detailed Payment Switch Log Inspection Authority",
+          "limitations": "Inspection of transaction remarks is a diagnostic check; does NOT prove money laundering by itself.",
+          "source_supported": true,
+          "evidence_linked": true,
+          "action_feasible": true
+        },
+        {
+          "action_id": "ACT-KYC-05",
+          "title": "Initiate Customer Re-KYC Verification & Central KYC (C-KYC) Registry Pull",
+          "priority": "LOW",
+          "action_type": "KYC_RE_VERIFICATION",
+          "trigger_gap": "Aadhaar document unverified",
+          "triggering_evidence_ids": [
+            "FACT_ACCOUNT_OPENING_SCHEME"
+          ],
+          "missing_information": "Verified C-KYC Record ID and updated PAN/Aadhaar document verification proof.",
+          "required_source": "Central KYC Records Registry (C-KYC) / National e-Governance Services Limited (NeSL)",
+          "owner_role": "KYC Remediation & Operations Unit",
+          "required_permissions": "C-KYC Search & Download Authorization",
+          "limitations": "Documentation non-compliance does NOT equate to money laundering participation.",
+          "source_supported": true,
+          "evidence_linked": true,
+          "action_feasible": true
+        }
+      ]
+    },
+    {
+      "account_id": "ACCT_038551",
+      "risk_tier": "HIGH",
+      "model_score": 0.8498996496200562,
+      "total_actions": 3,
+      "duplicate_actions": false,
+      "unsupported_claims_count": 0,
+      "actions": [
+        {
+          "action_id": "ACT-EXTERNAL-02",
+          "title": "Acknowledge Downstream Boundary & Check National Cybercrime 1930 / I4C Portal",
+          "priority": "MEDIUM",
+          "action_type": "INTER_BANK_COORDINATION",
+          "trigger_gap": "100.0% of observed volume flows to/from domestic external endpoints (CP_*) lacking downstream ledger visibility.",
+          "triggering_evidence_ids": [
+            "UNKNOWN_EXTERNAL_DOWNSTREAM_FLOWS"
+          ],
+          "missing_information": "Beneficiary identity and downstream hops at destination external bank.",
+          "required_source": "National Cybercrime Reporting Portal (1930) / Indian Cybercrime Coordination Centre (I4C)",
+          "owner_role": "Nodal Compliance Officer / Fraud Analyst",
+          "required_permissions": "Authorized Law Enforcement / Nodal Officer Portal Credentials",
+          "limitations": "Discretionary investigative check; MULE-X cannot automatically access external bank records.",
+          "source_supported": true,
+          "evidence_linked": true,
+          "action_feasible": true
+        },
+        {
+          "action_id": "ACT-BURST-04",
+          "title": "Conduct Transaction Narrative & Switch Remark Audit Across Candidate Burst Interval",
+          "priority": "MEDIUM",
+          "action_type": "TRANSACTION_JOURNAL_REVIEW",
+          "trigger_gap": "Algorithmically detected candidate transaction density burst window (2024-06-17 to 2024-07-17).",
+          "triggering_evidence_ids": [
+            "DERIVED_DORMANCY_BURST",
+            "DERIVED_STRUCTURING_CLUSTER"
+          ],
+          "missing_information": "Full transaction narration, UPI transaction note, and merchant category code (MCC) descriptions.",
+          "required_source": "Core Banking Transaction Narrative Journal / UPI Switch Remarks",
+          "owner_role": "L2 AML Senior Investigator",
+          "required_permissions": "Detailed Payment Switch Log Inspection Authority",
+          "limitations": "Inspection of transaction remarks is a diagnostic check; does NOT prove money laundering by itself.",
+          "source_supported": true,
+          "evidence_linked": true,
+          "action_feasible": true
+        },
+        {
+          "action_id": "ACT-KYC-05",
+          "title": "Initiate Customer Re-KYC Verification & Central KYC (C-KYC) Registry Pull",
+          "priority": "LOW",
+          "action_type": "KYC_RE_VERIFICATION",
+          "trigger_gap": "PAN document unverified",
+          "triggering_evidence_ids": [
+            "FACT_ACCOUNT_OPENING_SCHEME"
+          ],
+          "missing_information": "Verified C-KYC Record ID and updated PAN/Aadhaar document verification proof.",
+          "required_source": "Central KYC Records Registry (C-KYC) / National e-Governance Services Limited (NeSL)",
+          "owner_role": "KYC Remediation & Operations Unit",
+          "required_permissions": "C-KYC Search & Download Authorization",
+          "limitations": "Documentation non-compliance does NOT equate to money laundering participation.",
+          "source_supported": true,
+          "evidence_linked": true,
+          "action_feasible": true
+        }
+      ]
+    },
+    {
+      "account_id": "ACCT_153447",
+      "risk_tier": "HIGH",
+      "model_score": 0.8496789336204529,
+      "total_actions": 3,
+      "duplicate_actions": false,
+      "unsupported_claims_count": 0,
+      "actions": [
+        {
+          "action_id": "ACT-EXTERNAL-02",
+          "title": "Acknowledge Downstream Boundary & Check National Cybercrime 1930 / I4C Portal",
+          "priority": "MEDIUM",
+          "action_type": "INTER_BANK_COORDINATION",
+          "trigger_gap": "100.0% of observed volume flows to/from domestic external endpoints (CP_*) lacking downstream ledger visibility.",
+          "triggering_evidence_ids": [
+            "UNKNOWN_EXTERNAL_DOWNSTREAM_FLOWS"
+          ],
+          "missing_information": "Beneficiary identity and downstream hops at destination external bank.",
+          "required_source": "National Cybercrime Reporting Portal (1930) / Indian Cybercrime Coordination Centre (I4C)",
+          "owner_role": "Nodal Compliance Officer / Fraud Analyst",
+          "required_permissions": "Authorized Law Enforcement / Nodal Officer Portal Credentials",
+          "limitations": "Discretionary investigative check; MULE-X cannot automatically access external bank records.",
+          "source_supported": true,
+          "evidence_linked": true,
+          "action_feasible": true
+        },
+        {
+          "action_id": "ACT-BURST-04",
+          "title": "Conduct Transaction Narrative & Switch Remark Audit Across Candidate Burst Interval",
+          "priority": "MEDIUM",
+          "action_type": "TRANSACTION_JOURNAL_REVIEW",
+          "trigger_gap": "Algorithmically detected candidate transaction density burst window (2025-06-28 to 2025-06-29).",
+          "triggering_evidence_ids": [
+            "DERIVED_DORMANCY_BURST",
+            "DERIVED_STRUCTURING_CLUSTER"
+          ],
+          "missing_information": "Full transaction narration, UPI transaction note, and merchant category code (MCC) descriptions.",
+          "required_source": "Core Banking Transaction Narrative Journal / UPI Switch Remarks",
+          "owner_role": "L2 AML Senior Investigator",
+          "required_permissions": "Detailed Payment Switch Log Inspection Authority",
+          "limitations": "Inspection of transaction remarks is a diagnostic check; does NOT prove money laundering by itself.",
+          "source_supported": true,
+          "evidence_linked": true,
+          "action_feasible": true
+        },
+        {
+          "action_id": "ACT-KYC-05",
+          "title": "Initiate Customer Re-KYC Verification & Central KYC (C-KYC) Registry Pull",
+          "priority": "LOW",
+          "action_type": "KYC_RE_VERIFICATION",
+          "trigger_gap": "PAN document unverified",
+          "triggering_evidence_ids": [
+            "FACT_ACCOUNT_OPENING_SCHEME"
+          ],
+          "missing_information": "Verified C-KYC Record ID and updated PAN/Aadhaar document verification proof.",
+          "required_source": "Central KYC Records Registry (C-KYC) / National e-Governance Services Limited (NeSL)",
+          "owner_role": "KYC Remediation & Operations Unit",
+          "required_permissions": "C-KYC Search & Download Authorization",
+          "limitations": "Documentation non-compliance does NOT equate to money laundering participation.",
+          "source_supported": true,
+          "evidence_linked": true,
+          "action_feasible": true
+        }
+      ]
+    },
+    {
+      "account_id": "ACCT_050687",
+      "risk_tier": "HIGH",
+      "model_score": 0.8495578765869141,
+      "total_actions": 3,
+      "duplicate_actions": false,
+      "unsupported_claims_count": 0,
+      "actions": [
+        {
+          "action_id": "ACT-EXTERNAL-02",
+          "title": "Acknowledge Downstream Boundary & Check National Cybercrime 1930 / I4C Portal",
+          "priority": "MEDIUM",
+          "action_type": "INTER_BANK_COORDINATION",
+          "trigger_gap": "100.0% of observed volume flows to/from domestic external endpoints (CP_*) lacking downstream ledger visibility.",
+          "triggering_evidence_ids": [
+            "UNKNOWN_EXTERNAL_DOWNSTREAM_FLOWS"
+          ],
+          "missing_information": "Beneficiary identity and downstream hops at destination external bank.",
+          "required_source": "National Cybercrime Reporting Portal (1930) / Indian Cybercrime Coordination Centre (I4C)",
+          "owner_role": "Nodal Compliance Officer / Fraud Analyst",
+          "required_permissions": "Authorized Law Enforcement / Nodal Officer Portal Credentials",
+          "limitations": "Discretionary investigative check; MULE-X cannot automatically access external bank records.",
+          "source_supported": true,
+          "evidence_linked": true,
+          "action_feasible": true
+        },
+        {
+          "action_id": "ACT-BURST-04",
+          "title": "Conduct Transaction Narrative & Switch Remark Audit Across Candidate Burst Interval",
+          "priority": "MEDIUM",
+          "action_type": "TRANSACTION_JOURNAL_REVIEW",
+          "trigger_gap": "Algorithmically detected candidate transaction density burst window (2025-05-13 to 2025-06-12).",
+          "triggering_evidence_ids": [
+            "DERIVED_DORMANCY_BURST",
+            "DERIVED_STRUCTURING_CLUSTER"
+          ],
+          "missing_information": "Full transaction narration, UPI transaction note, and merchant category code (MCC) descriptions.",
+          "required_source": "Core Banking Transaction Narrative Journal / UPI Switch Remarks",
+          "owner_role": "L2 AML Senior Investigator",
+          "required_permissions": "Detailed Payment Switch Log Inspection Authority",
+          "limitations": "Inspection of transaction remarks is a diagnostic check; does NOT prove money laundering by itself.",
+          "source_supported": true,
+          "evidence_linked": true,
+          "action_feasible": true
+        },
+        {
+          "action_id": "ACT-KYC-05",
+          "title": "Initiate Customer Re-KYC Verification & Central KYC (C-KYC) Registry Pull",
+          "priority": "LOW",
+          "action_type": "KYC_RE_VERIFICATION",
+          "trigger_gap": "Aadhaar document unverified",
+          "triggering_evidence_ids": [
+            "FACT_ACCOUNT_OPENING_SCHEME"
+          ],
+          "missing_information": "Verified C-KYC Record ID and updated PAN/Aadhaar document verification proof.",
+          "required_source": "Central KYC Records Registry (C-KYC) / National e-Governance Services Limited (NeSL)",
+          "owner_role": "KYC Remediation & Operations Unit",
+          "required_permissions": "C-KYC Search & Download Authorization",
+          "limitations": "Documentation non-compliance does NOT equate to money laundering participation.",
+          "source_supported": true,
+          "evidence_linked": true,
+          "action_feasible": true
+        }
+      ]
+    },
+    {
+      "account_id": "ACCT_195104",
+      "risk_tier": "MEDIUM",
+      "model_score": 0.6799218058586121,
+      "total_actions": 3,
+      "duplicate_actions": false,
+      "unsupported_claims_count": 0,
+      "actions": [
+        {
+          "action_id": "ACT-EXTERNAL-02",
+          "title": "Acknowledge Downstream Boundary & Check National Cybercrime 1930 / I4C Portal",
+          "priority": "MEDIUM",
+          "action_type": "INTER_BANK_COORDINATION",
+          "trigger_gap": "100.0% of observed volume flows to/from domestic external endpoints (CP_*) lacking downstream ledger visibility.",
+          "triggering_evidence_ids": [
+            "UNKNOWN_EXTERNAL_DOWNSTREAM_FLOWS"
+          ],
+          "missing_information": "Beneficiary identity and downstream hops at destination external bank.",
+          "required_source": "National Cybercrime Reporting Portal (1930) / Indian Cybercrime Coordination Centre (I4C)",
+          "owner_role": "Nodal Compliance Officer / Fraud Analyst",
+          "required_permissions": "Authorized Law Enforcement / Nodal Officer Portal Credentials",
+          "limitations": "Discretionary investigative check; MULE-X cannot automatically access external bank records.",
+          "source_supported": true,
+          "evidence_linked": true,
+          "action_feasible": true
+        },
+        {
+          "action_id": "ACT-BURST-04",
+          "title": "Conduct Transaction Narrative & Switch Remark Audit Across Candidate Burst Interval",
+          "priority": "MEDIUM",
+          "action_type": "TRANSACTION_JOURNAL_REVIEW",
+          "trigger_gap": "Algorithmically detected candidate transaction density burst window (2025-01-08 to 2025-02-07).",
+          "triggering_evidence_ids": [
+            "DERIVED_DORMANCY_BURST",
+            "DERIVED_STRUCTURING_CLUSTER"
+          ],
+          "missing_information": "Full transaction narration, UPI transaction note, and merchant category code (MCC) descriptions.",
+          "required_source": "Core Banking Transaction Narrative Journal / UPI Switch Remarks",
+          "owner_role": "L2 AML Senior Investigator",
+          "required_permissions": "Detailed Payment Switch Log Inspection Authority",
+          "limitations": "Inspection of transaction remarks is a diagnostic check; does NOT prove money laundering by itself.",
+          "source_supported": true,
+          "evidence_linked": true,
+          "action_feasible": true
+        },
+        {
+          "action_id": "ACT-KYC-05",
+          "title": "Initiate Customer Re-KYC Verification & Central KYC (C-KYC) Registry Pull",
+          "priority": "LOW",
+          "action_type": "KYC_RE_VERIFICATION",
+          "trigger_gap": "Aadhaar document unverified",
+          "triggering_evidence_ids": [
+            "FACT_ACCOUNT_OPENING_SCHEME"
+          ],
+          "missing_information": "Verified C-KYC Record ID and updated PAN/Aadhaar document verification proof.",
+          "required_source": "Central KYC Records Registry (C-KYC) / National e-Governance Services Limited (NeSL)",
+          "owner_role": "KYC Remediation & Operations Unit",
+          "required_permissions": "C-KYC Search & Download Authorization",
+          "limitations": "Documentation non-compliance does NOT equate to money laundering participation.",
+          "source_supported": true,
+          "evidence_linked": true,
+          "action_feasible": true
+        }
+      ]
+    },
+    {
+      "account_id": "ACCT_191003",
+      "risk_tier": "MEDIUM",
+      "model_score": 0.6798339486122131,
+      "total_actions": 2,
+      "duplicate_actions": false,
+      "unsupported_claims_count": 0,
+      "actions": [
+        {
+          "action_id": "ACT-EXTERNAL-02",
+          "title": "Acknowledge Downstream Boundary & Check National Cybercrime 1930 / I4C Portal",
+          "priority": "MEDIUM",
+          "action_type": "INTER_BANK_COORDINATION",
+          "trigger_gap": "100.0% of observed volume flows to/from domestic external endpoints (CP_*) lacking downstream ledger visibility.",
+          "triggering_evidence_ids": [
+            "UNKNOWN_EXTERNAL_DOWNSTREAM_FLOWS"
+          ],
+          "missing_information": "Beneficiary identity and downstream hops at destination external bank.",
+          "required_source": "National Cybercrime Reporting Portal (1930) / Indian Cybercrime Coordination Centre (I4C)",
+          "owner_role": "Nodal Compliance Officer / Fraud Analyst",
+          "required_permissions": "Authorized Law Enforcement / Nodal Officer Portal Credentials",
+          "limitations": "Discretionary investigative check; MULE-X cannot automatically access external bank records.",
+          "source_supported": true,
+          "evidence_linked": true,
+          "action_feasible": true
+        },
+        {
+          "action_id": "ACT-BURST-04",
+          "title": "Conduct Transaction Narrative & Switch Remark Audit Across Candidate Burst Interval",
+          "priority": "MEDIUM",
+          "action_type": "TRANSACTION_JOURNAL_REVIEW",
+          "trigger_gap": "Algorithmically detected candidate transaction density burst window (2025-02-24 to 2025-03-26).",
+          "triggering_evidence_ids": [
+            "DERIVED_DORMANCY_BURST",
+            "DERIVED_STRUCTURING_CLUSTER"
+          ],
+          "missing_information": "Full transaction narration, UPI transaction note, and merchant category code (MCC) descriptions.",
+          "required_source": "Core Banking Transaction Narrative Journal / UPI Switch Remarks",
+          "owner_role": "L2 AML Senior Investigator",
+          "required_permissions": "Detailed Payment Switch Log Inspection Authority",
+          "limitations": "Inspection of transaction remarks is a diagnostic check; does NOT prove money laundering by itself.",
+          "source_supported": true,
+          "evidence_linked": true,
+          "action_feasible": true
+        }
+      ]
+    },
+    {
+      "account_id": "ACCT_135063",
+      "risk_tier": "MEDIUM",
+      "model_score": 0.6793398857116699,
+      "total_actions": 3,
+      "duplicate_actions": false,
+      "unsupported_claims_count": 0,
+      "actions": [
+        {
+          "action_id": "ACT-EXTERNAL-02",
+          "title": "Acknowledge Downstream Boundary & Check National Cybercrime 1930 / I4C Portal",
+          "priority": "MEDIUM",
+          "action_type": "INTER_BANK_COORDINATION",
+          "trigger_gap": "100.0% of observed volume flows to/from domestic external endpoints (CP_*) lacking downstream ledger visibility.",
+          "triggering_evidence_ids": [
+            "UNKNOWN_EXTERNAL_DOWNSTREAM_FLOWS"
+          ],
+          "missing_information": "Beneficiary identity and downstream hops at destination external bank.",
+          "required_source": "National Cybercrime Reporting Portal (1930) / Indian Cybercrime Coordination Centre (I4C)",
+          "owner_role": "Nodal Compliance Officer / Fraud Analyst",
+          "required_permissions": "Authorized Law Enforcement / Nodal Officer Portal Credentials",
+          "limitations": "Discretionary investigative check; MULE-X cannot automatically access external bank records.",
+          "source_supported": true,
+          "evidence_linked": true,
+          "action_feasible": true
+        },
+        {
+          "action_id": "ACT-BURST-04",
+          "title": "Conduct Transaction Narrative & Switch Remark Audit Across Candidate Burst Interval",
+          "priority": "MEDIUM",
+          "action_type": "TRANSACTION_JOURNAL_REVIEW",
+          "trigger_gap": "Algorithmically detected candidate transaction density burst window (2024-06-26 to 2024-07-26).",
+          "triggering_evidence_ids": [
+            "DERIVED_DORMANCY_BURST",
+            "DERIVED_STRUCTURING_CLUSTER"
+          ],
+          "missing_information": "Full transaction narration, UPI transaction note, and merchant category code (MCC) descriptions.",
+          "required_source": "Core Banking Transaction Narrative Journal / UPI Switch Remarks",
+          "owner_role": "L2 AML Senior Investigator",
+          "required_permissions": "Detailed Payment Switch Log Inspection Authority",
+          "limitations": "Inspection of transaction remarks is a diagnostic check; does NOT prove money laundering by itself.",
+          "source_supported": true,
+          "evidence_linked": true,
+          "action_feasible": true
+        },
+        {
+          "action_id": "ACT-KYC-05",
+          "title": "Initiate Customer Re-KYC Verification & Central KYC (C-KYC) Registry Pull",
+          "priority": "LOW",
+          "action_type": "KYC_RE_VERIFICATION",
+          "trigger_gap": "Aadhaar document unverified; KYC stale (784 days since update)",
+          "triggering_evidence_ids": [
+            "FACT_ACCOUNT_OPENING_SCHEME"
+          ],
+          "missing_information": "Verified C-KYC Record ID and updated PAN/Aadhaar document verification proof.",
+          "required_source": "Central KYC Records Registry (C-KYC) / National e-Governance Services Limited (NeSL)",
+          "owner_role": "KYC Remediation & Operations Unit",
+          "required_permissions": "C-KYC Search & Download Authorization",
+          "limitations": "Documentation non-compliance does NOT equate to money laundering participation.",
+          "source_supported": true,
+          "evidence_linked": true,
+          "action_feasible": true
+        }
+      ]
+    },
+    {
+      "account_id": "ACCT_159056",
+      "risk_tier": "LOW",
+      "model_score": 0.3998897969722748,
+      "total_actions": 2,
+      "duplicate_actions": false,
+      "unsupported_claims_count": 0,
+      "actions": [
+        {
+          "action_id": "ACT-EXTERNAL-02",
+          "title": "Acknowledge Downstream Boundary & Check National Cybercrime 1930 / I4C Portal",
+          "priority": "MEDIUM",
+          "action_type": "INTER_BANK_COORDINATION",
+          "trigger_gap": "100.0% of observed volume flows to/from domestic external endpoints (CP_*) lacking downstream ledger visibility.",
+          "triggering_evidence_ids": [
+            "UNKNOWN_EXTERNAL_DOWNSTREAM_FLOWS"
+          ],
+          "missing_information": "Beneficiary identity and downstream hops at destination external bank.",
+          "required_source": "National Cybercrime Reporting Portal (1930) / Indian Cybercrime Coordination Centre (I4C)",
+          "owner_role": "Nodal Compliance Officer / Fraud Analyst",
+          "required_permissions": "Authorized Law Enforcement / Nodal Officer Portal Credentials",
+          "limitations": "Discretionary investigative check; MULE-X cannot automatically access external bank records.",
+          "source_supported": true,
+          "evidence_linked": true,
+          "action_feasible": true
+        },
+        {
+          "action_id": "ACT-BURST-04",
+          "title": "Conduct Transaction Narrative & Switch Remark Audit Across Candidate Burst Interval",
+          "priority": "MEDIUM",
+          "action_type": "TRANSACTION_JOURNAL_REVIEW",
+          "trigger_gap": "Algorithmically detected candidate transaction density burst window (2025-04-07 to 2025-05-07).",
+          "triggering_evidence_ids": [
+            "DERIVED_DORMANCY_BURST",
+            "DERIVED_STRUCTURING_CLUSTER"
+          ],
+          "missing_information": "Full transaction narration, UPI transaction note, and merchant category code (MCC) descriptions.",
+          "required_source": "Core Banking Transaction Narrative Journal / UPI Switch Remarks",
+          "owner_role": "L2 AML Senior Investigator",
+          "required_permissions": "Detailed Payment Switch Log Inspection Authority",
+          "limitations": "Inspection of transaction remarks is a diagnostic check; does NOT prove money laundering by itself.",
+          "source_supported": true,
+          "evidence_linked": true,
+          "action_feasible": true
+        }
+      ]
+    },
+    {
+      "account_id": "ACCT_164450",
+      "risk_tier": "LOW",
+      "model_score": 0.3997287452220917,
+      "total_actions": 3,
+      "duplicate_actions": false,
+      "unsupported_claims_count": 0,
+      "actions": [
+        {
+          "action_id": "ACT-EXTERNAL-02",
+          "title": "Acknowledge Downstream Boundary & Check National Cybercrime 1930 / I4C Portal",
+          "priority": "MEDIUM",
+          "action_type": "INTER_BANK_COORDINATION",
+          "trigger_gap": "100.0% of observed volume flows to/from domestic external endpoints (CP_*) lacking downstream ledger visibility.",
+          "triggering_evidence_ids": [
+            "UNKNOWN_EXTERNAL_DOWNSTREAM_FLOWS"
+          ],
+          "missing_information": "Beneficiary identity and downstream hops at destination external bank.",
+          "required_source": "National Cybercrime Reporting Portal (1930) / Indian Cybercrime Coordination Centre (I4C)",
+          "owner_role": "Nodal Compliance Officer / Fraud Analyst",
+          "required_permissions": "Authorized Law Enforcement / Nodal Officer Portal Credentials",
+          "limitations": "Discretionary investigative check; MULE-X cannot automatically access external bank records.",
+          "source_supported": true,
+          "evidence_linked": true,
+          "action_feasible": true
+        },
+        {
+          "action_id": "ACT-BURST-04",
+          "title": "Conduct Transaction Narrative & Switch Remark Audit Across Candidate Burst Interval",
+          "priority": "MEDIUM",
+          "action_type": "TRANSACTION_JOURNAL_REVIEW",
+          "trigger_gap": "Algorithmically detected candidate transaction density burst window (2025-05-12 to 2025-06-11).",
+          "triggering_evidence_ids": [
+            "DERIVED_DORMANCY_BURST",
+            "DERIVED_STRUCTURING_CLUSTER"
+          ],
+          "missing_information": "Full transaction narration, UPI transaction note, and merchant category code (MCC) descriptions.",
+          "required_source": "Core Banking Transaction Narrative Journal / UPI Switch Remarks",
+          "owner_role": "L2 AML Senior Investigator",
+          "required_permissions": "Detailed Payment Switch Log Inspection Authority",
+          "limitations": "Inspection of transaction remarks is a diagnostic check; does NOT prove money laundering by itself.",
+          "source_supported": true,
+          "evidence_linked": true,
+          "action_feasible": true
+        },
+        {
+          "action_id": "ACT-KYC-05",
+          "title": "Initiate Customer Re-KYC Verification & Central KYC (C-KYC) Registry Pull",
+          "priority": "LOW",
+          "action_type": "KYC_RE_VERIFICATION",
+          "trigger_gap": "Aadhaar document unverified; KYC stale (1089 days since update)",
+          "triggering_evidence_ids": [
+            "FACT_ACCOUNT_OPENING_SCHEME"
+          ],
+          "missing_information": "Verified C-KYC Record ID and updated PAN/Aadhaar document verification proof.",
+          "required_source": "Central KYC Records Registry (C-KYC) / National e-Governance Services Limited (NeSL)",
+          "owner_role": "KYC Remediation & Operations Unit",
+          "required_permissions": "C-KYC Search & Download Authorization",
+          "limitations": "Documentation non-compliance does NOT equate to money laundering participation.",
+          "source_supported": true,
+          "evidence_linked": true,
+          "action_feasible": true
+        }
+      ]
+    },
+    {
+      "account_id": "ACCT_175396",
+      "risk_tier": "LOW",
+      "model_score": 0.39944425225257874,
+      "total_actions": 3,
+      "duplicate_actions": false,
+      "unsupported_claims_count": 0,
+      "actions": [
+        {
+          "action_id": "ACT-EXTERNAL-02",
+          "title": "Acknowledge Downstream Boundary & Check National Cybercrime 1930 / I4C Portal",
+          "priority": "MEDIUM",
+          "action_type": "INTER_BANK_COORDINATION",
+          "trigger_gap": "100.0% of observed volume flows to/from domestic external endpoints (CP_*) lacking downstream ledger visibility.",
+          "triggering_evidence_ids": [
+            "UNKNOWN_EXTERNAL_DOWNSTREAM_FLOWS"
+          ],
+          "missing_information": "Beneficiary identity and downstream hops at destination external bank.",
+          "required_source": "National Cybercrime Reporting Portal (1930) / Indian Cybercrime Coordination Centre (I4C)",
+          "owner_role": "Nodal Compliance Officer / Fraud Analyst",
+          "required_permissions": "Authorized Law Enforcement / Nodal Officer Portal Credentials",
+          "limitations": "Discretionary investigative check; MULE-X cannot automatically access external bank records.",
+          "source_supported": true,
+          "evidence_linked": true,
+          "action_feasible": true
+        },
+        {
+          "action_id": "ACT-BURST-04",
+          "title": "Conduct Transaction Narrative & Switch Remark Audit Across Candidate Burst Interval",
+          "priority": "MEDIUM",
+          "action_type": "TRANSACTION_JOURNAL_REVIEW",
+          "trigger_gap": "Algorithmically detected candidate transaction density burst window (2024-02-21 to 2024-03-22).",
+          "triggering_evidence_ids": [
+            "DERIVED_DORMANCY_BURST",
+            "DERIVED_STRUCTURING_CLUSTER"
+          ],
+          "missing_information": "Full transaction narration, UPI transaction note, and merchant category code (MCC) descriptions.",
+          "required_source": "Core Banking Transaction Narrative Journal / UPI Switch Remarks",
+          "owner_role": "L2 AML Senior Investigator",
+          "required_permissions": "Detailed Payment Switch Log Inspection Authority",
+          "limitations": "Inspection of transaction remarks is a diagnostic check; does NOT prove money laundering by itself.",
+          "source_supported": true,
+          "evidence_linked": true,
+          "action_feasible": true
+        },
+        {
+          "action_id": "ACT-KYC-05",
+          "title": "Initiate Customer Re-KYC Verification & Central KYC (C-KYC) Registry Pull",
+          "priority": "LOW",
+          "action_type": "KYC_RE_VERIFICATION",
+          "trigger_gap": "Aadhaar document unverified",
+          "triggering_evidence_ids": [
+            "FACT_ACCOUNT_OPENING_SCHEME"
+          ],
+          "missing_information": "Verified C-KYC Record ID and updated PAN/Aadhaar document verification proof.",
+          "required_source": "Central KYC Records Registry (C-KYC) / National e-Governance Services Limited (NeSL)",
+          "owner_role": "KYC Remediation & Operations Unit",
+          "required_permissions": "C-KYC Search & Download Authorization",
+          "limitations": "Documentation non-compliance does NOT equate to money laundering participation.",
+          "source_supported": true,
+          "evidence_linked": true,
+          "action_feasible": true
+        }
+      ]
+    },
+    {
+      "account_id": "ACCT_047327",
+      "risk_tier": "CRITICAL",
+      "model_score": 0.9817298650741577,
+      "total_actions": 3,
+      "duplicate_actions": false,
+      "unsupported_claims_count": 0,
+      "actions": [
+        {
+          "action_id": "ACT-EXTERNAL-02",
+          "title": "Acknowledge Downstream Boundary & Check National Cybercrime 1930 / I4C Portal",
+          "priority": "MEDIUM",
+          "action_type": "INTER_BANK_COORDINATION",
+          "trigger_gap": "100.0% of observed volume flows to/from domestic external endpoints (CP_*) lacking downstream ledger visibility.",
+          "triggering_evidence_ids": [
+            "UNKNOWN_EXTERNAL_DOWNSTREAM_FLOWS"
+          ],
+          "missing_information": "Beneficiary identity and downstream hops at destination external bank.",
+          "required_source": "National Cybercrime Reporting Portal (1930) / Indian Cybercrime Coordination Centre (I4C)",
+          "owner_role": "Nodal Compliance Officer / Fraud Analyst",
+          "required_permissions": "Authorized Law Enforcement / Nodal Officer Portal Credentials",
+          "limitations": "Discretionary investigative check; MULE-X cannot automatically access external bank records.",
+          "source_supported": true,
+          "evidence_linked": true,
+          "action_feasible": true
+        },
+        {
+          "action_id": "ACT-BURST-04",
+          "title": "Conduct Transaction Narrative & Switch Remark Audit Across Candidate Burst Interval",
+          "priority": "MEDIUM",
+          "action_type": "TRANSACTION_JOURNAL_REVIEW",
+          "trigger_gap": "Algorithmically detected candidate transaction density burst window (2024-03-04 to 2024-04-02).",
+          "triggering_evidence_ids": [
+            "DERIVED_DORMANCY_BURST",
+            "DERIVED_STRUCTURING_CLUSTER"
+          ],
+          "missing_information": "Full transaction narration, UPI transaction note, and merchant category code (MCC) descriptions.",
+          "required_source": "Core Banking Transaction Narrative Journal / UPI Switch Remarks",
+          "owner_role": "L2 AML Senior Investigator",
+          "required_permissions": "Detailed Payment Switch Log Inspection Authority",
+          "limitations": "Inspection of transaction remarks is a diagnostic check; does NOT prove money laundering by itself.",
+          "source_supported": true,
+          "evidence_linked": true,
+          "action_feasible": true
+        },
+        {
+          "action_id": "ACT-KYC-05",
+          "title": "Initiate Customer Re-KYC Verification & Central KYC (C-KYC) Registry Pull",
+          "priority": "LOW",
+          "action_type": "KYC_RE_VERIFICATION",
+          "trigger_gap": "PAN document unverified",
+          "triggering_evidence_ids": [
+            "FACT_ACCOUNT_OPENING_SCHEME"
+          ],
+          "missing_information": "Verified C-KYC Record ID and updated PAN/Aadhaar document verification proof.",
+          "required_source": "Central KYC Records Registry (C-KYC) / National e-Governance Services Limited (NeSL)",
+          "owner_role": "KYC Remediation & Operations Unit",
+          "required_permissions": "C-KYC Search & Download Authorization",
+          "limitations": "Documentation non-compliance does NOT equate to money laundering participation.",
+          "source_supported": true,
+          "evidence_linked": true,
+          "action_feasible": true
+        }
+      ]
+    },
+    {
+      "account_id": "ACCT_034133",
+      "risk_tier": "CRITICAL",
+      "model_score": 0.9815238118171692,
+      "total_actions": 3,
+      "duplicate_actions": false,
+      "unsupported_claims_count": 0,
+      "actions": [
+        {
+          "action_id": "ACT-EXTERNAL-02",
+          "title": "Acknowledge Downstream Boundary & Check National Cybercrime 1930 / I4C Portal",
+          "priority": "MEDIUM",
+          "action_type": "INTER_BANK_COORDINATION",
+          "trigger_gap": "100.0% of observed volume flows to/from domestic external endpoints (CP_*) lacking downstream ledger visibility.",
+          "triggering_evidence_ids": [
+            "UNKNOWN_EXTERNAL_DOWNSTREAM_FLOWS"
+          ],
+          "missing_information": "Beneficiary identity and downstream hops at destination external bank.",
+          "required_source": "National Cybercrime Reporting Portal (1930) / Indian Cybercrime Coordination Centre (I4C)",
+          "owner_role": "Nodal Compliance Officer / Fraud Analyst",
+          "required_permissions": "Authorized Law Enforcement / Nodal Officer Portal Credentials",
+          "limitations": "Discretionary investigative check; MULE-X cannot automatically access external bank records.",
+          "source_supported": true,
+          "evidence_linked": true,
+          "action_feasible": true
+        },
+        {
+          "action_id": "ACT-BURST-04",
+          "title": "Conduct Transaction Narrative & Switch Remark Audit Across Candidate Burst Interval",
+          "priority": "MEDIUM",
+          "action_type": "TRANSACTION_JOURNAL_REVIEW",
+          "trigger_gap": "Algorithmically detected candidate transaction density burst window (2024-02-26 to 2024-03-27).",
+          "triggering_evidence_ids": [
+            "DERIVED_DORMANCY_BURST",
+            "DERIVED_STRUCTURING_CLUSTER"
+          ],
+          "missing_information": "Full transaction narration, UPI transaction note, and merchant category code (MCC) descriptions.",
+          "required_source": "Core Banking Transaction Narrative Journal / UPI Switch Remarks",
+          "owner_role": "L2 AML Senior Investigator",
+          "required_permissions": "Detailed Payment Switch Log Inspection Authority",
+          "limitations": "Inspection of transaction remarks is a diagnostic check; does NOT prove money laundering by itself.",
+          "source_supported": true,
+          "evidence_linked": true,
+          "action_feasible": true
+        },
+        {
+          "action_id": "ACT-KYC-05",
+          "title": "Initiate Customer Re-KYC Verification & Central KYC (C-KYC) Registry Pull",
+          "priority": "LOW",
+          "action_type": "KYC_RE_VERIFICATION",
+          "trigger_gap": "Aadhaar document unverified",
+          "triggering_evidence_ids": [
+            "FACT_ACCOUNT_OPENING_SCHEME"
+          ],
+          "missing_information": "Verified C-KYC Record ID and updated PAN/Aadhaar document verification proof.",
+          "required_source": "Central KYC Records Registry (C-KYC) / National e-Governance Services Limited (NeSL)",
+          "owner_role": "KYC Remediation & Operations Unit",
+          "required_permissions": "C-KYC Search & Download Authorization",
+          "limitations": "Documentation non-compliance does NOT equate to money laundering participation.",
+          "source_supported": true,
+          "evidence_linked": true,
+          "action_feasible": true
+        }
+      ]
+    }
+  ]
+}

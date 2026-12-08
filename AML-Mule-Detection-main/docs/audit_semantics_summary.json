@@ -1,0 +1,874 @@
+{
+  "counterparty_semantics": {
+    "total_distinct_counterparties": 140957,
+    "total_accounts": 160153,
+    "overlapping_ids": 27446,
+    "unmapped_counterparties": 140957,
+    "counterparty_prefix": "CP_",
+    "account_prefix": "ACCT_",
+    "semantic_model": "bipartite_heterogeneous_graph",
+    "multi_hop_fund_tracing_possible": false,
+    "reason": "Counterparties are external non-account endpoints without intra-counterparty transfer logs"
+  },
+  "transaction_amount_audit": {
+    "total_transactions": 397875323,
+    "negative_transactions_count": 1960227,
+    "negative_transactions_pct": 0.4927,
+    "zero_transactions_count": 0,
+    "positive_transactions_count": 395915096,
+    "negative_by_type_channel": [
+      {
+        "txn_type": "D",
+        "channel": "UPC",
+        "count": 408051,
+        "min_negative_amount": -143538000.0,
+        "max_negative_amount": -1.0,
+        "avg_negative_amount": -28226.26765254829,
+        "total_negative_sum": -11517756741.889982
+      },
+      {
+        "txn_type": "D",
+        "channel": "UPD",
+        "count": 382519,
+        "min_negative_amount": -117664471.14,
+        "max_negative_amount": -1.0,
+        "avg_negative_amount": -27745.218394824853,
+        "total_negative_sum": -10613073195.170008
+      },
+      {
+        "txn_type": "C",
+        "channel": "UPC",
+        "count": 350718,
+        "min_negative_amount": -148073435.51,
+        "max_negative_amount": -1.0,
+        "avg_negative_amount": -28966.99099156585,
+        "total_negative_sum": -10159245146.579992
+      },
+      {
+        "txn_type": "C",
+        "channel": "UPD",
+        "count": 328402,
+        "min_negative_amount": -127385000.0,
+        "max_negative_amount": -1.0,
+        "avg_negative_amount": -28559.789733253754,
+        "total_negative_sum": -9379092067.98
+      },
+      {
+        "txn_type": "D",
+        "channel": "IPM",
+        "count": 40617,
+        "min_negative_amount": -39598000.0,
+        "max_negative_amount": -1.0,
+        "avg_negative_amount": -31477.38243567964,
+        "total_negative_sum": -1278516842.3899999
+      },
+      {
+        "txn_type": "C",
+        "channel": "IPM",
+        "count": 34630,
+        "min_negative_amount": -84960900.0,
+        "max_negative_amount": -1.0,
+        "avg_negative_amount": -27946.351946578106,
+        "total_negative_sum": -967782167.9099998
+      },
+      {
+        "txn_type": "D",
+        "channel": "P2A",
+        "count": 30003,
+        "min_negative_amount": -47948002.76,
+        "max_negative_amount": -1.0,
+        "avg_negative_amount": -30226.151164550214,
+        "total_negative_sum": -906875213.3900001
+      },
+      {
+        "txn_type": "C",
+        "channel": "P2A",
+        "count": 25638,
+        "min_negative_amount": -21061700.0,
+        "max_negative_amount": -1.0,
+        "avg_negative_amount": -26728.687934316236,
+        "total_negative_sum": -685270101.2599996
+      },
+      {
+        "txn_type": "D",
+        "channel": "END",
+        "count": 24628,
+        "min_negative_amount": -22749000.0,
+        "max_negative_amount": -1.0,
+        "avg_negative_amount": -28756.33166030535,
+        "total_negative_sum": -708210936.1300001
+      },
+      {
+        "txn_type": "C",
+        "channel": "END",
+        "count": 20929,
+        "min_negative_amount": -21793000.0,
+        "max_negative_amount": -1.0,
+        "avg_negative_amount": -30451.843600745386,
+        "total_negative_sum": -637326634.7200001
+      },
+      {
+        "txn_type": "D",
+        "channel": "NTD",
+        "count": 16738,
+        "min_negative_amount": -121794100.0,
+        "max_negative_amount": -1.0,
+        "avg_negative_amount": -38888.59837376029,
+        "total_negative_sum": -650917359.5799997
+      },
+      {
+        "txn_type": "C",
+        "channel": "NTD",
+        "count": 14030,
+        "min_negative_amount": -54415288.47,
+        "max_negative_amount": -1.0,
+        "avg_negative_amount": -39615.14261083394,
+        "total_negative_sum": -555800450.8300002
+      },
+      {
+        "txn_type": "D",
+        "channel": "FTD",
+        "count": 11498,
+        "min_negative_amount": -30034000.0,
+        "max_negative_amount": -1.0,
+        "avg_negative_amount": -28740.246620281792,
+        "total_negative_sum": -330455355.64000005
+      },
+      {
+        "txn_type": "D",
+        "channel": "STD",
+        "count": 11196,
+        "min_negative_amount": -14425400.0,
+        "max_negative_amount": -1.0,
+        "avg_negative_amount": -29371.876383529834,
+        "total_negative_sum": -328847527.99
+      },
+      {
+        "txn_type": "D",
+        "channel": "MCR",
+        "count": 10780,
+        "min_negative_amount": -13056574.02,
+        "max_negative_amount": -1.0,
+        "avg_negative_amount": -27179.741720779228,
+        "total_negative_sum": -292997615.75000006
+      },
+      {
+        "txn_type": "D",
+        "channel": "MAC",
+        "count": 10591,
+        "min_negative_amount": -20947447.83,
+        "max_negative_amount": -1.0,
+        "avg_negative_amount": -28944.17933717308,
+        "total_negative_sum": -306547803.3600001
+      },
+      {
+        "txn_type": "D",
+        "channel": "RCD",
+        "count": 10527,
+        "min_negative_amount": -13126730.27,
+        "max_negative_amount": -1.0,
+        "avg_negative_amount": -24882.145182863125,
+        "total_negative_sum": -261934342.34000012
+      },
+      {
+        "txn_type": "C",
+        "channel": "FTD",
+        "count": 9669,
+        "min_negative_amount": -152598400.0,
+        "max_negative_amount": -1.0,
+        "avg_negative_amount": -39214.03659530458,
+        "total_negative_sum": -379160519.84
+      },
+      {
+        "txn_type": "C",
+        "channel": "STD",
+        "count": 9453,
+        "min_negative_amount": -12694300.0,
+        "max_negative_amount": -1.0,
+        "avg_negative_amount": -27862.776786205435,
+        "total_negative_sum": -263386828.95999998
+      },
+      {
+        "txn_type": "C",
+        "channel": "MCR",
+        "count": 9397,
+        "min_negative_amount": -12661000.0,
+        "max_negative_amount": -1.0,
+        "avg_negative_amount": -28275.583342556132,
+        "total_negative_sum": -265705656.67
+      },
+      {
+        "txn_type": "C",
+        "channel": "MAC",
+        "count": 9358,
+        "min_negative_amount": -13718292.45,
+        "max_negative_amount": -1.0,
+        "avg_negative_amount": -28245.675417824314,
+        "total_negative_sum": -264323030.55999994
+      },
+      {
+        "txn_type": "C",
+        "channel": "RCD",
+        "count": 9169,
+        "min_negative_amount": -269898500.0,
+        "max_negative_amount": -1.0,
+        "avg_negative_amount": -52612.3621409096,
+        "total_negative_sum": -482402748.47000015
+      },
+      {
+        "txn_type": "D",
+        "channel": "TPD",
+        "count": 8661,
+        "min_negative_amount": -10172271.27,
+        "max_negative_amount": -1.0,
+        "avg_negative_amount": -25043.452885348113,
+        "total_negative_sum": -216901345.44
+      },
+      {
+        "txn_type": "D",
+        "channel": "CHQ",
+        "count": 7665,
+        "min_negative_amount": -68029225.3,
+        "max_negative_amount": -1.0,
+        "avg_negative_amount": -40070.993094585785,
+        "total_negative_sum": -307144162.07000005
+      },
+      {
+        "txn_type": "C",
+        "channel": "TPD",
+        "count": 7377,
+        "min_negative_amount": -139136000.0,
+        "max_negative_amount": -1.0,
+        "avg_negative_amount": -47989.9169404907,
+        "total_negative_sum": -354021617.2699999
+      },
+      {
+        "txn_type": "D",
+        "channel": "APD",
+        "count": 6797,
+        "min_negative_amount": -17627650.6,
+        "max_negative_amount": -1.0,
+        "avg_negative_amount": -26106.5729851405,
+        "total_negative_sum": -177446376.57999998
+      },
+      {
+        "txn_type": "D",
+        "channel": "FTC",
+        "count": 6642,
+        "min_negative_amount": -8434311.02,
+        "max_negative_amount": -1.0,
+        "avg_negative_amount": -23071.745843119537,
+        "total_negative_sum": -153242535.88999996
+      },
+      {
+        "txn_type": "C",
+        "channel": "CHQ",
+        "count": 6505,
+        "min_negative_amount": -32926000.0,
+        "max_negative_amount": -1.0,
+        "avg_negative_amount": -28392.781703305154,
+        "total_negative_sum": -184695044.98000002
+      },
+      {
+        "txn_type": "D",
+        "channel": "ATW",
+        "count": 6297,
+        "min_negative_amount": -9982000.0,
+        "max_negative_amount": -1.0,
+        "avg_negative_amount": -29777.983342861688,
+        "total_negative_sum": -187511961.11000004
+      },
+      {
+        "txn_type": "D",
+        "channel": "ETD",
+        "count": 6192,
+        "min_negative_amount": -9227733.19,
+        "max_negative_amount": -1.0,
+        "avg_negative_amount": -25079.75765342378,
+        "total_negative_sum": -155293859.39000005
+      },
+      {
+        "txn_type": "C",
+        "channel": "APD",
+        "count": 5996,
+        "min_negative_amount": -5366864.61,
+        "max_negative_amount": -1.0,
+        "avg_negative_amount": -22941.718378919282,
+        "total_negative_sum": -137558543.4
+      },
+      {
+        "txn_type": "D",
+        "channel": "TPC",
+        "count": 5747,
+        "min_negative_amount": -6700500.0,
+        "max_negative_amount": -1.0,
+        "avg_negative_amount": -23402.893323473112,
+        "total_negative_sum": -134496427.92999998
+      },
+      {
+        "txn_type": "C",
+        "channel": "FTC",
+        "count": 5701,
+        "min_negative_amount": -6891896.44,
+        "max_negative_amount": -1.0,
+        "avg_negative_amount": -23178.266693562535,
+        "total_negative_sum": -132139298.42
+      },
+      {
+        "txn_type": "D",
+        "channel": "NWD",
+        "count": 5593,
+        "min_negative_amount": -19097000.0,
+        "max_negative_amount": -1.0,
+        "avg_negative_amount": -30536.408962989455,
+        "total_negative_sum": -170790135.33
+      },
+      {
+        "txn_type": "C",
+        "channel": "ATW",
+        "count": 5339,
+        "min_negative_amount": -3946000.0,
+        "max_negative_amount": -1.0,
+        "avg_negative_amount": -22331.134607604425,
+        "total_negative_sum": -119225927.67000003
+      },
+      {
+        "txn_type": "D",
+        "channel": "STC",
+        "count": 5261,
+        "min_negative_amount": -25413000.0,
+        "max_negative_amount": -1.0,
+        "avg_negative_amount": -30290.744459228277,
+        "total_negative_sum": -159359606.59999996
+      },
+      {
+        "txn_type": "C",
+        "channel": "ETD",
+        "count": 5136,
+        "min_negative_amount": -5660237.9,
+        "max_negative_amount": -1.0,
+        "avg_negative_amount": -26717.628993380054,
+        "total_negative_sum": -137221742.50999996
+      },
+      {
+        "txn_type": "C",
+        "channel": "TPC",
+        "count": 4949,
+        "min_negative_amount": -8005576.47,
+        "max_negative_amount": -1.0,
+        "avg_negative_amount": -23699.55662962215,
+        "total_negative_sum": -117289105.76000002
+      },
+      {
+        "txn_type": "D",
+        "channel": "CSD",
+        "count": 4880,
+        "min_negative_amount": -10876750.8,
+        "max_negative_amount": -1.0,
+        "avg_negative_amount": -26910.261577868852,
+        "total_negative_sum": -131322076.5
+      },
+      {
+        "txn_type": "C",
+        "channel": "NWD",
+        "count": 4758,
+        "min_negative_amount": -18518000.0,
+        "max_negative_amount": -1.0,
+        "avg_negative_amount": -33694.69307271963,
+        "total_negative_sum": -160319349.64
+      },
+      {
+        "txn_type": "C",
+        "channel": "STC",
+        "count": 4544,
+        "min_negative_amount": -7878203.82,
+        "max_negative_amount": -1.0,
+        "avg_negative_amount": -27341.487984154923,
+        "total_negative_sum": -124239721.39999998
+      },
+      {
+        "txn_type": "D",
+        "channel": "IFC",
+        "count": 4517,
+        "min_negative_amount": -16940000.0,
+        "max_negative_amount": -1.0,
+        "avg_negative_amount": -36282.9832477308,
+        "total_negative_sum": -163890235.33
+      },
+      {
+        "txn_type": "D",
+        "channel": "OCD",
+        "count": 4474,
+        "min_negative_amount": -37037650.82,
+        "max_negative_amount": -1.0,
+        "avg_negative_amount": -30625.875073759507,
+        "total_negative_sum": -137020165.08000004
+      },
+      {
+        "txn_type": "C",
+        "channel": "CSD",
+        "count": 4293,
+        "min_negative_amount": -2924200.0,
+        "max_negative_amount": -1.0,
+        "avg_negative_amount": -18842.662946657347,
+        "total_negative_sum": -80891552.02999999
+      },
+      {
+        "txn_type": "D",
+        "channel": "IFD",
+        "count": 4056,
+        "min_negative_amount": -11004000.0,
+        "max_negative_amount": -1.0,
+        "avg_negative_amount": -28008.889023668642,
+        "total_negative_sum": -113604053.88000001
+      },
+      {
+        "txn_type": "D",
+        "channel": "PCA",
+        "count": 4041,
+        "min_negative_amount": -6964678.17,
+        "max_negative_amount": -1.0,
+        "avg_negative_amount": -22613.893469438255,
+        "total_negative_sum": -91382743.50999999
+      },
+      {
+        "txn_type": "C",
+        "channel": "IFC",
+        "count": 3944,
+        "min_negative_amount": -8730000.0,
+        "max_negative_amount": -1.0,
+        "avg_negative_amount": -34120.327000507095,
+        "total_negative_sum": -134570569.69
+      },
+      {
+        "txn_type": "C",
+        "channel": "OCD",
+        "count": 3838,
+        "min_negative_amount": -4505826.99,
+        "max_negative_amount": -1.0,
+        "avg_negative_amount": -23056.065388223036,
+        "total_negative_sum": -88489178.96000001
+      },
+      {
+        "txn_type": "C",
+        "channel": "PCA",
+        "count": 3587,
+        "min_negative_amount": -5516852.62,
+        "max_negative_amount": -1.0,
+        "avg_negative_amount": -24013.38207694452,
+        "total_negative_sum": -86136001.50999999
+      },
+      {
+        "txn_type": "C",
+        "channel": "IFD",
+        "count": 3586,
+        "min_negative_amount": -20551000.0,
+        "max_negative_amount": -1.0,
+        "avg_negative_amount": -33306.669587283875,
+        "total_negative_sum": -119437717.13999999
+      },
+      {
+        "txn_type": "D",
+        "channel": "MAD",
+        "count": 3426,
+        "min_negative_amount": -13380300.0,
+        "max_negative_amount": -1.0,
+        "avg_negative_amount": -31771.74256859312,
+        "total_negative_sum": -108849990.04000002
+      },
+      {
+        "txn_type": "D",
+        "channel": "CHD",
+        "count": 3028,
+        "min_negative_amount": -15151000.0,
+        "max_negative_amount": -1.0,
+        "avg_negative_amount": -28117.608844121532,
+        "total_negative_sum": -85140119.58
+      },
+      {
+        "txn_type": "C",
+        "channel": "MAD",
+        "count": 2986,
+        "min_negative_amount": -5470627.25,
+        "max_negative_amount": -1.0,
+        "avg_negative_amount": -21780.494735432017,
+        "total_negative_sum": -65036557.28
+      },
+      {
+        "txn_type": "D",
+        "channel": "RTD",
+        "count": 2670,
+        "min_negative_amount": -8422500.0,
+        "max_negative_amount": -1.0,
+        "avg_negative_amount": -26198.708453183517,
+        "total_negative_sum": -69950551.57
+      },
+      {
+        "txn_type": "C",
+        "channel": "CHD",
+        "count": 2662,
+        "min_negative_amount": -10981818.78,
+        "max_negative_amount": -1.0,
+        "avg_negative_amount": -31918.022870022538,
+        "total_negative_sum": -84965776.88
+      },
+      {
+        "txn_type": "C",
+        "channel": "RTD",
+        "count": 2299,
+        "min_negative_amount": -2996000.0,
+        "max_negative_amount": -1.0,
+        "avg_negative_amount": -17210.146472379292,
+        "total_negative_sum": -39566126.739999995
+      },
+      {
+        "txn_type": "D",
+        "channel": "CCL",
+        "count": 1902,
+        "min_negative_amount": -2528300.0,
+        "max_negative_amount": -1.0,
+        "avg_negative_amount": -22098.03081493165,
+        "total_negative_sum": -42030454.61
+      },
+      {
+        "txn_type": "C",
+        "channel": "CCL",
+        "count": 1659,
+        "min_negative_amount": -8181000.0,
+        "max_negative_amount": -1.0,
+        "avg_negative_amount": -31096.514900542494,
+        "total_negative_sum": -51589118.22
+      },
+      {
+        "txn_type": "D",
+        "channel": "OPI",
+        "count": 1525,
+        "min_negative_amount": -3564552.72,
+        "max_negative_amount": -1.0,
+        "avg_negative_amount": -26069.4993442623,
+        "total_negative_sum": -39755986.50000001
+      },
+      {
+        "txn_type": "C",
+        "channel": "OPI",
+        "count": 1308,
+        "min_negative_amount": -64512000.0,
+        "max_negative_amount": -1.0,
+        "avg_negative_amount": -80375.79100917431,
+        "total_negative_sum": -105131534.64
+      },
+      {
+        "txn_type": "D",
+        "channel": "CTC",
+        "count": 1246,
+        "min_negative_amount": -4675613.98,
+        "max_negative_amount": -1.0,
+        "avg_negative_amount": -25246.35093097913,
+        "total_negative_sum": -31456953.259999994
+      },
+      {
+        "txn_type": "D",
+        "channel": "SID",
+        "count": 1091,
+        "min_negative_amount": -5122070.02,
+        "max_negative_amount": -1.07,
+        "avg_negative_amount": -27452.456086159487,
+        "total_negative_sum": -29950629.59
+      },
+      {
+        "txn_type": "C",
+        "channel": "CTC",
+        "count": 1037,
+        "min_negative_amount": -1632474.43,
+        "max_negative_amount": -1.0,
+        "avg_negative_amount": -22943.669353905498,
+        "total_negative_sum": -23792585.12
+      },
+      {
+        "txn_type": "C",
+        "channel": "SID",
+        "count": 920,
+        "min_negative_amount": -2627000.0,
+        "max_negative_amount": -1.84,
+        "avg_negative_amount": -27455.6342173913,
+        "total_negative_sum": -25259183.479999997
+      },
+      {
+        "txn_type": "D",
+        "channel": "ASD",
+        "count": 845,
+        "min_negative_amount": -3611400.0,
+        "max_negative_amount": -1.14,
+        "avg_negative_amount": -24263.80946745562,
+        "total_negative_sum": -20502919.0
+      },
+      {
+        "txn_type": "C",
+        "channel": "ASD",
+        "count": 737,
+        "min_negative_amount": -2357912.08,
+        "max_negative_amount": -1.0,
+        "avg_negative_amount": -26245.113324287653,
+        "total_negative_sum": -19342648.52
+      },
+      {
+        "txn_type": "D",
+        "channel": "IAD",
+        "count": 594,
+        "min_negative_amount": -43685305.67,
+        "max_negative_amount": -1.32,
+        "avg_negative_amount": -91309.99666666669,
+        "total_negative_sum": -54238138.02000001
+      },
+      {
+        "txn_type": "C",
+        "channel": "IAD",
+        "count": 528,
+        "min_negative_amount": -8250036.48,
+        "max_negative_amount": -1.0,
+        "avg_negative_amount": -44846.92640151516,
+        "total_negative_sum": -23679177.140000004
+      },
+      {
+        "txn_type": "D",
+        "channel": "SCW",
+        "count": 453,
+        "min_negative_amount": -8473000.0,
+        "max_negative_amount": -2.79,
+        "avg_negative_amount": -47902.46081677703,
+        "total_negative_sum": -21699814.749999993
+      },
+      {
+        "txn_type": "C",
+        "channel": "SCW",
+        "count": 394,
+        "min_negative_amount": -3042824.69,
+        "max_negative_amount": -1.0,
+        "avg_negative_amount": -28176.00969543147,
+        "total_negative_sum": -11101347.819999998
+      }
+    ],
+    "sample_reversal_records": [
+      {
+        "transaction_id": "TXN_0000000102",
+        "account_id": "ACCT_000000",
+        "amount": -400.0,
+        "txn_type": "D",
+        "channel": "UPC",
+        "mnemonic_code": "UPC",
+        "part_transaction_type": "CI",
+        "transaction_sub_type": "normal",
+        "balance_after_transaction": 436767.75
+      },
+      {
+        "transaction_id": "TXN_0000000147",
+        "account_id": "ACCT_000000",
+        "amount": -2000.0,
+        "txn_type": "D",
+        "channel": "UPD",
+        "mnemonic_code": "UPD",
+        "part_transaction_type": "CI",
+        "transaction_sub_type": "normal",
+        "balance_after_transaction": -163505.94
+      },
+      {
+        "transaction_id": "TXN_0000000150",
+        "account_id": "ACCT_000000",
+        "amount": -13445.07,
+        "txn_type": "D",
+        "channel": "UPC",
+        "mnemonic_code": "UPC",
+        "part_transaction_type": "CI",
+        "transaction_sub_type": "normal",
+        "balance_after_transaction": -176683.69
+      },
+      {
+        "transaction_id": "TXN_0000000367",
+        "account_id": "ACCT_000000",
+        "amount": -67.82,
+        "txn_type": "D",
+        "channel": "RCD",
+        "mnemonic_code": "RCD",
+        "part_transaction_type": "BI",
+        "transaction_sub_type": "normal",
+        "balance_after_transaction": -874285.7
+      },
+      {
+        "transaction_id": "TXN_0000000624",
+        "account_id": "ACCT_000000",
+        "amount": -3916.91,
+        "txn_type": "D",
+        "channel": "UPD",
+        "mnemonic_code": "UPD",
+        "part_transaction_type": "CI",
+        "transaction_sub_type": "normal",
+        "balance_after_transaction": 1812314.77
+      },
+      {
+        "transaction_id": "TXN_0000000885",
+        "account_id": "ACCT_000000",
+        "amount": -1000.0,
+        "txn_type": "D",
+        "channel": "UPD",
+        "mnemonic_code": "UPD",
+        "part_transaction_type": "CI",
+        "transaction_sub_type": "normal",
+        "balance_after_transaction": -413152.92
+      },
+      {
+        "transaction_id": "TXN_0000000991",
+        "account_id": "ACCT_000000",
+        "amount": -25.89,
+        "txn_type": "D",
+        "channel": "UPC",
+        "mnemonic_code": "UPC",
+        "part_transaction_type": "CI",
+        "transaction_sub_type": "normal",
+        "balance_after_transaction": -61410.76
+      },
+      {
+        "transaction_id": "TXN_0000001140",
+        "account_id": "ACCT_000000",
+        "amount": -12.29,
+        "txn_type": "D",
+        "channel": "UPC",
+        "mnemonic_code": "UPC",
+        "part_transaction_type": "CI",
+        "transaction_sub_type": "normal",
+        "balance_after_transaction": 539447.38
+      },
+      {
+        "transaction_id": "TXN_0000001174",
+        "account_id": "ACCT_000000",
+        "amount": -1382.62,
+        "txn_type": "C",
+        "channel": "UPC",
+        "mnemonic_code": "UPC",
+        "part_transaction_type": "CI",
+        "transaction_sub_type": "normal",
+        "balance_after_transaction": 549712.06
+      },
+      {
+        "transaction_id": "TXN_0000001301",
+        "account_id": "ACCT_000000",
+        "amount": -20822.68,
+        "txn_type": "C",
+        "channel": "UPD",
+        "mnemonic_code": "UPD",
+        "part_transaction_type": "CI",
+        "transaction_sub_type": "normal",
+        "balance_after_transaction": -405790.97
+      },
+      {
+        "transaction_id": "TXN_0000001432",
+        "account_id": "ACCT_000000",
+        "amount": -32549.87,
+        "txn_type": "C",
+        "channel": "UPC",
+        "mnemonic_code": "UPC",
+        "part_transaction_type": "CI",
+        "transaction_sub_type": "normal",
+        "balance_after_transaction": 1487554.2
+      },
+      {
+        "transaction_id": "TXN_0000001570",
+        "account_id": "ACCT_000000",
+        "amount": -45438.44,
+        "txn_type": "D",
+        "channel": "UPC",
+        "mnemonic_code": "UPC",
+        "part_transaction_type": "CI",
+        "transaction_sub_type": "normal",
+        "balance_after_transaction": 1068984.23
+      },
+      {
+        "transaction_id": "TXN_0000001740",
+        "account_id": "ACCT_000000",
+        "amount": -1961.17,
+        "txn_type": "C",
+        "channel": "UPC",
+        "mnemonic_code": "UPC",
+        "part_transaction_type": "CI",
+        "transaction_sub_type": "normal",
+        "balance_after_transaction": -9122407.99
+      },
+      {
+        "transaction_id": "TXN_0000001782",
+        "account_id": "ACCT_000000",
+        "amount": -1214.83,
+        "txn_type": "C",
+        "channel": "UPD",
+        "mnemonic_code": "UPD",
+        "part_transaction_type": "CI",
+        "transaction_sub_type": "normal",
+        "balance_after_transaction": -8352953.29
+      },
+      {
+        "transaction_id": "TXN_0000001879",
+        "account_id": "ACCT_000000",
+        "amount": -3700577.55,
+        "txn_type": "D",
+        "channel": "UPD",
+        "mnemonic_code": "UPD",
+        "part_transaction_type": "CI",
+        "transaction_sub_type": "normal",
+        "balance_after_transaction": -11840734.44
+      },
+      {
+        "transaction_id": "TXN_0000001948",
+        "account_id": "ACCT_000000",
+        "amount": -558.02,
+        "txn_type": "D",
+        "channel": "UPD",
+        "mnemonic_code": "UPD",
+        "part_transaction_type": "CI",
+        "transaction_sub_type": "normal",
+        "balance_after_transaction": -11651048.64
+      },
+      {
+        "transaction_id": "TXN_0000002081",
+        "account_id": "ACCT_000000",
+        "amount": -1972.22,
+        "txn_type": "C",
+        "channel": "STD",
+        "mnemonic_code": "STD",
+        "part_transaction_type": "BI",
+        "transaction_sub_type": "normal",
+        "balance_after_transaction": -11133506.17
+      },
+      {
+        "transaction_id": "TXN_0000002091",
+        "account_id": "ACCT_000000",
+        "amount": -23422.5,
+        "txn_type": "C",
+        "channel": "UPC",
+        "mnemonic_code": "UPC",
+        "part_transaction_type": "CI",
+        "transaction_sub_type": "normal",
+        "balance_after_transaction": -10996192.13
+      },
+      {
+        "transaction_id": "TXN_0000002133",
+        "account_id": "ACCT_000000",
+        "amount": -1079.04,
+        "txn_type": "D",
+        "channel": "STD",
+        "mnemonic_code": "STD",
+        "part_transaction_type": "BI",
+        "transaction_sub_type": "normal",
+        "balance_after_transaction": -11712208.8
+      },
+      {
+        "transaction_id": "TXN_0000002136",
+        "account_id": "ACCT_000000",
+        "amount": -1000.0,
+        "txn_type": "C",
+        "channel": "UPD",
+        "mnemonic_code": "UPD",
+        "part_transaction_type": "CI",
+        "transaction_sub_type": "normal",
+        "balance_after_transaction": -11706258.17
+      }
+    ]
+  }
+}

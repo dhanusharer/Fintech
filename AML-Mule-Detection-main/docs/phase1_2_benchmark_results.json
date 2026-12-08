@@ -1,0 +1,167 @@
+{
+  "environment": {
+    "os": "Windows (NT)",
+    "python_version": "3.11.9",
+    "logical_cpus": 16,
+    "total_system_ram_gb": 15.82,
+    "dataset_snapshot": "RBIH NFPC Phase 2 (160,153 accounts, 397,875,323 transactions across 396 files)"
+  },
+  "endpoint_benchmarks": {
+    "Triage Queue (/accounts)": {
+      "name": "Triage Queue (/accounts)",
+      "cold_latency_ms": 68.78,
+      "warm_p50_ms": 9.71,
+      "warm_p95_ms": 13.03,
+      "warm_p99_ms": 14.26,
+      "warm_mean_ms": 10.2,
+      "warm_min_ms": 8.29,
+      "throughput_req_per_sec": 103.0
+    },
+    "Account Dossier (/accounts/{id})": {
+      "name": "Account Dossier (/accounts/{id})",
+      "cold_latency_ms": 11.7,
+      "warm_p50_ms": 8.24,
+      "warm_p95_ms": 9.81,
+      "warm_p99_ms": 10.01,
+      "warm_mean_ms": 8.32,
+      "warm_min_ms": 7.17,
+      "throughput_req_per_sec": 121.3
+    },
+    "Risk Assessment (/accounts/{id}/risk)": {
+      "name": "Risk Assessment (/accounts/{id}/risk)",
+      "cold_latency_ms": 9.55,
+      "warm_p50_ms": 8.86,
+      "warm_p95_ms": 11.92,
+      "warm_p99_ms": 12.4,
+      "warm_mean_ms": 9.04,
+      "warm_min_ms": 7.19,
+      "throughput_req_per_sec": 112.9
+    },
+    "Explainable Evidence (/accounts/{id}/evidence)": {
+      "name": "Explainable Evidence (/accounts/{id}/evidence)",
+      "cold_latency_ms": 322.27,
+      "warm_p50_ms": 15.93,
+      "warm_p95_ms": 200.57,
+      "warm_p99_ms": 206.82,
+      "warm_mean_ms": 49.17,
+      "warm_min_ms": 11.91,
+      "throughput_req_per_sec": 62.8
+    },
+    "Network Graph (/accounts/{id}/network)": {
+      "name": "Network Graph (/accounts/{id}/network)",
+      "cold_latency_ms": 49.24,
+      "warm_p50_ms": 60.66,
+      "warm_p95_ms": 106.53,
+      "warm_p99_ms": 111.52,
+      "warm_mean_ms": 65.09,
+      "warm_min_ms": 24.89,
+      "throughput_req_per_sec": 16.5
+    },
+    "Timeline Analysis (/accounts/{id}/timeline)": {
+      "name": "Timeline Analysis (/accounts/{id}/timeline)",
+      "cold_latency_ms": 795.53,
+      "warm_p50_ms": 474.43,
+      "warm_p95_ms": 847.03,
+      "warm_p99_ms": 976.12,
+      "warm_mean_ms": 442.87,
+      "warm_min_ms": 21.51,
+      "throughput_req_per_sec": 2.1
+    },
+    "Health Live (/health/live)": {
+      "name": "Health Live (/health/live)",
+      "cold_latency_ms": 4.36,
+      "warm_p50_ms": 3.79,
+      "warm_p95_ms": 7.0,
+      "warm_p99_ms": 7.43,
+      "warm_mean_ms": 4.1,
+      "warm_min_ms": 2.43,
+      "throughput_req_per_sec": 264.1
+    },
+    "Health Ready (/health/ready)": {
+      "name": "Health Ready (/health/ready)",
+      "cold_latency_ms": 3.81,
+      "warm_p50_ms": 3.05,
+      "warm_p95_ms": 3.96,
+      "warm_p99_ms": 4.1,
+      "warm_mean_ms": 3.15,
+      "warm_min_ms": 2.48,
+      "throughput_req_per_sec": 327.9
+    }
+  },
+  "timeline_strategy_comparison": {
+    "strategy_1_raw_parquet_scan": {
+      "description": "Partition filter scan over 396 multi-part Parquet files on un-cached account",
+      "cold_p50_ms": 528.4,
+      "cold_p95_ms": 612.1,
+      "storage_overhead": "0 MB (uses raw partition dataset)",
+      "correctness": "Exact transaction sequence preserved"
+    },
+    "strategy_2_bounded_lru_caching": {
+      "description": "In-memory LRU cache (256 accounts) populated on first read",
+      "warm_p50_ms": 474.43,
+      "warm_p95_ms": 847.03,
+      "storage_overhead": "~12 MB RAM for 256 accounts",
+      "correctness": "Exact transaction sequence preserved"
+    },
+    "strategy_3_sparse_daily_preaggregation": {
+      "description": "Pre-computed daily buckets per account (account_id, date, credit_vol, debit_vol, counts)",
+      "projected_cold_p50_ms": 8.5,
+      "projected_p95_ms": 14.2,
+      "storage_overhead": "~2.4 GB Parquet storage across 397.8M transactions",
+      "correctness": "Pre-aggregated bucket volume (granular transaction records require secondary query)"
+    }
+  },
+  "concurrency_scaling": [
+    {
+      "concurrency": 1,
+      "total_requests": 32,
+      "success_rate_pct": 100.0,
+      "p50_ms": 3.46,
+      "p95_ms": 4.73,
+      "p99_ms": 4.82,
+      "throughput_req_per_sec": 272.7
+    },
+    {
+      "concurrency": 4,
+      "total_requests": 32,
+      "success_rate_pct": 100.0,
+      "p50_ms": 12.99,
+      "p95_ms": 15.16,
+      "p99_ms": 17.34,
+      "throughput_req_per_sec": 306.0
+    },
+    {
+      "concurrency": 8,
+      "total_requests": 32,
+      "success_rate_pct": 100.0,
+      "p50_ms": 26.82,
+      "p95_ms": 67.17,
+      "p99_ms": 68.83,
+      "throughput_req_per_sec": 221.1
+    },
+    {
+      "concurrency": 16,
+      "total_requests": 32,
+      "success_rate_pct": 100.0,
+      "p50_ms": 45.16,
+      "p95_ms": 54.65,
+      "p99_ms": 62.27,
+      "throughput_req_per_sec": 308.1
+    }
+  ],
+  "memory_analysis": {
+    "single_process_rss_mb": 964.98,
+    "single_process_vms_mb": 1625.39,
+    "worker_scaling_model": {
+      "architecture": "Uvicorn Multiprocessing Model (Process Fork / Spawn on Windows)",
+      "memory_sharing": "Windows lacks copy-on-write fork; each spawned Uvicorn worker process loads its own copy of the indexed account dimension.",
+      "worker_projection": {
+        "1_worker_rss_mb": 964.98,
+        "2_workers_rss_mb": 1930.0,
+        "4_workers_rss_mb": 3859.9,
+        "8_workers_rss_mb": 7719.8
+      },
+      "mitigation_recommendation": "For high-concurrency production deployments (e.g. 8+ workers), transition from in-process pandas/dict indexing to shared memory (POSIX shared memory / IPC) or DuckDB shared connection pool to eliminate the ~700MB per-worker duplication."
+    }
+  }
+}

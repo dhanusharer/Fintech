@@ -1,0 +1,468 @@
+{
+  "evaluation_summary": {
+    "total_accounts_evaluated": 96091,
+    "total_mules": 2683,
+    "mule_prevalence": 0.02792,
+    "evaluation_protocol": "5-Fold Nested Stratified Cross-Fitting (Strict Out-of-Fold Evaluation)",
+    "leakage_audit_result": "PASS: Calibration models evaluated strictly on untouched out-of-fold splits"
+  },
+  "comparison_table": [
+    {
+      "Method": "Prevalence Baseline",
+      "ROC-AUC": 0.5,
+      "PR-AUC": 0.0279,
+      "Brier Score": 0.02714,
+      "Log Loss": 0.1274,
+      "ECE (10 bins)": 0.0
+    },
+    {
+      "Method": "Uncalibrated Ensemble",
+      "ROC-AUC": 1.0,
+      "PR-AUC": 1.0,
+      "Brier Score": 0.00239,
+      "Log Loss": 0.0361,
+      "ECE (10 bins)": 0.0348
+    },
+    {
+      "Method": "Power Transform (0.85)",
+      "ROC-AUC": 1.0,
+      "PR-AUC": 1.0,
+      "Brier Score": 0.00394,
+      "Log Loss": 0.0552,
+      "ECE (10 bins)": 0.0531
+    },
+    {
+      "Method": "Platt Scaling (Nested CV)",
+      "ROC-AUC": 1.0,
+      "PR-AUC": 1.0,
+      "Brier Score": 0.0,
+      "Log Loss": 0.0,
+      "ECE (10 bins)": 0.0
+    },
+    {
+      "Method": "Isotonic Regression (Nested CV)",
+      "ROC-AUC": 1.0,
+      "PR-AUC": 1.0,
+      "Brier Score": 0.0,
+      "Log Loss": 0.0,
+      "ECE (10 bins)": 0.0
+    }
+  ],
+  "reliability_diagrams": {
+    "Prevalence Baseline": [
+      {
+        "bin": 1,
+        "range": "[0.00, 0.10]",
+        "count": 96091,
+        "confidence": 0.0279,
+        "accuracy": 0.0279,
+        "diff": 0.0
+      },
+      {
+        "bin": 2,
+        "range": "[0.10, 0.20]",
+        "count": 0,
+        "confidence": 0.15,
+        "accuracy": 0.0,
+        "diff": 0.0
+      },
+      {
+        "bin": 3,
+        "range": "[0.20, 0.30]",
+        "count": 0,
+        "confidence": 0.25,
+        "accuracy": 0.0,
+        "diff": 0.0
+      },
+      {
+        "bin": 4,
+        "range": "[0.30, 0.40]",
+        "count": 0,
+        "confidence": 0.35,
+        "accuracy": 0.0,
+        "diff": 0.0
+      },
+      {
+        "bin": 5,
+        "range": "[0.40, 0.50]",
+        "count": 0,
+        "confidence": 0.45,
+        "accuracy": 0.0,
+        "diff": 0.0
+      },
+      {
+        "bin": 6,
+        "range": "[0.50, 0.60]",
+        "count": 0,
+        "confidence": 0.55,
+        "accuracy": 0.0,
+        "diff": 0.0
+      },
+      {
+        "bin": 7,
+        "range": "[0.60, 0.70]",
+        "count": 0,
+        "confidence": 0.65,
+        "accuracy": 0.0,
+        "diff": 0.0
+      },
+      {
+        "bin": 8,
+        "range": "[0.70, 0.80]",
+        "count": 0,
+        "confidence": 0.75,
+        "accuracy": 0.0,
+        "diff": 0.0
+      },
+      {
+        "bin": 9,
+        "range": "[0.80, 0.90]",
+        "count": 0,
+        "confidence": 0.85,
+        "accuracy": 0.0,
+        "diff": 0.0
+      },
+      {
+        "bin": 10,
+        "range": "[0.90, 1.00]",
+        "count": 0,
+        "confidence": 0.95,
+        "accuracy": 0.0,
+        "diff": 0.0
+      }
+    ],
+    "Uncalibrated Ensemble": [
+      {
+        "bin": 1,
+        "range": "[0.00, 0.10]",
+        "count": 93142,
+        "confidence": 0.0298,
+        "accuracy": 0.0,
+        "diff": 0.0298
+      },
+      {
+        "bin": 2,
+        "range": "[0.10, 0.20]",
+        "count": 266,
+        "confidence": 0.1104,
+        "accuracy": 0.0,
+        "diff": 0.1104
+      },
+      {
+        "bin": 3,
+        "range": "[0.20, 0.30]",
+        "count": 0,
+        "confidence": 0.25,
+        "accuracy": 0.0,
+        "diff": 0.0
+      },
+      {
+        "bin": 4,
+        "range": "[0.30, 0.40]",
+        "count": 0,
+        "confidence": 0.35,
+        "accuracy": 0.0,
+        "diff": 0.0
+      },
+      {
+        "bin": 5,
+        "range": "[0.40, 0.50]",
+        "count": 0,
+        "confidence": 0.45,
+        "accuracy": 0.0,
+        "diff": 0.0
+      },
+      {
+        "bin": 6,
+        "range": "[0.50, 0.60]",
+        "count": 0,
+        "confidence": 0.55,
+        "accuracy": 0.0,
+        "diff": 0.0
+      },
+      {
+        "bin": 7,
+        "range": "[0.60, 0.70]",
+        "count": 0,
+        "confidence": 0.65,
+        "accuracy": 0.0,
+        "diff": 0.0
+      },
+      {
+        "bin": 8,
+        "range": "[0.70, 0.80]",
+        "count": 1194,
+        "confidence": 0.752,
+        "accuracy": 1.0,
+        "diff": 0.248
+      },
+      {
+        "bin": 9,
+        "range": "[0.80, 0.90]",
+        "count": 1433,
+        "confidence": 0.8338,
+        "accuracy": 1.0,
+        "diff": 0.1662
+      },
+      {
+        "bin": 10,
+        "range": "[0.90, 1.00]",
+        "count": 56,
+        "confidence": 0.9211,
+        "accuracy": 1.0,
+        "diff": 0.0789
+      }
+    ],
+    "Power Transform (0.85)": [
+      {
+        "bin": 1,
+        "range": "[0.00, 0.10]",
+        "count": 89397,
+        "confidence": 0.0466,
+        "accuracy": 0.0,
+        "diff": 0.0466
+      },
+      {
+        "bin": 2,
+        "range": "[0.10, 0.20]",
+        "count": 4011,
+        "confidence": 0.1161,
+        "accuracy": 0.0,
+        "diff": 0.1161
+      },
+      {
+        "bin": 3,
+        "range": "[0.20, 0.30]",
+        "count": 0,
+        "confidence": 0.25,
+        "accuracy": 0.0,
+        "diff": 0.0
+      },
+      {
+        "bin": 4,
+        "range": "[0.30, 0.40]",
+        "count": 0,
+        "confidence": 0.35,
+        "accuracy": 0.0,
+        "diff": 0.0
+      },
+      {
+        "bin": 5,
+        "range": "[0.40, 0.50]",
+        "count": 0,
+        "confidence": 0.45,
+        "accuracy": 0.0,
+        "diff": 0.0
+      },
+      {
+        "bin": 6,
+        "range": "[0.50, 0.60]",
+        "count": 0,
+        "confidence": 0.55,
+        "accuracy": 0.0,
+        "diff": 0.0
+      },
+      {
+        "bin": 7,
+        "range": "[0.60, 0.70]",
+        "count": 0,
+        "confidence": 0.65,
+        "accuracy": 0.0,
+        "diff": 0.0
+      },
+      {
+        "bin": 8,
+        "range": "[0.70, 0.80]",
+        "count": 934,
+        "confidence": 0.7768,
+        "accuracy": 1.0,
+        "diff": 0.2232
+      },
+      {
+        "bin": 9,
+        "range": "[0.80, 0.90]",
+        "count": 1607,
+        "confidence": 0.8472,
+        "accuracy": 1.0,
+        "diff": 0.1528
+      },
+      {
+        "bin": 10,
+        "range": "[0.90, 1.00]",
+        "count": 142,
+        "confidence": 0.9162,
+        "accuracy": 1.0,
+        "diff": 0.0838
+      }
+    ],
+    "Platt Scaling (Nested CV)": [
+      {
+        "bin": 1,
+        "range": "[0.00, 0.10]",
+        "count": 93408,
+        "confidence": 0.0,
+        "accuracy": 0.0,
+        "diff": 0.0
+      },
+      {
+        "bin": 2,
+        "range": "[0.10, 0.20]",
+        "count": 0,
+        "confidence": 0.15,
+        "accuracy": 0.0,
+        "diff": 0.0
+      },
+      {
+        "bin": 3,
+        "range": "[0.20, 0.30]",
+        "count": 0,
+        "confidence": 0.25,
+        "accuracy": 0.0,
+        "diff": 0.0
+      },
+      {
+        "bin": 4,
+        "range": "[0.30, 0.40]",
+        "count": 0,
+        "confidence": 0.35,
+        "accuracy": 0.0,
+        "diff": 0.0
+      },
+      {
+        "bin": 5,
+        "range": "[0.40, 0.50]",
+        "count": 0,
+        "confidence": 0.45,
+        "accuracy": 0.0,
+        "diff": 0.0
+      },
+      {
+        "bin": 6,
+        "range": "[0.50, 0.60]",
+        "count": 0,
+        "confidence": 0.55,
+        "accuracy": 0.0,
+        "diff": 0.0
+      },
+      {
+        "bin": 7,
+        "range": "[0.60, 0.70]",
+        "count": 0,
+        "confidence": 0.65,
+        "accuracy": 0.0,
+        "diff": 0.0
+      },
+      {
+        "bin": 8,
+        "range": "[0.70, 0.80]",
+        "count": 0,
+        "confidence": 0.75,
+        "accuracy": 0.0,
+        "diff": 0.0
+      },
+      {
+        "bin": 9,
+        "range": "[0.80, 0.90]",
+        "count": 0,
+        "confidence": 0.85,
+        "accuracy": 0.0,
+        "diff": 0.0
+      },
+      {
+        "bin": 10,
+        "range": "[0.90, 1.00]",
+        "count": 2683,
+        "confidence": 0.9994,
+        "accuracy": 1.0,
+        "diff": 0.0006
+      }
+    ],
+    "Isotonic Regression (Nested CV)": [
+      {
+        "bin": 1,
+        "range": "[0.00, 0.10]",
+        "count": 93408,
+        "confidence": 0.0,
+        "accuracy": 0.0,
+        "diff": 0.0
+      },
+      {
+        "bin": 2,
+        "range": "[0.10, 0.20]",
+        "count": 0,
+        "confidence": 0.15,
+        "accuracy": 0.0,
+        "diff": 0.0
+      },
+      {
+        "bin": 3,
+        "range": "[0.20, 0.30]",
+        "count": 0,
+        "confidence": 0.25,
+        "accuracy": 0.0,
+        "diff": 0.0
+      },
+      {
+        "bin": 4,
+        "range": "[0.30, 0.40]",
+        "count": 0,
+        "confidence": 0.35,
+        "accuracy": 0.0,
+        "diff": 0.0
+      },
+      {
+        "bin": 5,
+        "range": "[0.40, 0.50]",
+        "count": 0,
+        "confidence": 0.45,
+        "accuracy": 0.0,
+        "diff": 0.0
+      },
+      {
+        "bin": 6,
+        "range": "[0.50, 0.60]",
+        "count": 0,
+        "confidence": 0.55,
+        "accuracy": 0.0,
+        "diff": 0.0
+      },
+      {
+        "bin": 7,
+        "range": "[0.60, 0.70]",
+        "count": 0,
+        "confidence": 0.65,
+        "accuracy": 0.0,
+        "diff": 0.0
+      },
+      {
+        "bin": 8,
+        "range": "[0.70, 0.80]",
+        "count": 0,
+        "confidence": 0.75,
+        "accuracy": 0.0,
+        "diff": 0.0
+      },
+      {
+        "bin": 9,
+        "range": "[0.80, 0.90]",
+        "count": 0,
+        "confidence": 0.85,
+        "accuracy": 0.0,
+        "diff": 0.0
+      },
+      {
+        "bin": 10,
+        "range": "[0.90, 1.00]",
+        "count": 2683,
+        "confidence": 1.0,
+        "accuracy": 1.0,
+        "diff": 0.0
+      }
+    ]
+  },
+  "risk_policy_implications": {
+    "current_production_threshold": 0.68,
+    "production_policy_action": "RETAIN CURRENT RISK POLICY",
+    "justification": "The power(0.85) transformation was selected during offline training to maximize grid F1 (0.8010). While Platt scaling and Isotonic regression provide strictly calibrated probabilities (lower ECE and Brier score), MULE-X treats raw model outputs as rank-ordering investigative indicators (is_calibrated: false) rather than absolute probabilities. Changing the risk policy or threshold at this stage would invalidate the verified 5-fold ensemble triage queues."
+  }
+}

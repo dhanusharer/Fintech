@@ -1,0 +1,602 @@
+{
+  "unmatched_acct_counterparties": {
+    "total_acct_counterparties": 34273,
+    "matched_to_master": 27446,
+    "unmatched_to_master": 6827,
+    "mapping_coverage_pct": 80.08,
+    "unmatched_stats": {
+      "count": 6827,
+      "min_id": "ACCT_000001",
+      "max_id": "ACCT_160127",
+      "avg_txns_per_id": 1.12,
+      "max_txns_per_id": 4,
+      "total_txns": 7680.0,
+      "total_c": 3553.0,
+      "total_d": 4127.0,
+      "sum_interacting_accts": 7679.0,
+      "avg_interacting_accts": 1.12
+    },
+    "range_check": {
+      "within_master_range": 6827,
+      "beyond_master_range": 0
+    },
+    "channel_distribution": [
+      {
+        "channel": "UPC",
+        "txn_type": "D",
+        "txn_count": 1569,
+        "total_volume": 14348167.630000008
+      },
+      {
+        "channel": "UPD",
+        "txn_type": "D",
+        "txn_count": 1460,
+        "total_volume": 14825481.930000007
+      },
+      {
+        "channel": "UPC",
+        "txn_type": "C",
+        "txn_count": 1299,
+        "total_volume": 10681899.200000009
+      },
+      {
+        "channel": "UPD",
+        "txn_type": "C",
+        "txn_count": 1256,
+        "total_volume": 8948260.999999987
+      },
+      {
+        "channel": "IPM",
+        "txn_type": "D",
+        "txn_count": 170,
+        "total_volume": 885123.2799999999
+      },
+      {
+        "channel": "IPM",
+        "txn_type": "C",
+        "txn_count": 131,
+        "total_volume": 1296035.2799999998
+      },
+      {
+        "channel": "P2A",
+        "txn_type": "D",
+        "txn_count": 123,
+        "total_volume": 1320213.2
+      },
+      {
+        "channel": "P2A",
+        "txn_type": "C",
+        "txn_count": 107,
+        "total_volume": 795855.5299999999
+      },
+      {
+        "channel": "END",
+        "txn_type": "C",
+        "txn_count": 97,
+        "total_volume": 837774.0499999997
+      },
+      {
+        "channel": "END",
+        "txn_type": "D",
+        "txn_count": 94,
+        "total_volume": 719621.7499999997
+      },
+      {
+        "channel": "STD",
+        "txn_type": "C",
+        "txn_count": 82,
+        "total_volume": 616933.4000000001
+      },
+      {
+        "channel": "STD",
+        "txn_type": "D",
+        "txn_count": 70,
+        "total_volume": 289261.66000000003
+      },
+      {
+        "channel": "NTD",
+        "txn_type": "D",
+        "txn_count": 69,
+        "total_volume": 308485.28
+      },
+      {
+        "channel": "MAC",
+        "txn_type": "D",
+        "txn_count": 60,
+        "total_volume": 1190586.5499999998
+      },
+      {
+        "channel": "NTD",
+        "txn_type": "C",
+        "txn_count": 57,
+        "total_volume": 602144.45
+      },
+      {
+        "channel": "MCR",
+        "txn_type": "D",
+        "txn_count": 49,
+        "total_volume": 274504.85000000003
+      },
+      {
+        "channel": "MCR",
+        "txn_type": "C",
+        "txn_count": 46,
+        "total_volume": 315296.1
+      },
+      {
+        "channel": "RCD",
+        "txn_type": "C",
+        "txn_count": 44,
+        "total_volume": 914501.6299999997
+      },
+      {
+        "channel": "TPD",
+        "txn_type": "D",
+        "txn_count": 44,
+        "total_volume": 424125.9399999999
+      },
+      {
+        "channel": "TPD",
+        "txn_type": "C",
+        "txn_count": 39,
+        "total_volume": 255673.78000000006
+      }
+    ],
+    "min_unmatched_id": "ACCT_000001",
+    "max_unmatched_id": "ACCT_160127"
+  },
+  "balance_delta_sample": [
+    {
+      "account_id": "ACCT_000026",
+      "amount": -212500.0,
+      "txn_type": "D",
+      "prev_balance": 7823464.18,
+      "balance_after_transaction": 7610964.18,
+      "actual_delta": -212500.0,
+      "signed_by_type_delta": 212500.0,
+      "abs_by_type_delta": -212500.0
+    },
+    {
+      "account_id": "ACCT_000026",
+      "amount": -7718.57,
+      "txn_type": "D",
+      "prev_balance": 3595475.48,
+      "balance_after_transaction": 3587756.91,
+      "actual_delta": -7718.57,
+      "signed_by_type_delta": 7718.57,
+      "abs_by_type_delta": -7718.57
+    },
+    {
+      "account_id": "ACCT_000026",
+      "amount": -2379.01,
+      "txn_type": "D",
+      "prev_balance": 4039728.11,
+      "balance_after_transaction": 4037349.1,
+      "actual_delta": -2379.01,
+      "signed_by_type_delta": 2379.01,
+      "abs_by_type_delta": -2379.01
+    },
+    {
+      "account_id": "ACCT_000026",
+      "amount": -3377.71,
+      "txn_type": "D",
+      "prev_balance": 4499859.79,
+      "balance_after_transaction": 4496482.08,
+      "actual_delta": -3377.71,
+      "signed_by_type_delta": 3377.71,
+      "abs_by_type_delta": -3377.71
+    },
+    {
+      "account_id": "ACCT_000046",
+      "amount": -500.0,
+      "txn_type": "C",
+      "prev_balance": 644063.19,
+      "balance_after_transaction": 643563.19,
+      "actual_delta": -500.0,
+      "signed_by_type_delta": -500.0,
+      "abs_by_type_delta": 500.0
+    },
+    {
+      "account_id": "ACCT_000209",
+      "amount": -198.19,
+      "txn_type": "C",
+      "prev_balance": -29919248.54,
+      "balance_after_transaction": -29919446.73,
+      "actual_delta": -198.19,
+      "signed_by_type_delta": -198.19,
+      "abs_by_type_delta": 198.19
+    },
+    {
+      "account_id": "ACCT_000209",
+      "amount": -13133.57,
+      "txn_type": "C",
+      "prev_balance": -30469024.99,
+      "balance_after_transaction": -30482158.56,
+      "actual_delta": -13133.57,
+      "signed_by_type_delta": -13133.57,
+      "abs_by_type_delta": 13133.57
+    },
+    {
+      "account_id": "ACCT_000209",
+      "amount": -300.0,
+      "txn_type": "C",
+      "prev_balance": -31549519.33,
+      "balance_after_transaction": -31549819.33,
+      "actual_delta": -300.0,
+      "signed_by_type_delta": -300.0,
+      "abs_by_type_delta": 300.0
+    },
+    {
+      "account_id": "ACCT_000209",
+      "amount": -68.73,
+      "txn_type": "C",
+      "prev_balance": -35179445.97,
+      "balance_after_transaction": -35179514.7,
+      "actual_delta": -68.73,
+      "signed_by_type_delta": -68.73,
+      "abs_by_type_delta": 68.73
+    },
+    {
+      "account_id": "ACCT_000209",
+      "amount": -134.93,
+      "txn_type": "C",
+      "prev_balance": -35136551.36,
+      "balance_after_transaction": -35136686.29,
+      "actual_delta": -134.93,
+      "signed_by_type_delta": -134.93,
+      "abs_by_type_delta": 134.93
+    },
+    {
+      "account_id": "ACCT_000209",
+      "amount": -2497.92,
+      "txn_type": "D",
+      "prev_balance": -36126892.67,
+      "balance_after_transaction": -36129390.59,
+      "actual_delta": -2497.92,
+      "signed_by_type_delta": 2497.92,
+      "abs_by_type_delta": -2497.92
+    },
+    {
+      "account_id": "ACCT_000209",
+      "amount": -15000.0,
+      "txn_type": "D",
+      "prev_balance": -37414801.07,
+      "balance_after_transaction": -37429801.07,
+      "actual_delta": -15000.0,
+      "signed_by_type_delta": 15000.0,
+      "abs_by_type_delta": -15000.0
+    },
+    {
+      "account_id": "ACCT_000209",
+      "amount": -712.57,
+      "txn_type": "C",
+      "prev_balance": -38909074.85,
+      "balance_after_transaction": -38909787.42,
+      "actual_delta": -712.57,
+      "signed_by_type_delta": -712.57,
+      "abs_by_type_delta": 712.57
+    },
+    {
+      "account_id": "ACCT_000209",
+      "amount": -1000.0,
+      "txn_type": "C",
+      "prev_balance": -40132814.48,
+      "balance_after_transaction": -40133814.48,
+      "actual_delta": -1000.0,
+      "signed_by_type_delta": -1000.0,
+      "abs_by_type_delta": 1000.0
+    },
+    {
+      "account_id": "ACCT_000022",
+      "amount": -300.0,
+      "txn_type": "D",
+      "prev_balance": -371229.67,
+      "balance_after_transaction": -371529.67,
+      "actual_delta": -300.0,
+      "signed_by_type_delta": 300.0,
+      "abs_by_type_delta": -300.0
+    },
+    {
+      "account_id": "ACCT_000022",
+      "amount": -1000.0,
+      "txn_type": "D",
+      "prev_balance": 491724.49,
+      "balance_after_transaction": 490724.49,
+      "actual_delta": -1000.0,
+      "signed_by_type_delta": 1000.0,
+      "abs_by_type_delta": -1000.0
+    },
+    {
+      "account_id": "ACCT_000022",
+      "amount": -1000.0,
+      "txn_type": "C",
+      "prev_balance": -14823020.06,
+      "balance_after_transaction": -14824020.06,
+      "actual_delta": -1000.0,
+      "signed_by_type_delta": -1000.0,
+      "abs_by_type_delta": 1000.0
+    },
+    {
+      "account_id": "ACCT_000022",
+      "amount": -72.95,
+      "txn_type": "D",
+      "prev_balance": -14862430.08,
+      "balance_after_transaction": -14862503.03,
+      "actual_delta": -72.95,
+      "signed_by_type_delta": 72.95,
+      "abs_by_type_delta": -72.95
+    },
+    {
+      "account_id": "ACCT_000022",
+      "amount": -190.36,
+      "txn_type": "D",
+      "prev_balance": -14389398.62,
+      "balance_after_transaction": -14389588.98,
+      "actual_delta": -190.36,
+      "signed_by_type_delta": 190.36,
+      "abs_by_type_delta": -190.36
+    },
+    {
+      "account_id": "ACCT_000022",
+      "amount": -365.52,
+      "txn_type": "C",
+      "prev_balance": -15918239.55,
+      "balance_after_transaction": -15918605.07,
+      "actual_delta": -365.52,
+      "signed_by_type_delta": -365.52,
+      "abs_by_type_delta": 365.52
+    },
+    {
+      "account_id": "ACCT_000022",
+      "amount": -18.18,
+      "txn_type": "D",
+      "prev_balance": -15428533.59,
+      "balance_after_transaction": -15428551.77,
+      "actual_delta": -18.18,
+      "signed_by_type_delta": 18.18,
+      "abs_by_type_delta": -18.18
+    },
+    {
+      "account_id": "ACCT_000022",
+      "amount": -3500.0,
+      "txn_type": "D",
+      "prev_balance": -15848427.07,
+      "balance_after_transaction": -15851927.07,
+      "actual_delta": -3500.0,
+      "signed_by_type_delta": 3500.0,
+      "abs_by_type_delta": -3500.0
+    },
+    {
+      "account_id": "ACCT_000022",
+      "amount": -500.0,
+      "txn_type": "D",
+      "prev_balance": -16271304.07,
+      "balance_after_transaction": -16271804.07,
+      "actual_delta": -500.0,
+      "signed_by_type_delta": 500.0,
+      "abs_by_type_delta": -500.0
+    },
+    {
+      "account_id": "ACCT_000022",
+      "amount": -64.07,
+      "txn_type": "C",
+      "prev_balance": -17363783.15,
+      "balance_after_transaction": -17363847.22,
+      "actual_delta": -64.07,
+      "signed_by_type_delta": -64.07,
+      "abs_by_type_delta": 64.07
+    },
+    {
+      "account_id": "ACCT_000024",
+      "amount": -13.14,
+      "txn_type": "D",
+      "prev_balance": -1979145.32,
+      "balance_after_transaction": -1979158.46,
+      "actual_delta": -13.14,
+      "signed_by_type_delta": 13.14,
+      "abs_by_type_delta": -13.14
+    }
+  ],
+  "metadata_sample": [
+    {
+      "mnemonic_code": "UPC",
+      "part_transaction_type": "CI",
+      "transaction_sub_type": "normal",
+      "txn_type": "D",
+      "cnt": 103069,
+      "avg_amt": -29181.80862218514
+    },
+    {
+      "mnemonic_code": "UPD",
+      "part_transaction_type": "CI",
+      "transaction_sub_type": "normal",
+      "txn_type": "D",
+      "cnt": 96795,
+      "avg_amt": -26679.10588222531
+    },
+    {
+      "mnemonic_code": "UPC",
+      "part_transaction_type": "CI",
+      "transaction_sub_type": "normal",
+      "txn_type": "C",
+      "cnt": 88737,
+      "avg_amt": -25824.31155222738
+    },
+    {
+      "mnemonic_code": "UPD",
+      "part_transaction_type": "CI",
+      "transaction_sub_type": "normal",
+      "txn_type": "C",
+      "cnt": 83247,
+      "avg_amt": -28124.1607910195
+    },
+    {
+      "mnemonic_code": "IPM",
+      "part_transaction_type": "CI",
+      "transaction_sub_type": "normal",
+      "txn_type": "D",
+      "cnt": 9713,
+      "avg_amt": -33764.26885926079
+    },
+    {
+      "mnemonic_code": "IPM",
+      "part_transaction_type": "CI",
+      "transaction_sub_type": "normal",
+      "txn_type": "C",
+      "cnt": 8308,
+      "avg_amt": -23374.75520702937
+    },
+    {
+      "mnemonic_code": "P2A",
+      "part_transaction_type": "CI",
+      "transaction_sub_type": "normal",
+      "txn_type": "D",
+      "cnt": 7196,
+      "avg_amt": -30698.933504724846
+    },
+    {
+      "mnemonic_code": "END",
+      "part_transaction_type": "CI",
+      "transaction_sub_type": "normal",
+      "txn_type": "D",
+      "cnt": 6278,
+      "avg_amt": -22740.058002548583
+    },
+    {
+      "mnemonic_code": "P2A",
+      "part_transaction_type": "CI",
+      "transaction_sub_type": "normal",
+      "txn_type": "C",
+      "cnt": 6253,
+      "avg_amt": -22263.89771949464
+    },
+    {
+      "mnemonic_code": "END",
+      "part_transaction_type": "CI",
+      "transaction_sub_type": "normal",
+      "txn_type": "C",
+      "cnt": 5307,
+      "avg_amt": -28531.76459204824
+    },
+    {
+      "mnemonic_code": "NTD",
+      "part_transaction_type": "CI",
+      "transaction_sub_type": "normal",
+      "txn_type": "D",
+      "cnt": 3853,
+      "avg_amt": -21853.00775499611
+    },
+    {
+      "mnemonic_code": "NTD",
+      "part_transaction_type": "CI",
+      "transaction_sub_type": "normal",
+      "txn_type": "C",
+      "cnt": 3114,
+      "avg_amt": -50865.117308927416
+    },
+    {
+      "mnemonic_code": "MCR",
+      "part_transaction_type": "CI",
+      "transaction_sub_type": "normal",
+      "txn_type": "D",
+      "cnt": 2742,
+      "avg_amt": -30983.529059080964
+    },
+    {
+      "mnemonic_code": "STD",
+      "part_transaction_type": "BI",
+      "transaction_sub_type": "normal",
+      "txn_type": "D",
+      "cnt": 2685,
+      "avg_amt": -29623.12251024209
+    },
+    {
+      "mnemonic_code": "MAC",
+      "part_transaction_type": "CI",
+      "transaction_sub_type": "normal",
+      "txn_type": "D",
+      "cnt": 2671,
+      "avg_amt": -28954.51663796331
+    },
+    {
+      "mnemonic_code": "RCD",
+      "part_transaction_type": "BI",
+      "transaction_sub_type": "normal",
+      "txn_type": "D",
+      "cnt": 2656,
+      "avg_amt": -22829.776400602408
+    },
+    {
+      "mnemonic_code": "FTD",
+      "part_transaction_type": "CI",
+      "transaction_sub_type": "normal",
+      "txn_type": "D",
+      "cnt": 2578,
+      "avg_amt": -28895.446958882858
+    },
+    {
+      "mnemonic_code": "MCR",
+      "part_transaction_type": "CI",
+      "transaction_sub_type": "normal",
+      "txn_type": "C",
+      "cnt": 2537,
+      "avg_amt": -22923.208549467883
+    },
+    {
+      "mnemonic_code": "MAC",
+      "part_transaction_type": "CI",
+      "transaction_sub_type": "normal",
+      "txn_type": "C",
+      "cnt": 2356,
+      "avg_amt": -21655.025411714774
+    },
+    {
+      "mnemonic_code": "RCD",
+      "part_transaction_type": "BI",
+      "transaction_sub_type": "normal",
+      "txn_type": "C",
+      "cnt": 2349,
+      "avg_amt": -29127.84087271179
+    },
+    {
+      "mnemonic_code": "TPD",
+      "part_transaction_type": "CI",
+      "transaction_sub_type": "normal",
+      "txn_type": "D",
+      "cnt": 2179,
+      "avg_amt": -30255.03378155117
+    },
+    {
+      "mnemonic_code": "FTD",
+      "part_transaction_type": "CI",
+      "transaction_sub_type": "normal",
+      "txn_type": "C",
+      "cnt": 2138,
+      "avg_amt": -24417.677913938263
+    },
+    {
+      "mnemonic_code": "STD",
+      "part_transaction_type": "BI",
+      "transaction_sub_type": "normal",
+      "txn_type": "C",
+      "cnt": 2110,
+      "avg_amt": -24621.976227488154
+    },
+    {
+      "mnemonic_code": "CHQ",
+      "part_transaction_type": "CI",
+      "transaction_sub_type": "normal",
+      "txn_type": "D",
+      "cnt": 1910,
+      "avg_amt": -45008.47889005237
+    },
+    {
+      "mnemonic_code": "TPD",
+      "part_transaction_type": "CI",
+      "transaction_sub_type": "normal",
+      "txn_type": "C",
+      "cnt": 1848,
+      "avg_amt": -96140.09837662335
+    }
+  ]
+}
