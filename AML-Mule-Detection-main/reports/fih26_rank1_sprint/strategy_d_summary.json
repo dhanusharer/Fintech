@@ -1,0 +1,34 @@
+{
+  "selected": {
+    "strategy": "D_Raw_65_35_g40",
+    "Cl_Q5": 0.60189,
+    "Cl_Q6": 0.28501,
+    "H3_Union": 0.75294,
+    "Q5_R1%": 0.8482,
+    "Q6_R1%": 0.8013,
+    "Fl_Q5": 0.442,
+    "Fl_Q6": 0.14102,
+    "ovSub4@3134": 1904,
+    "Top3k_q7pt": 0.571,
+    "Top3k_q8pt": 0.174,
+    "Top3k_puNeg": 584,
+    "Top3k_Q7z0": 0,
+    "Top3k_Deccan": 32,
+    "Top3k_Unnati": 210,
+    "Top3k_Meridian": 833
+  },
+  "submission": {
+    "label": "StrategyD_D_Raw_65_35_g40",
+    "path": "submissions/fih26/rank1_sprint/1_mule_accounts_D1_rank1_strategyD_private_rescue.csv.gz",
+    "rows": 1151692,
+    "size_mb": 11.63,
+    "unique_scores": 65153,
+    "top1pct_ties": 53,
+    "min_score": 1e-07,
+    "max_score": 0.9999999,
+    "p99_score": 0.02271491700000011,
+    "sha256": "e3d4c8b99be6a4c2f3767ce40a71b70ff9ccb6c31ed27b4d89cf54c38d13936c",
+    "validated": true
+  },
+  "protected_sha256": "11/11 MATCH"
+}

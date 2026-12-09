@@ -1,0 +1,56 @@
+{
+  "selected_candidate": "SYM_Q35_H65_BankPlatt_ParityGuarded",
+  "formula": "0.35 * 0.5*(p_Q7 + p_Q8) + 0.65 * H_blend_BankPlatt (with prior-flagged parity guard)",
+  "file_gz": "submissions\\emergency_ap_optimisation\\1_mule_accounts_D1_AP_improved.csv.gz",
+  "size_gz_mb": 12.23,
+  "rows": 1151692,
+  "header": "account_id,score",
+  "valid": true,
+  "sha256_sub3_gz": "2537055a519aa4c18c9e2cc713fa1dc9fb7658abc193e1d39995690250df904f",
+  "sha256_sub1_untouched": true,
+  "sha256_sub2_untouched": true,
+  "unique_scores": 116214,
+  "min_score": 3.8e-06,
+  "p99_score": 0.044118013000000476,
+  "max_score": 0.9868086,
+  "ties_at_p99": 0,
+  "top1pct_overlap_with_sub2": 0.8724,
+  "quarterly_composition": {
+    "Top_1000": {
+      "BOTH_pt": 462,
+      "Q7_only_pt": 483,
+      "Q8_only_pt": 135,
+      "Q7_active_mules": 945,
+      "Q8_active_mules": 597,
+      "Q7_zero_cnt": 0,
+      "Q8_zero_cnt": 0
+    },
+    "Top_0.25%": {
+      "BOTH_pt": 678,
+      "Q7_only_pt": 1223,
+      "Q8_only_pt": 1091,
+      "Q7_active_mules": 1901,
+      "Q8_active_mules": 1769,
+      "Q7_zero_cnt": 391,
+      "Q8_zero_cnt": 55
+    },
+    "Top_0.5%": {
+      "BOTH_pt": 1079,
+      "Q7_only_pt": 2018,
+      "Q8_only_pt": 1813,
+      "Q7_active_mules": 3097,
+      "Q8_active_mules": 2892,
+      "Q7_zero_cnt": 593,
+      "Q8_zero_cnt": 133
+    },
+    "Top_1.0%": {
+      "BOTH_pt": 1613,
+      "Q7_only_pt": 2809,
+      "Q8_only_pt": 2728,
+      "Q7_active_mules": 4422,
+      "Q8_active_mules": 4341,
+      "Q7_zero_cnt": 809,
+      "Q8_zero_cnt": 183
+    }
+  }
+}

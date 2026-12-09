@@ -1,0 +1,40 @@
+{
+  "selected_candidate": "SYM_35_SuperQ6_65_HBankPlatt",
+  "d1_submission": {
+    "file_gz": "submissions\\fih26\\d1\\1_mule_accounts_D1_improved.csv.gz",
+    "size_mb": 12.14,
+    "rows": 1151692,
+    "valid": true,
+    "sha256": "99fa6859792e99a826803526ce403c34c7b938c903dc5a507277e4f0bfae3ef9",
+    "unique_scores": 107181,
+    "min": 3.8e-06,
+    "p99": 0.04166043400000022,
+    "max": 0.9931338,
+    "ties_at_p99": 0,
+    "spearman_corr_vs_sub3": 0.99659
+  },
+  "d5_mule_submission": {
+    "file_gz": "submissions\\fih26\\d5\\D5_mule_accounts.csv.gz",
+    "size_mb": 1.82,
+    "rows": 172260,
+    "valid": true,
+    "sha256": "84cb1395366fead555ec1bb104bc42d851779340f616f2df1d96fd260af3c353",
+    "unique_scores": 36623,
+    "min": 3.9e-06,
+    "max": 0.9825427
+  },
+  "d5_fraud_submission": {
+    "file_gz": "submissions\\fih26\\d5\\D5_fraud_transactions.csv.gz",
+    "size_mb": 9.96,
+    "rows": 869547,
+    "valid": true,
+    "sha256": "4bde108e940052228261575e434e81d8444a945bffc65fc005cea0aa8125cafe"
+  },
+  "prior_submissions_untouched": {
+    "sub1": true,
+    "sub2": true,
+    "sub3": true
+  },
+  "protected_artifacts_11_of_11": true,
+  "protected_matched_count": 11
+}

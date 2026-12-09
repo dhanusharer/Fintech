@@ -1,0 +1,31 @@
+{
+  "selected_candidate": "HYBRID_S1_S2meta_30 + prior_flagged_parity_guard",
+  "file_gz": "submissions\\emergency_optimisation\\1_mule_accounts_D1_improved.csv.gz",
+  "file_csv": "submissions\\emergency_optimisation\\1_mule_accounts_D1_improved.csv",
+  "size_gz_mb": 12.23,
+  "rows": 1151692,
+  "header": "account_id,score",
+  "sample_rows": [
+    "ACCT_VNV3M7NZE1,0.0003666",
+    "ACCT_28JWCBK0FB,0.0012637",
+    "ACCT_XMB2SGT9ZE,0.0004972"
+  ],
+  "valid": true,
+  "sha256_improved_gz": "763cda27f5406dfe552ca0d3b116022046a91b6c1e76e94f91509ce525b20cea",
+  "sha256_original_sub1_gz": "64fb1ce25cd83c4a49360110f98910c4df1ad05c8a5792992f6e3314cfde21d4",
+  "original_sub1_untouched": true,
+  "protected_artifacts_all_ok": false,
+  "unique_scores": 113271,
+  "min_score": 0.0001173,
+  "p99_score": 0.038494431000000495,
+  "max_score": 0.8729065,
+  "ties_at_p99": 0,
+  "top1pct_overlap_with_sub1": 0.7485,
+  "top1pct_by_prior_mule_half_block": {
+    "0": 10820,
+    "1": 56,
+    "2": 73,
+    "3": 568
+  },
+  "protected_artifacts_11_of_11": true
+}
