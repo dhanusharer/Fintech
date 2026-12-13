@@ -1,0 +1,146 @@
+version: "1.0.0"
+catalogue_name: "MULE-X Temporal Motif Catalogue v1"
+observation_cutoff_utc: "2025-06-30T23:59:59Z"
+dataset_history_start_utc: "2020-07-01T00:00:00Z"
+max_supporting_transaction_ids: 25
+negative_posting_policy: "ISOLATE_FROM_GROSS_FLOWS"
+system_counterparty_ids:
+  - "BANK_INTEREST"
+
+episode_grouping:
+  rule_version: "episode_v1.0"
+  default_max_gap_hours: 72
+  max_supporting_transaction_ids: 50
+  max_gap_hours_by_motif:
+    FAN_IN: 72
+    FAN_OUT: 72
+    RAPID_INFLOW_OUTFLOW: 72
+    BURST_ACTIVITY: 72
+    DORMANT_TO_ACTIVE: 168
+    REPEATED_AMOUNT_PATTERN: 168
+
+rules:
+  - rule_id: "MOTIF_FAN_IN_V1"
+    rule_version: "1.0.0"
+    motif_type: "FAN_IN"
+    status: "EXPERIMENTAL"
+    time_window_hours: 24
+    min_event_count: 5
+    min_counterparty_count: 5
+    required_history_days: 7
+    min_baseline_events: 5
+    amount_conditions:
+      positive_amount_only: true
+      min_transaction_amount_inr: 1.0
+      min_window_total_inflow_inr: 10000.0
+    threshold_rationale: >
+      Empirically sampled unlabelled accounts average ~14 distinct counterparties across
+      600-1823 days (~0.01-0.02 counterparties/day). Concentrating >= 5 distinct positive-inflow
+      counterparties within 24 hours flags short-horizon collection without copying mule labels.
+    limitations: >
+      High short-window incoming counterparty convergence can occur legitimately in retail
+      merchants, fee collection accounts, or group reimbursements. Excludes BANK_INTEREST and
+      negative postings. Marks experimental pending labelled Phase 1B calibration.
+
+  - rule_id: "MOTIF_FAN_OUT_V1"
+    rule_version: "1.0.0"
+    motif_type: "FAN_OUT"
+    status: "EXPERIMENTAL"
+    time_window_hours: 24
+    min_event_count: 5
+    min_counterparty_count: 5
+    required_history_days: 7
+    min_baseline_events: 5
+    amount_conditions:
+      positive_amount_only: true
+      min_transaction_amount_inr: 1.0
+      min_window_total_outflow_inr: 10000.0
+    threshold_rationale: >
+      Symmetric short-horizon dispersion rule grounded in the unlabelled counterparty rate baseline
+      and policy multi-endpoint typology. Marks experimental pending calibration.
+    limitations: >
+      Payroll disbursements, vendor payouts, or household bill batches can trigger short-window
+      fan-out legitimately. Downstream destination accounts (CP_*) are largely unobservable.
+
+  - rule_id: "MOTIF_RAPID_INFLOW_OUTFLOW_V1"
+    rule_version: "1.0.0"
+    motif_type: "RAPID_INFLOW_OUTFLOW"
+    status: "POLICY_ALIGNED"
+    time_window_hours: 24
+    min_event_count: 2
+    min_counterparty_count: 1
+    required_history_days: 7
+    min_baseline_events: 4
+    amount_conditions:
+      positive_amount_only: true
+      min_inflow_amount_inr: 10000.0
+      min_outflow_to_inflow_ratio: 0.75
+      max_outflow_to_inflow_ratio: 1.50
+      require_outflow_after_inflow: true
+    threshold_rationale: >
+      Window (24h) and outflow/inflow drain ratio (0.75) mirror configs/risk_policy.yaml
+      (rapid_pass_through) and feature_builders/build_features.py (n_passthrough_days > 10,000 INR).
+    limitations: >
+      Temporal proximity between credit and subsequent debit postings does NOT prove the same
+      monetary funds were transferred onward. Transactions lack end-to-end remittance linkage IDs
+      and mirror internal transfer legs across accounts are not reliably recorded.
+
+  - rule_id: "MOTIF_BURST_ACTIVITY_V1"
+    rule_version: "1.0.0"
+    motif_type: "BURST_ACTIVITY"
+    status: "POLICY_ALIGNED"
+    time_window_hours: 24
+    min_event_count: 6
+    min_counterparty_count: null
+    required_history_days: 60
+    min_baseline_events: 20
+    amount_conditions:
+      positive_amount_only: true
+      min_velocity_multiplier: 3.0
+    threshold_rationale: >
+      Baseline velocity multiplier 3.0 matches configs/risk_policy.yaml (dormancy_burst.burst_velocity_threshold=3.0).
+      Requires >= 60 days observed history and >= 20 valid transactions to avoid false spikes on sparse new accounts.
+      Unlabelled 25-account sample mean daily volume is 3.06 tx/day; >= 6 events in 24h avoids low-count noise.
+    limitations: >
+      Volume/frequency spikes may reflect salary days, festive spending, or seasonal business receipts.
+      Cannot evaluate accounts with incomplete (< 60 days) observation coverage (returns INSUFFICIENT_HISTORY).
+
+  - rule_id: "MOTIF_DORMANT_TO_ACTIVE_V1"
+    rule_version: "1.0.0"
+    motif_type: "DORMANT_TO_ACTIVE"
+    status: "POLICY_ALIGNED"
+    time_window_hours: 168
+    min_event_count: 2
+    min_counterparty_count: null
+    required_history_days: 120
+    min_baseline_events: 3
+    amount_conditions:
+      positive_amount_only: true
+      min_inactivity_gap_days: 90
+    threshold_rationale: >
+      90-day inactivity gap threshold matches configs/risk_policy.yaml (dormant_days_threshold=90) and
+      src/services/evidence.py (BURST-03), supported by unlabelled sample accounts (median max gap 3.1d, max 27.3d).
+      Requires >= 120 days coverage and ignores pre-2020-07-01 silence due to left-censoring.
+    limitations: >
+      Legitimate dormant reactivation occurs in seasonal, student, or savings accounts. Pre-2020-07-01
+      account history is unavailable in this extract and is never treated as observed inactivity.
+
+  - rule_id: "MOTIF_REPEATED_AMOUNT_V1"
+    rule_version: "1.0.0"
+    motif_type: "REPEATED_AMOUNT_PATTERN"
+    status: "EXPERIMENTAL"
+    time_window_hours: 72
+    min_event_count: 5
+    min_counterparty_count: null
+    required_history_days: 14
+    min_baseline_events: 5
+    amount_conditions:
+      positive_amount_only: true
+      exact_round_decimals: 2
+      min_transaction_amount_inr: 500.0
+    threshold_rationale: >
+      Lifetime exact-amount repeats are high in normal accounts (median 117 over 1-5 years due to routine fees/subscriptions),
+      so clustering is restricted to a 72-hour rolling window with >= 5 occurrences >= 500 INR as an exploratory signal.
+    limitations: >
+      Exploratory behavioral repetition indicator ONLY. Does NOT establish statutory structuring or smurfing.
+      Recurring fixed-price purchases, EMIs, or peer transfers can produce repeated amounts.

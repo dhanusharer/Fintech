@@ -1,0 +1,43 @@
+version: "1.0.0"
+name: "RBIH_NFPC_PHASE2_RISK_POLICY"
+description: "Configurable, versioned risk threshold and investigative indicator policy for MULE-X"
+calibrated: false
+scoring_model_version: "v7.0_ensemble"
+
+thresholds:
+  critical: 0.85
+  high: 0.68
+  medium: 0.40
+  low: 0.00
+
+rules:
+  structuring:
+    enabled: true
+    min_amount: 45000.0
+    max_amount: 50000.0
+    ratio_threshold: 0.20
+    description: "Transactions concentrated in the INR 45,000 to 50,000 band"
+  
+  rapid_pass_through:
+    enabled: true
+    window_hours: 24
+    drain_ratio_threshold: 0.75
+    description: "High velocity credit followed by rapid debit draining balance within 24 hours"
+  
+  dormancy_burst:
+    enabled: true
+    dormant_days_threshold: 90
+    burst_velocity_threshold: 3.0
+    description: "Inactivity exceeding 90 days followed by sudden transaction volume spike"
+  
+  high_fan_in:
+    enabled: true
+    unique_counterparty_threshold: 10
+    in_out_ratio_threshold: 2.5
+    description: "Multiple counterparty inflows converging into a single account node"
+  
+  high_fan_out:
+    enabled: true
+    unique_counterparty_threshold: 10
+    out_in_ratio_threshold: 2.5
+    description: "Single major inflow dispersed to multiple counterparty outflow nodes"

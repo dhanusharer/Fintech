@@ -1,0 +1,20 @@
+version: "1.0.0"
+policy_name: "MULE_X_INVESTIGATION_PRIORITIZATION_V1"
+framing: "Deterministic investigative queue policy; assists human triage prioritization and never authorizes automated customer restriction."
+priority_tiers:
+  P1_IMMEDIATE:
+    description: "Critical model signal corroborated by multi-indicator evidence, high exposure, or cycle/shared cluster alerts."
+    rules:
+      - "model_risk >= 0.85 AND (evidence_strength in ['STRONG', 'MODERATE'] OR detected_cycles >= 1 OR shared_high_risk_peers >= 1)"
+  P2_HIGH:
+    description: "High model risk or corroborated medium model risk with policy-aligned temporal motifs / substantial exposure."
+    rules:
+      - "model_risk >= 0.68 OR (model_risk >= 0.45 AND policy_aligned_motifs >= 2)"
+  P3_ELEVATED:
+    description: "Moderate signal, substantial unresolved visibility gaps, or structural anomalies warranting verification."
+    rules:
+      - "model_risk >= 0.40 OR unresolved_ratio >= 0.30 OR transformer_research_score >= 0.70"
+  P4_ROUTINE:
+    description: "Low baseline signals and low structural anomaly footprint."
+    rules:
+      - "Default fallback when P1-P3 triggers are not met."

@@ -1,0 +1,2737 @@
+{
+  "manifest_version": "feature_lineage_v1.0",
+  "generated_from_audit_phase": "phase_0_5b",
+  "feature_version": "v4_128_leakage_free",
+  "model_registry_version": "model_registry_v2.2_frozen_claims",
+  "active_feature_count": 128,
+  "feature_cols_sha256": "27df7fea6a683207ab1761dc8f5cdcc6ddfe8bbfc92f902088828dd37eb7a7ad",
+  "feature_matrix_path": "features/all_features_v4.parquet",
+  "feature_matrix_sha256": "4a4e9c9239cb64cd2c4505c6db375928a60c4b716b181a2762e91fe7734a0149",
+  "frozen_contract_checks": {
+    "row_count": 160153,
+    "unique_account_ids": 160153,
+    "duplicate_account_ids": 0,
+    "all_128_ordered_columns_present": true,
+    "aligned_with_account_dimension": true,
+    "aligned_with_account_predictions": true,
+    "null_columns_among_128": {
+      "f_dormant_months": 3350,
+      "f_bal_near_zero_v2": 159415
+    },
+    "missing_value_imputation_at_inference": "feats[feature_cols].fillna(0).values.astype(np.float32)",
+    "excluded_non_active_columns_in_parquet": [
+      "f_account_frozen",
+      "f_ever_frozen",
+      "f_freeze_unfreeze",
+      "f_days_frozen",
+      "f_branch_is_hotspot",
+      "f_account_at_flagged_branch",
+      "f_account_at_top5_hotspot",
+      "f_cp2_n_hot_cps",
+      "f_cp2_hot_cp_ratio",
+      "f_cp2_max_mule_score",
+      "f_cp2_mean_mule_score",
+      "f_cp2_top3_mule_score",
+      "f_cp2_mule_vol",
+      "f_cp2_mule_vol_ratio",
+      "f_cp2_log_mule_vol",
+      "f_cp2_weighted_mule_score",
+      "f_cp2_has_hot_cp",
+      "f_cp2_n_cps",
+      "f_cp2_avg_cp_mule_score"
+    ]
+  },
+  "provenance_status_summary": {
+    "SOURCE_REPRODUCIBLE": 103,
+    "SOURCE_PARTIALLY_IDENTIFIED": 0,
+    "ARTIFACT_ONLY": 21,
+    "UNKNOWN_PROVENANCE": 4
+  },
+  "features": [
+    {
+      "position": 0,
+      "feature_name": "f_account_age_days",
+      "dtype": "int64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "static_account_customer",
+      "source_dataset_tables": [
+        "data/accounts.parquet"
+      ],
+      "source_columns": [
+        "account_opening_date"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:57 (build_static_features)",
+      "time_cutoff_behavior": "Explicit as-of cutoff today=2025-06-30 in build_static_features",
+      "customer_group_leakage_considerations": "Account/customer static attributes only; customer-grouped CV respected.",
+      "post_outcome_leakage_considerations": "Pre-cutoff static attributes; post-flag freeze_* columns explicitly excluded from 128-feature model.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:57 (build_static_features): formula `(today - account_opening_date).dt.days.clip(0) with today=2025-06-30`",
+      "known_limitations": "Static table snapshot without longitudinal history before 2025-06-30."
+    },
+    {
+      "position": 1,
+      "feature_name": "f_customer_age",
+      "dtype": "float64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "static_account_customer",
+      "source_dataset_tables": [
+        "data/customers.parquet"
+      ],
+      "source_columns": [
+        "date_of_birth"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:58 (build_static_features)",
+      "time_cutoff_behavior": "Explicit as-of cutoff today=2025-06-30 in build_static_features",
+      "customer_group_leakage_considerations": "Account/customer static attributes only; customer-grouped CV respected.",
+      "post_outcome_leakage_considerations": "Pre-cutoff static attributes; post-flag freeze_* columns explicitly excluded from 128-feature model.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:58 (build_static_features): formula `((today - date_of_birth).dt.days / 365.25).clip(0)`",
+      "known_limitations": "Static table snapshot without longitudinal history before 2025-06-30."
+    },
+    {
+      "position": 2,
+      "feature_name": "f_relationship_days",
+      "dtype": "int64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "static_account_customer",
+      "source_dataset_tables": [
+        "data/customers.parquet"
+      ],
+      "source_columns": [
+        "relationship_start_date"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:59 (build_static_features)",
+      "time_cutoff_behavior": "Explicit as-of cutoff today=2025-06-30 in build_static_features",
+      "customer_group_leakage_considerations": "Account/customer static attributes only; customer-grouped CV respected.",
+      "post_outcome_leakage_considerations": "Pre-cutoff static attributes; post-flag freeze_* columns explicitly excluded from 128-feature model.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:59 (build_static_features): formula `(today - relationship_start_date).dt.days.clip(0)`",
+      "known_limitations": "Static table snapshot without longitudinal history before 2025-06-30."
+    },
+    {
+      "position": 3,
+      "feature_name": "f_is_new_account",
+      "dtype": "int64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "static_account_customer",
+      "source_dataset_tables": [
+        "data/accounts.parquet"
+      ],
+      "source_columns": [
+        "account_opening_date"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:60 (build_static_features)",
+      "time_cutoff_behavior": "Explicit as-of cutoff today=2025-06-30 in build_static_features",
+      "customer_group_leakage_considerations": "Account/customer static attributes only; customer-grouped CV respected.",
+      "post_outcome_leakage_considerations": "Pre-cutoff static attributes; post-flag freeze_* columns explicitly excluded from 128-feature model.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:60 (build_static_features): formula `int(f_account_age_days < NEW_ACCOUNT_DAYS=180)`",
+      "known_limitations": "Static table snapshot without longitudinal history before 2025-06-30."
+    },
+    {
+      "position": 4,
+      "feature_name": "f_days_since_mobile_update",
+      "dtype": "float64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "static_account_customer",
+      "source_dataset_tables": [
+        "data/accounts.parquet"
+      ],
+      "source_columns": [
+        "last_mobile_update_date"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:61 (build_static_features)",
+      "time_cutoff_behavior": "Explicit as-of cutoff today=2025-06-30 in build_static_features",
+      "customer_group_leakage_considerations": "Account/customer static attributes only; customer-grouped CV respected.",
+      "post_outcome_leakage_considerations": "Pre-cutoff static attributes; post-flag freeze_* columns explicitly excluded from 128-feature model.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:61 (build_static_features): formula `(today - last_mobile_update_date).dt.days.clip(0)`",
+      "known_limitations": "Static table snapshot without longitudinal history before 2025-06-30."
+    },
+    {
+      "position": 5,
+      "feature_name": "f_recent_mobile_change",
+      "dtype": "int64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "static_account_customer",
+      "source_dataset_tables": [
+        "data/accounts.parquet"
+      ],
+      "source_columns": [
+        "last_mobile_update_date"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:62 (build_static_features)",
+      "time_cutoff_behavior": "Explicit as-of cutoff today=2025-06-30 in build_static_features",
+      "customer_group_leakage_considerations": "Account/customer static attributes only; customer-grouped CV respected.",
+      "post_outcome_leakage_considerations": "Pre-cutoff static attributes; post-flag freeze_* columns explicitly excluded from 128-feature model.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:62 (build_static_features): formula `int(f_days_since_mobile_update < MOBILE_CHANGE_LOOKBACK_DAYS=30)`",
+      "known_limitations": "Static table snapshot without longitudinal history before 2025-06-30."
+    },
+    {
+      "position": 6,
+      "feature_name": "f_days_since_kyc",
+      "dtype": "int64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "static_account_customer",
+      "source_dataset_tables": [
+        "data/accounts.parquet"
+      ],
+      "source_columns": [
+        "last_kyc_date"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:63 (build_static_features)",
+      "time_cutoff_behavior": "Explicit as-of cutoff today=2025-06-30 in build_static_features",
+      "customer_group_leakage_considerations": "Account/customer static attributes only; customer-grouped CV respected.",
+      "post_outcome_leakage_considerations": "Pre-cutoff static attributes; post-flag freeze_* columns explicitly excluded from 128-feature model.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:63 (build_static_features): formula `(today - last_kyc_date).dt.days.clip(0)`",
+      "known_limitations": "Static table snapshot without longitudinal history before 2025-06-30."
+    },
+    {
+      "position": 7,
+      "feature_name": "f_kyc_non_compliant",
+      "dtype": "int64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "static_account_customer",
+      "source_dataset_tables": [
+        "data/accounts.parquet"
+      ],
+      "source_columns": [
+        "kyc_compliant"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:65 (build_static_features)",
+      "time_cutoff_behavior": "Explicit as-of cutoff today=2025-06-30 in build_static_features",
+      "customer_group_leakage_considerations": "Account/customer static attributes only; customer-grouped CV respected.",
+      "post_outcome_leakage_considerations": "Pre-cutoff static attributes; post-flag freeze_* columns explicitly excluded from 128-feature model.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:65 (build_static_features): formula `int(kyc_compliant == 'N')`",
+      "known_limitations": "Static table snapshot without longitudinal history before 2025-06-30."
+    },
+    {
+      "position": 8,
+      "feature_name": "f_log_avg_balance",
+      "dtype": "float64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "static_account_customer",
+      "source_dataset_tables": [
+        "data/accounts.parquet"
+      ],
+      "source_columns": [
+        "avg_balance"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:66 (build_static_features)",
+      "time_cutoff_behavior": "Explicit as-of cutoff today=2025-06-30 in build_static_features",
+      "customer_group_leakage_considerations": "Account/customer static attributes only; customer-grouped CV respected.",
+      "post_outcome_leakage_considerations": "Pre-cutoff static attributes; post-flag freeze_* columns explicitly excluded from 128-feature model.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:66 (build_static_features): formula `np.log1p(avg_balance.fillna(0).clip(0))`",
+      "known_limitations": "Static table snapshot without longitudinal history before 2025-06-30."
+    },
+    {
+      "position": 9,
+      "feature_name": "f_log_monthly_avg_balance",
+      "dtype": "float64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "static_account_customer",
+      "source_dataset_tables": [
+        "data/accounts.parquet"
+      ],
+      "source_columns": [
+        "monthly_avg_balance"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:67 (build_static_features)",
+      "time_cutoff_behavior": "Explicit as-of cutoff today=2025-06-30 in build_static_features",
+      "customer_group_leakage_considerations": "Account/customer static attributes only; customer-grouped CV respected.",
+      "post_outcome_leakage_considerations": "Pre-cutoff static attributes; post-flag freeze_* columns explicitly excluded from 128-feature model.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:67 (build_static_features): formula `np.log1p(monthly_avg_balance.fillna(0).clip(0))`",
+      "known_limitations": "Static table snapshot without longitudinal history before 2025-06-30."
+    },
+    {
+      "position": 10,
+      "feature_name": "f_avg_balance_raw",
+      "dtype": "float64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "static_account_customer",
+      "source_dataset_tables": [
+        "data/accounts.parquet"
+      ],
+      "source_columns": [
+        "avg_balance"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:68 (build_static_features)",
+      "time_cutoff_behavior": "Explicit as-of cutoff today=2025-06-30 in build_static_features",
+      "customer_group_leakage_considerations": "Account/customer static attributes only; customer-grouped CV respected.",
+      "post_outcome_leakage_considerations": "Pre-cutoff static attributes; post-flag freeze_* columns explicitly excluded from 128-feature model.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:68 (build_static_features): formula `avg_balance.fillna(0)`",
+      "known_limitations": "Static table snapshot without longitudinal history before 2025-06-30."
+    },
+    {
+      "position": 11,
+      "feature_name": "f_near_zero_balance",
+      "dtype": "int64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "static_account_customer",
+      "source_dataset_tables": [
+        "data/accounts.parquet"
+      ],
+      "source_columns": [
+        "avg_balance"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:69 (build_static_features)",
+      "time_cutoff_behavior": "Explicit as-of cutoff today=2025-06-30 in build_static_features",
+      "customer_group_leakage_considerations": "Account/customer static attributes only; customer-grouped CV respected.",
+      "post_outcome_leakage_considerations": "Pre-cutoff static attributes; post-flag freeze_* columns explicitly excluded from 128-feature model.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:69 (build_static_features): formula `int(abs(avg_balance.fillna(0)) < 500)`",
+      "known_limitations": "Static table snapshot without longitudinal history before 2025-06-30."
+    },
+    {
+      "position": 12,
+      "feature_name": "f_product_family_enc",
+      "dtype": "int64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "static_account_customer",
+      "source_dataset_tables": [
+        "data/accounts.parquet"
+      ],
+      "source_columns": [
+        "product_family"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:70 (build_static_features)",
+      "time_cutoff_behavior": "Explicit as-of cutoff today=2025-06-30 in build_static_features",
+      "customer_group_leakage_considerations": "Account/customer static attributes only; customer-grouped CV respected.",
+      "post_outcome_leakage_considerations": "Pre-cutoff static attributes; post-flag freeze_* columns explicitly excluded from 128-feature model.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:70 (build_static_features): formula `map({'S':0,'K':1,'O':2}).fillna(-1)`",
+      "known_limitations": "Static table snapshot without longitudinal history before 2025-06-30."
+    },
+    {
+      "position": 13,
+      "feature_name": "f_rural_branch",
+      "dtype": "int64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "static_account_customer",
+      "source_dataset_tables": [
+        "data/accounts.parquet"
+      ],
+      "source_columns": [
+        "rural_branch"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:71 (build_static_features)",
+      "time_cutoff_behavior": "Explicit as-of cutoff today=2025-06-30 in build_static_features",
+      "customer_group_leakage_considerations": "Account/customer static attributes only; customer-grouped CV respected.",
+      "post_outcome_leakage_considerations": "Pre-cutoff static attributes; post-flag freeze_* columns explicitly excluded from 128-feature model.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:71 (build_static_features): formula `int(rural_branch == 'Y')`",
+      "known_limitations": "Static table snapshot without longitudinal history before 2025-06-30."
+    },
+    {
+      "position": 14,
+      "feature_name": "f_no_nomination",
+      "dtype": "int64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "static_account_customer",
+      "source_dataset_tables": [
+        "data/accounts.parquet"
+      ],
+      "source_columns": [
+        "nomination_flag"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:72 (build_static_features)",
+      "time_cutoff_behavior": "Explicit as-of cutoff today=2025-06-30 in build_static_features",
+      "customer_group_leakage_considerations": "Account/customer static attributes only; customer-grouped CV respected.",
+      "post_outcome_leakage_considerations": "Pre-cutoff static attributes; post-flag freeze_* columns explicitly excluded from 128-feature model.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:72 (build_static_features): formula `int(nomination_flag == 'N')`",
+      "known_limitations": "Static table snapshot without longitudinal history before 2025-06-30."
+    },
+    {
+      "position": 15,
+      "feature_name": "f_num_chequebooks",
+      "dtype": "int64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "static_account_customer",
+      "source_dataset_tables": [
+        "data/accounts.parquet"
+      ],
+      "source_columns": [
+        "num_chequebooks"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:73 (build_static_features)",
+      "time_cutoff_behavior": "Explicit as-of cutoff today=2025-06-30 in build_static_features",
+      "customer_group_leakage_considerations": "Account/customer static attributes only; customer-grouped CV respected.",
+      "post_outcome_leakage_considerations": "Pre-cutoff static attributes; post-flag freeze_* columns explicitly excluded from 128-feature model.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:73 (build_static_features): formula `num_chequebooks.fillna(0)`",
+      "known_limitations": "Static table snapshot without longitudinal history before 2025-06-30."
+    },
+    {
+      "position": 16,
+      "feature_name": "f_mobile_banking",
+      "dtype": "int64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "static_account_customer",
+      "source_dataset_tables": [
+        "data/customers.parquet"
+      ],
+      "source_columns": [
+        "mobile_banking_flag"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:74 (build_static_features)",
+      "time_cutoff_behavior": "Explicit as-of cutoff today=2025-06-30 in build_static_features",
+      "customer_group_leakage_considerations": "Account/customer static attributes only; customer-grouped CV respected.",
+      "post_outcome_leakage_considerations": "Pre-cutoff static attributes; post-flag freeze_* columns explicitly excluded from 128-feature model.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:74 (build_static_features): formula `int(mobile_banking_flag == 'Y')`",
+      "known_limitations": "Static table snapshot without longitudinal history before 2025-06-30."
+    },
+    {
+      "position": 17,
+      "feature_name": "f_internet_banking",
+      "dtype": "int64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "static_account_customer",
+      "source_dataset_tables": [
+        "data/customers.parquet"
+      ],
+      "source_columns": [
+        "internet_banking_flag"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:75 (build_static_features)",
+      "time_cutoff_behavior": "Explicit as-of cutoff today=2025-06-30 in build_static_features",
+      "customer_group_leakage_considerations": "Account/customer static attributes only; customer-grouped CV respected.",
+      "post_outcome_leakage_considerations": "Pre-cutoff static attributes; post-flag freeze_* columns explicitly excluded from 128-feature model.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:75 (build_static_features): formula `int(internet_banking_flag == 'Y')`",
+      "known_limitations": "Static table snapshot without longitudinal history before 2025-06-30."
+    },
+    {
+      "position": 18,
+      "feature_name": "f_has_atm_card",
+      "dtype": "int64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "static_account_customer",
+      "source_dataset_tables": [
+        "data/customers.parquet"
+      ],
+      "source_columns": [
+        "atm_card_flag"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:76 (build_static_features)",
+      "time_cutoff_behavior": "Explicit as-of cutoff today=2025-06-30 in build_static_features",
+      "customer_group_leakage_considerations": "Account/customer static attributes only; customer-grouped CV respected.",
+      "post_outcome_leakage_considerations": "Pre-cutoff static attributes; post-flag freeze_* columns explicitly excluded from 128-feature model.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:76 (build_static_features): formula `int(atm_card_flag == 'Y')`",
+      "known_limitations": "Static table snapshot without longitudinal history before 2025-06-30."
+    },
+    {
+      "position": 19,
+      "feature_name": "f_digital_footprint",
+      "dtype": "int64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "static_account_customer",
+      "source_dataset_tables": [
+        "data/customers.parquet"
+      ],
+      "source_columns": [
+        "mobile_banking_flag",
+        "internet_banking_flag",
+        "atm_card_flag",
+        "demat_flag",
+        "credit_card_flag",
+        "fastag_flag"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:77 (build_static_features)",
+      "time_cutoff_behavior": "Explicit as-of cutoff today=2025-06-30 in build_static_features",
+      "customer_group_leakage_considerations": "Account/customer static attributes only; customer-grouped CV respected.",
+      "post_outcome_leakage_considerations": "Pre-cutoff static attributes; post-flag freeze_* columns explicitly excluded from 128-feature model.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:77 (build_static_features): formula `Sum of 6 binary digital banking channel flags (0..6)`",
+      "known_limitations": "Static table snapshot without longitudinal history before 2025-06-30."
+    },
+    {
+      "position": 20,
+      "feature_name": "f_kyc_doc_count",
+      "dtype": "int64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "static_account_customer",
+      "source_dataset_tables": [
+        "data/customers.parquet"
+      ],
+      "source_columns": [
+        "pan_available",
+        "aadhaar_available",
+        "passport_available"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:80 (build_static_features)",
+      "time_cutoff_behavior": "Explicit as-of cutoff today=2025-06-30 in build_static_features",
+      "customer_group_leakage_considerations": "Account/customer static attributes only; customer-grouped CV respected.",
+      "post_outcome_leakage_considerations": "Pre-cutoff static attributes; post-flag freeze_* columns explicitly excluded from 128-feature model.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:80 (build_static_features): formula `Sum of 3 KYC document 'Y' flags`",
+      "known_limitations": "Static table snapshot without longitudinal history before 2025-06-30."
+    },
+    {
+      "position": 21,
+      "feature_name": "f_nri",
+      "dtype": "int64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "static_account_customer",
+      "source_dataset_tables": [
+        "data/demographics.parquet"
+      ],
+      "source_columns": [
+        "nri_flag"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:81 (build_static_features)",
+      "time_cutoff_behavior": "Explicit as-of cutoff today=2025-06-30 in build_static_features",
+      "customer_group_leakage_considerations": "Account/customer static attributes only; customer-grouped CV respected.",
+      "post_outcome_leakage_considerations": "Pre-cutoff static attributes; post-flag freeze_* columns explicitly excluded from 128-feature model.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:81 (build_static_features): formula `int(nri_flag == 'Y')`",
+      "known_limitations": "Static table snapshot without longitudinal history before 2025-06-30."
+    },
+    {
+      "position": 22,
+      "feature_name": "f_joint_account",
+      "dtype": "int64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "static_account_customer",
+      "source_dataset_tables": [
+        "data/demographics.parquet"
+      ],
+      "source_columns": [
+        "joint_account_flag"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:82 (build_static_features)",
+      "time_cutoff_behavior": "Explicit as-of cutoff today=2025-06-30 in build_static_features",
+      "customer_group_leakage_considerations": "Account/customer static attributes only; customer-grouped CV respected.",
+      "post_outcome_leakage_considerations": "Pre-cutoff static attributes; post-flag freeze_* columns explicitly excluded from 128-feature model.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:82 (build_static_features): formula `int(joint_account_flag == 'Y')`",
+      "known_limitations": "Static table snapshot without longitudinal history before 2025-06-30."
+    },
+    {
+      "position": 23,
+      "feature_name": "f_days_since_address_update",
+      "dtype": "int64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "static_account_customer",
+      "source_dataset_tables": [
+        "data/demographics.parquet"
+      ],
+      "source_columns": [
+        "address_last_update_date"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:83 (build_static_features)",
+      "time_cutoff_behavior": "Explicit as-of cutoff today=2025-06-30 in build_static_features",
+      "customer_group_leakage_considerations": "Account/customer static attributes only; customer-grouped CV respected.",
+      "post_outcome_leakage_considerations": "Pre-cutoff static attributes; post-flag freeze_* columns explicitly excluded from 128-feature model.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:83 (build_static_features): formula `(today - address_last_update_date).dt.days.clip(0)`",
+      "known_limitations": "Static table snapshot without longitudinal history before 2025-06-30."
+    },
+    {
+      "position": 24,
+      "feature_name": "f_days_since_passbook_update",
+      "dtype": "float64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "static_account_customer",
+      "source_dataset_tables": [
+        "data/demographics.parquet"
+      ],
+      "source_columns": [
+        "passbook_last_update_date"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:84 (build_static_features)",
+      "time_cutoff_behavior": "Explicit as-of cutoff today=2025-06-30 in build_static_features",
+      "customer_group_leakage_considerations": "Account/customer static attributes only; customer-grouped CV respected.",
+      "post_outcome_leakage_considerations": "Pre-cutoff static attributes; post-flag freeze_* columns explicitly excluded from 128-feature model.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:84 (build_static_features): formula `(today - passbook_last_update_date).dt.days.clip(0)`",
+      "known_limitations": "Static table snapshot without longitudinal history before 2025-06-30."
+    },
+    {
+      "position": 25,
+      "feature_name": "f_pin_mismatch",
+      "dtype": "int64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "static_account_customer",
+      "source_dataset_tables": [
+        "data/customers.parquet",
+        "data/accounts.parquet"
+      ],
+      "source_columns": [
+        "customer_pin",
+        "branch_pin"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:85 (build_static_features)",
+      "time_cutoff_behavior": "Explicit as-of cutoff today=2025-06-30 in build_static_features",
+      "customer_group_leakage_considerations": "Account/customer static attributes only; customer-grouped CV respected.",
+      "post_outcome_leakage_considerations": "Pre-cutoff static attributes; post-flag freeze_* columns explicitly excluded from 128-feature model.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:85 (build_static_features): formula `int(str(customer_pin) != str(branch_pin))`",
+      "known_limitations": "Static table snapshot without longitudinal history before 2025-06-30."
+    },
+    {
+      "position": 26,
+      "feature_name": "f_high_risk_scheme",
+      "dtype": "float64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "static_account_customer",
+      "source_dataset_tables": [
+        "data/accounts-additional.parquet"
+      ],
+      "source_columns": [
+        "scheme_code"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:87 (build_static_features)",
+      "time_cutoff_behavior": "Explicit as-of cutoff today=2025-06-30 in build_static_features",
+      "customer_group_leakage_considerations": "Account/customer static attributes only; customer-grouped CV respected.",
+      "post_outcome_leakage_considerations": "Pre-cutoff static attributes; post-flag freeze_* columns explicitly excluded from 128-feature model.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:87 (build_static_features): formula `1.0 if scheme_code == 'PMJDY' else 0.0`",
+      "known_limitations": "Static table snapshot without longitudinal history before 2025-06-30."
+    },
+    {
+      "position": 27,
+      "feature_name": "f_product_count",
+      "dtype": "int64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "static_account_customer",
+      "source_dataset_tables": [
+        "data/product_details.parquet"
+      ],
+      "source_columns": [
+        "loan_count",
+        "cc_count",
+        "od_count",
+        "ka_count",
+        "sa_count"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:91 (build_static_features)",
+      "time_cutoff_behavior": "Explicit as-of cutoff today=2025-06-30 in build_static_features",
+      "customer_group_leakage_considerations": "Account/customer static attributes only; customer-grouped CV respected.",
+      "post_outcome_leakage_considerations": "Pre-cutoff static attributes; post-flag freeze_* columns explicitly excluded from 128-feature model.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:91 (build_static_features): formula `Sum of 5 customer product count columns`",
+      "known_limitations": "Static table snapshot without longitudinal history before 2025-06-30."
+    },
+    {
+      "position": 28,
+      "feature_name": "f_loan_to_savings",
+      "dtype": "float64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "static_account_customer",
+      "source_dataset_tables": [
+        "data/product_details.parquet"
+      ],
+      "source_columns": [
+        "loan_sum",
+        "sa_sum"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:92 (build_static_features)",
+      "time_cutoff_behavior": "Explicit as-of cutoff today=2025-06-30 in build_static_features",
+      "customer_group_leakage_considerations": "Account/customer static attributes only; customer-grouped CV respected.",
+      "post_outcome_leakage_considerations": "Pre-cutoff static attributes; post-flag freeze_* columns explicitly excluded from 128-feature model.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:92 (build_static_features): formula `safe_ratio(abs(loan_sum), abs(sa_sum) + 1)`",
+      "known_limitations": "Static table snapshot without longitudinal history before 2025-06-30."
+    },
+    {
+      "position": 29,
+      "feature_name": "f_log_branch_turnover",
+      "dtype": "float64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "static_account_customer",
+      "source_dataset_tables": [
+        "data/branch.parquet"
+      ],
+      "source_columns": [
+        "branch_turnover"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:93 (build_static_features)",
+      "time_cutoff_behavior": "Explicit as-of cutoff today=2025-06-30 in build_static_features",
+      "customer_group_leakage_considerations": "Account/customer static attributes only; customer-grouped CV respected.",
+      "post_outcome_leakage_considerations": "Pre-cutoff static attributes; post-flag freeze_* columns explicitly excluded from 128-feature model.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:93 (build_static_features): formula `np.log1p(branch_turnover.fillna(0).clip(0))`",
+      "known_limitations": "Static table snapshot without longitudinal history before 2025-06-30."
+    },
+    {
+      "position": 30,
+      "feature_name": "f_branch_type_enc",
+      "dtype": "int64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "static_account_customer",
+      "source_dataset_tables": [
+        "data/branch.parquet"
+      ],
+      "source_columns": [
+        "branch_type"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:94 (build_static_features)",
+      "time_cutoff_behavior": "Explicit as-of cutoff today=2025-06-30 in build_static_features",
+      "customer_group_leakage_considerations": "Account/customer static attributes only; customer-grouped CV respected.",
+      "post_outcome_leakage_considerations": "Pre-cutoff static attributes; post-flag freeze_* columns explicitly excluded from 128-feature model.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:94 (build_static_features): formula `map({'urban':0,'semi-urban':1,'rural':2}).fillna(1)`",
+      "known_limitations": "Static table snapshot without longitudinal history before 2025-06-30."
+    },
+    {
+      "position": 31,
+      "feature_name": "f_acct_near_rel_start",
+      "dtype": "int64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "static_account_customer",
+      "source_dataset_tables": [
+        "data/accounts.parquet",
+        "data/customers.parquet"
+      ],
+      "source_columns": [
+        "account_opening_date",
+        "relationship_start_date"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:96 (build_static_features)",
+      "time_cutoff_behavior": "Explicit as-of cutoff today=2025-06-30 in build_static_features",
+      "customer_group_leakage_considerations": "Account/customer static attributes only; customer-grouped CV respected.",
+      "post_outcome_leakage_considerations": "Pre-cutoff static attributes; post-flag freeze_* columns explicitly excluded from 128-feature model.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:96 (build_static_features): formula `int(abs((account_opening_date - relationship_start_date).dt.days) < 30)`",
+      "known_limitations": "Static table snapshot without longitudinal history before 2025-06-30."
+    },
+    {
+      "position": 32,
+      "feature_name": "f_very_new_account",
+      "dtype": "int64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "static_account_customer",
+      "source_dataset_tables": [
+        "data/accounts.parquet"
+      ],
+      "source_columns": [
+        "account_opening_date"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:104 (build_static_features)",
+      "time_cutoff_behavior": "Explicit as-of cutoff today=2025-06-30 in build_static_features",
+      "customer_group_leakage_considerations": "Account/customer static attributes only; customer-grouped CV respected.",
+      "post_outcome_leakage_considerations": "Pre-cutoff static attributes; post-flag freeze_* columns explicitly excluded from 128-feature model.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:104 (build_static_features): formula `int(f_account_age_days < 30)`",
+      "known_limitations": "Static table snapshot without longitudinal history before 2025-06-30."
+    },
+    {
+      "position": 33,
+      "feature_name": "f_no_cheque_digital",
+      "dtype": "int64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "static_account_customer",
+      "source_dataset_tables": [
+        "data/accounts.parquet",
+        "data/customers.parquet"
+      ],
+      "source_columns": [
+        "cheque_availed",
+        "mobile_banking_flag",
+        "internet_banking_flag",
+        "atm_card_flag",
+        "demat_flag",
+        "credit_card_flag",
+        "fastag_flag"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:106 (build_static_features)",
+      "time_cutoff_behavior": "Explicit as-of cutoff today=2025-06-30 in build_static_features",
+      "customer_group_leakage_considerations": "Account/customer static attributes only; customer-grouped CV respected.",
+      "post_outcome_leakage_considerations": "Pre-cutoff static attributes; post-flag freeze_* columns explicitly excluded from 128-feature model.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:106 (build_static_features): formula `int((cheque_availed == 'N') & (f_digital_footprint > 2))`",
+      "known_limitations": "Static table snapshot without longitudinal history before 2025-06-30."
+    },
+    {
+      "position": 34,
+      "feature_name": "f_is_overdraft",
+      "dtype": "int64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "static_account_customer",
+      "source_dataset_tables": [
+        "data/accounts.parquet"
+      ],
+      "source_columns": [
+        "product_family"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:108 (build_static_features)",
+      "time_cutoff_behavior": "Explicit as-of cutoff today=2025-06-30 in build_static_features",
+      "customer_group_leakage_considerations": "Account/customer static attributes only; customer-grouped CV respected.",
+      "post_outcome_leakage_considerations": "Pre-cutoff static attributes; post-flag freeze_* columns explicitly excluded from 128-feature model.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:108 (build_static_features): formula `int(product_family == 'O')`",
+      "known_limitations": "Static table snapshot without longitudinal history before 2025-06-30."
+    },
+    {
+      "position": 35,
+      "feature_name": "f_multi_account_customer",
+      "dtype": "int64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "static_account_customer",
+      "source_dataset_tables": [
+        "data/customer_account_linkage.parquet"
+      ],
+      "source_columns": [
+        "customer_id",
+        "account_id"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:111 (build_static_features)",
+      "time_cutoff_behavior": "Explicit as-of cutoff today=2025-06-30 in build_static_features",
+      "customer_group_leakage_considerations": "Customer-level unsupervised aggregation across linkage.parquet; no is_mule label used, though customer_id grouping occurs across full index.",
+      "post_outcome_leakage_considerations": "Pre-cutoff static attributes; post-flag freeze_* columns explicitly excluded from 128-feature model.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:111 (build_static_features): formula `int(accounts_per_customer > 1)`",
+      "known_limitations": "Static table snapshot without longitudinal history before 2025-06-30."
+    },
+    {
+      "position": 36,
+      "feature_name": "f_num_accounts_customer",
+      "dtype": "int64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "static_account_customer",
+      "source_dataset_tables": [
+        "data/customer_account_linkage.parquet"
+      ],
+      "source_columns": [
+        "customer_id",
+        "account_id"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:112 (build_static_features)",
+      "time_cutoff_behavior": "Explicit as-of cutoff today=2025-06-30 in build_static_features",
+      "customer_group_leakage_considerations": "Customer-level unsupervised aggregation across linkage.parquet; no is_mule label used, though customer_id grouping occurs across full index.",
+      "post_outcome_leakage_considerations": "Pre-cutoff static attributes; post-flag freeze_* columns explicitly excluded from 128-feature model.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:112 (build_static_features): formula `groupby(customer_id)[account_id].transform('count')`",
+      "known_limitations": "Static table snapshot without longitudinal history before 2025-06-30."
+    },
+    {
+      "position": 37,
+      "feature_name": "f_bal_quarterly_monthly_ratio",
+      "dtype": "float64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "static_account_customer",
+      "source_dataset_tables": [
+        "data/accounts.parquet"
+      ],
+      "source_columns": [
+        "quarterly_avg_balance",
+        "monthly_avg_balance"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:114 (build_static_features)",
+      "time_cutoff_behavior": "Explicit as-of cutoff today=2025-06-30 in build_static_features",
+      "customer_group_leakage_considerations": "Account/customer static attributes only; customer-grouped CV respected.",
+      "post_outcome_leakage_considerations": "Pre-cutoff static attributes; post-flag freeze_* columns explicitly excluded from 128-feature model.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:114 (build_static_features): formula `safe_ratio(abs(quarterly_avg_balance), abs(monthly_avg_balance) + 1)`",
+      "known_limitations": "Static table snapshot without longitudinal history before 2025-06-30."
+    },
+    {
+      "position": 38,
+      "feature_name": "f_low_branch_employees",
+      "dtype": "int64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "static_account_customer",
+      "source_dataset_tables": [
+        "data/branch.parquet"
+      ],
+      "source_columns": [
+        "branch_employee_count"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:117 (build_static_features)",
+      "time_cutoff_behavior": "Explicit as-of cutoff today=2025-06-30 in build_static_features",
+      "customer_group_leakage_considerations": "Account/customer static attributes only; customer-grouped CV respected.",
+      "post_outcome_leakage_considerations": "Pre-cutoff static attributes; post-flag freeze_* columns explicitly excluded from 128-feature model.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:117 (build_static_features): formula `int(branch_employee_count.fillna(0) < 10)`",
+      "known_limitations": "Static table snapshot without longitudinal history before 2025-06-30."
+    },
+    {
+      "position": 39,
+      "feature_name": "f_branch_employee_count",
+      "dtype": "float64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "static_account_customer",
+      "source_dataset_tables": [
+        "data/branch.parquet"
+      ],
+      "source_columns": [
+        "branch_employee_count"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:118 (build_static_features)",
+      "time_cutoff_behavior": "Explicit as-of cutoff today=2025-06-30 in build_static_features",
+      "customer_group_leakage_considerations": "Account/customer static attributes only; customer-grouped CV respected.",
+      "post_outcome_leakage_considerations": "Pre-cutoff static attributes; post-flag freeze_* columns explicitly excluded from 128-feature model.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:118 (build_static_features): formula `np.log1p(branch_employee_count.fillna(0).clip(0))`",
+      "known_limitations": "Static table snapshot without longitudinal history before 2025-06-30."
+    },
+    {
+      "position": 40,
+      "feature_name": "f_txn_count",
+      "dtype": "float32",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "transaction_behavioral",
+      "source_dataset_tables": [
+        "data/transactions/batch-*/part_*.parquet"
+      ],
+      "source_columns": [
+        "transaction_id"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:440 (build_transaction_features)",
+      "time_cutoff_behavior": "Assumes extract transaction partition boundary <= 2025-06-30 (no explicit row-level ts <= cutoff filter inside loop); WINDOW_START=2025-06-01.",
+      "customer_group_leakage_considerations": "Per-account aggregation; no cross-customer label leakage.",
+      "post_outcome_leakage_considerations": "No post-outcome or freeze information referenced.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:440 (build_transaction_features): formula `Total transaction count per account`",
+      "known_limitations": "Zero-filled on left join when account has no matching transactions_additional records."
+    },
+    {
+      "position": 41,
+      "feature_name": "f_total_credit",
+      "dtype": "float32",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "transaction_behavioral",
+      "source_dataset_tables": [
+        "data/transactions/batch-*/part_*.parquet"
+      ],
+      "source_columns": [
+        "amount",
+        "txn_type"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:441 (build_transaction_features)",
+      "time_cutoff_behavior": "Assumes extract transaction partition boundary <= 2025-06-30 (no explicit row-level ts <= cutoff filter inside loop); WINDOW_START=2025-06-01.",
+      "customer_group_leakage_considerations": "Per-account aggregation; no cross-customer label leakage.",
+      "post_outcome_leakage_considerations": "No post-outcome or freeze information referenced.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:441 (build_transaction_features): formula `Sum of abs(amount) where txn_type == 'C'`",
+      "known_limitations": "Zero-filled on left join when account has no matching transactions_additional records."
+    },
+    {
+      "position": 42,
+      "feature_name": "f_total_debit",
+      "dtype": "float32",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "transaction_behavioral",
+      "source_dataset_tables": [
+        "data/transactions/batch-*/part_*.parquet"
+      ],
+      "source_columns": [
+        "amount",
+        "txn_type"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:442 (build_transaction_features)",
+      "time_cutoff_behavior": "Assumes extract transaction partition boundary <= 2025-06-30 (no explicit row-level ts <= cutoff filter inside loop); WINDOW_START=2025-06-01.",
+      "customer_group_leakage_considerations": "Per-account aggregation; no cross-customer label leakage.",
+      "post_outcome_leakage_considerations": "No post-outcome or freeze information referenced.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:442 (build_transaction_features): formula `Sum of abs(amount) where txn_type == 'D'`",
+      "known_limitations": "Zero-filled on left join when account has no matching transactions_additional records."
+    },
+    {
+      "position": 43,
+      "feature_name": "f_avg_txn_amount",
+      "dtype": "float64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "transaction_behavioral",
+      "source_dataset_tables": [
+        "data/transactions/batch-*/part_*.parquet"
+      ],
+      "source_columns": [
+        "amount"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:443 (build_transaction_features)",
+      "time_cutoff_behavior": "Assumes extract transaction partition boundary <= 2025-06-30 (no explicit row-level ts <= cutoff filter inside loop); WINDOW_START=2025-06-01.",
+      "customer_group_leakage_considerations": "Per-account aggregation; no cross-customer label leakage.",
+      "post_outcome_leakage_considerations": "No post-outcome or freeze information referenced.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:443 (build_transaction_features): formula `sum(abs(amount)) / (n + 1)`",
+      "known_limitations": "Zero-filled on left join when account has no matching transactions_additional records."
+    },
+    {
+      "position": 44,
+      "feature_name": "f_std_txn_amount",
+      "dtype": "float64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "transaction_behavioral",
+      "source_dataset_tables": [
+        "data/transactions/batch-*/part_*.parquet"
+      ],
+      "source_columns": [
+        "amount"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:444 (build_transaction_features)",
+      "time_cutoff_behavior": "Assumes extract transaction partition boundary <= 2025-06-30 (no explicit row-level ts <= cutoff filter inside loop); WINDOW_START=2025-06-01.",
+      "customer_group_leakage_considerations": "Per-account aggregation; no cross-customer label leakage.",
+      "post_outcome_leakage_considerations": "No post-outcome or freeze information referenced.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:444 (build_transaction_features): formula `sqrt(max(0, sum_sq / (n+1) - avg_amt**2))`",
+      "known_limitations": "Zero-filled on left join when account has no matching transactions_additional records."
+    },
+    {
+      "position": 45,
+      "feature_name": "f_max_txn_amount",
+      "dtype": "float32",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "transaction_behavioral",
+      "source_dataset_tables": [
+        "data/transactions/batch-*/part_*.parquet"
+      ],
+      "source_columns": [
+        "amount"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:445 (build_transaction_features)",
+      "time_cutoff_behavior": "Assumes extract transaction partition boundary <= 2025-06-30 (no explicit row-level ts <= cutoff filter inside loop); WINDOW_START=2025-06-01.",
+      "customer_group_leakage_considerations": "Per-account aggregation; no cross-customer label leakage.",
+      "post_outcome_leakage_considerations": "No post-outcome or freeze information referenced.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:445 (build_transaction_features): formula `max(abs(amount))`",
+      "known_limitations": "Zero-filled on left join when account has no matching transactions_additional records."
+    },
+    {
+      "position": 46,
+      "feature_name": "f_passthrough_ratio",
+      "dtype": "float32",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "transaction_behavioral",
+      "source_dataset_tables": [
+        "data/transactions/batch-*/part_*.parquet"
+      ],
+      "source_columns": [
+        "amount",
+        "txn_type"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:448 (build_transaction_features)",
+      "time_cutoff_behavior": "Assumes extract transaction partition boundary <= 2025-06-30 (no explicit row-level ts <= cutoff filter inside loop); WINDOW_START=2025-06-01.",
+      "customer_group_leakage_considerations": "Per-account aggregation; no cross-customer label leakage.",
+      "post_outcome_leakage_considerations": "No post-outcome or freeze information referenced.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:448 (build_transaction_features): formula `min(sum_cr, sum_db) / (max(sum_cr, sum_db) + 1)`",
+      "known_limitations": "Zero-filled on left join when account has no matching transactions_additional records."
+    },
+    {
+      "position": 47,
+      "feature_name": "f_structuring_count",
+      "dtype": "int16",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "transaction_behavioral",
+      "source_dataset_tables": [
+        "data/transactions/batch-*/part_*.parquet"
+      ],
+      "source_columns": [
+        "amount"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:450 (build_transaction_features)",
+      "time_cutoff_behavior": "Assumes extract transaction partition boundary <= 2025-06-30 (no explicit row-level ts <= cutoff filter inside loop); WINDOW_START=2025-06-01.",
+      "customer_group_leakage_considerations": "Per-account aggregation; no cross-customer label leakage.",
+      "post_outcome_leakage_considerations": "No post-outcome or freeze information referenced.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:450 (build_transaction_features): formula `Count where 45000 <= abs(amount) <= 50000`",
+      "known_limitations": "Zero-filled on left join when account has no matching transactions_additional records."
+    },
+    {
+      "position": 48,
+      "feature_name": "f_structuring_ratio",
+      "dtype": "float32",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "transaction_behavioral",
+      "source_dataset_tables": [
+        "data/transactions/batch-*/part_*.parquet"
+      ],
+      "source_columns": [
+        "amount"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:451 (build_transaction_features)",
+      "time_cutoff_behavior": "Assumes extract transaction partition boundary <= 2025-06-30 (no explicit row-level ts <= cutoff filter inside loop); WINDOW_START=2025-06-01.",
+      "customer_group_leakage_considerations": "Per-account aggregation; no cross-customer label leakage.",
+      "post_outcome_leakage_considerations": "No post-outcome or freeze information referenced.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:451 (build_transaction_features): formula `n_struct / (n + 1)`",
+      "known_limitations": "Zero-filled on left join when account has no matching transactions_additional records."
+    },
+    {
+      "position": 49,
+      "feature_name": "f_round_amount_ratio",
+      "dtype": "float32",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "transaction_behavioral",
+      "source_dataset_tables": [
+        "data/transactions/batch-*/part_*.parquet"
+      ],
+      "source_columns": [
+        "amount"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:452 (build_transaction_features)",
+      "time_cutoff_behavior": "Assumes extract transaction partition boundary <= 2025-06-30 (no explicit row-level ts <= cutoff filter inside loop); WINDOW_START=2025-06-01.",
+      "customer_group_leakage_considerations": "Per-account aggregation; no cross-customer label leakage.",
+      "post_outcome_leakage_considerations": "No post-outcome or freeze information referenced.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:452 (build_transaction_features): formula `Count(abs(amount) in ROUND_AMOUNTS) / (n + 1)`",
+      "known_limitations": "Zero-filled on left join when account has no matching transactions_additional records."
+    },
+    {
+      "position": 50,
+      "feature_name": "f_unique_counterparties",
+      "dtype": "int16",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "transaction_behavioral",
+      "source_dataset_tables": [
+        "data/transactions/batch-*/part_*.parquet"
+      ],
+      "source_columns": [
+        "counterparty_id"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:453 (build_transaction_features)",
+      "time_cutoff_behavior": "Assumes extract transaction partition boundary <= 2025-06-30 (no explicit row-level ts <= cutoff filter inside loop); WINDOW_START=2025-06-01.",
+      "customer_group_leakage_considerations": "Per-account aggregation; no cross-customer label leakage.",
+      "post_outcome_leakage_considerations": "No post-outcome or freeze information referenced.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:453 (build_transaction_features): formula `nunique(counterparty_id) summed across chunks`",
+      "known_limitations": "Zero/NaN fallback applied on merge; chunked nunique sums across 50-file batches can overcount repeated CPs/IPs across chunks."
+    },
+    {
+      "position": 51,
+      "feature_name": "f_fan_in_ratio",
+      "dtype": "float32",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "transaction_behavioral",
+      "source_dataset_tables": [
+        "data/transactions/batch-*/part_*.parquet"
+      ],
+      "source_columns": [
+        "counterparty_id",
+        "txn_type"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:454 (build_transaction_features)",
+      "time_cutoff_behavior": "Assumes extract transaction partition boundary <= 2025-06-30 (no explicit row-level ts <= cutoff filter inside loop); WINDOW_START=2025-06-01.",
+      "customer_group_leakage_considerations": "Per-account aggregation; no cross-customer label leakage.",
+      "post_outcome_leakage_considerations": "No post-outcome or freeze information referenced.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:454 (build_transaction_features): formula `cp_nuniq / (n_cr + 1)`",
+      "known_limitations": "Zero-filled on left join when account has no matching transactions_additional records."
+    },
+    {
+      "position": 52,
+      "feature_name": "f_fan_out_ratio",
+      "dtype": "float32",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "transaction_behavioral",
+      "source_dataset_tables": [
+        "data/transactions/batch-*/part_*.parquet"
+      ],
+      "source_columns": [
+        "counterparty_id",
+        "txn_type"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:455 (build_transaction_features)",
+      "time_cutoff_behavior": "Assumes extract transaction partition boundary <= 2025-06-30 (no explicit row-level ts <= cutoff filter inside loop); WINDOW_START=2025-06-01.",
+      "customer_group_leakage_considerations": "Per-account aggregation; no cross-customer label leakage.",
+      "post_outcome_leakage_considerations": "No post-outcome or freeze information referenced.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:455 (build_transaction_features): formula `cp_nuniq / (n_db + 1)`",
+      "known_limitations": "Zero-filled on left join when account has no matching transactions_additional records."
+    },
+    {
+      "position": 53,
+      "feature_name": "f_upi_fraction",
+      "dtype": "float32",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "transaction_behavioral",
+      "source_dataset_tables": [
+        "data/transactions/batch-*/part_*.parquet"
+      ],
+      "source_columns": [
+        "channel"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:456 (build_transaction_features)",
+      "time_cutoff_behavior": "Assumes extract transaction partition boundary <= 2025-06-30 (no explicit row-level ts <= cutoff filter inside loop); WINDOW_START=2025-06-01.",
+      "customer_group_leakage_considerations": "Per-account aggregation; no cross-customer label leakage.",
+      "post_outcome_leakage_considerations": "No post-outcome or freeze information referenced.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:456 (build_transaction_features): formula `count(channel in {'UPC','UPD'}) / (n + 1)`",
+      "known_limitations": "Zero-filled on left join when account has no matching transactions_additional records."
+    },
+    {
+      "position": 54,
+      "feature_name": "f_atm_fraction",
+      "dtype": "float32",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "transaction_behavioral",
+      "source_dataset_tables": [
+        "data/transactions/batch-*/part_*.parquet"
+      ],
+      "source_columns": [
+        "channel"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:457 (build_transaction_features)",
+      "time_cutoff_behavior": "Assumes extract transaction partition boundary <= 2025-06-30 (no explicit row-level ts <= cutoff filter inside loop); WINDOW_START=2025-06-01.",
+      "customer_group_leakage_considerations": "Per-account aggregation; no cross-customer label leakage.",
+      "post_outcome_leakage_considerations": "No post-outcome or freeze information referenced.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:457 (build_transaction_features): formula `count(channel == 'ATW') / (n + 1)`",
+      "known_limitations": "Zero-filled on left join when account has no matching transactions_additional records."
+    },
+    {
+      "position": 55,
+      "feature_name": "f_cash_deposit_fraction",
+      "dtype": "float32",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "transaction_behavioral",
+      "source_dataset_tables": [
+        "data/transactions/batch-*/part_*.parquet"
+      ],
+      "source_columns": [
+        "channel"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:458 (build_transaction_features)",
+      "time_cutoff_behavior": "Assumes extract transaction partition boundary <= 2025-06-30 (no explicit row-level ts <= cutoff filter inside loop); WINDOW_START=2025-06-01.",
+      "customer_group_leakage_considerations": "Per-account aggregation; no cross-customer label leakage.",
+      "post_outcome_leakage_considerations": "No post-outcome or freeze information referenced.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:458 (build_transaction_features): formula `count(channel in {'CSD','OCD'}) / (n + 1)`",
+      "known_limitations": "Zero-filled on left join when account has no matching transactions_additional records."
+    },
+    {
+      "position": 56,
+      "feature_name": "f_interaccount_fraction",
+      "dtype": "float32",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "transaction_behavioral",
+      "source_dataset_tables": [
+        "data/transactions/batch-*/part_*.parquet"
+      ],
+      "source_columns": [
+        "channel"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:459 (build_transaction_features)",
+      "time_cutoff_behavior": "Assumes extract transaction partition boundary <= 2025-06-30 (no explicit row-level ts <= cutoff filter inside loop); WINDOW_START=2025-06-01.",
+      "customer_group_leakage_considerations": "Per-account aggregation; no cross-customer label leakage.",
+      "post_outcome_leakage_considerations": "No post-outcome or freeze information referenced.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:459 (build_transaction_features): formula `count(channel in {'IAD','IFD','IFC'}) / (n + 1)`",
+      "known_limitations": "Zero-filled on left join when account has no matching transactions_additional records."
+    },
+    {
+      "position": 57,
+      "feature_name": "f_night_txn_ratio",
+      "dtype": "float32",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "transaction_behavioral",
+      "source_dataset_tables": [
+        "data/transactions/batch-*/part_*.parquet"
+      ],
+      "source_columns": [
+        "transaction_timestamp"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:460 (build_transaction_features)",
+      "time_cutoff_behavior": "Assumes extract transaction partition boundary <= 2025-06-30 (no explicit row-level ts <= cutoff filter inside loop); WINDOW_START=2025-06-01.",
+      "customer_group_leakage_considerations": "Per-account aggregation; no cross-customer label leakage.",
+      "post_outcome_leakage_considerations": "No post-outcome or freeze information referenced.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:460 (build_transaction_features): formula `count(hour >= 22 or hour < 6) / (n + 1)`",
+      "known_limitations": "Zero-filled on left join when account has no matching transactions_additional records."
+    },
+    {
+      "position": 58,
+      "feature_name": "f_weekend_txn_ratio",
+      "dtype": "float32",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "transaction_behavioral",
+      "source_dataset_tables": [
+        "data/transactions/batch-*/part_*.parquet"
+      ],
+      "source_columns": [
+        "transaction_timestamp"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:461 (build_transaction_features)",
+      "time_cutoff_behavior": "Assumes extract transaction partition boundary <= 2025-06-30 (no explicit row-level ts <= cutoff filter inside loop); WINDOW_START=2025-06-01.",
+      "customer_group_leakage_considerations": "Per-account aggregation; no cross-customer label leakage.",
+      "post_outcome_leakage_considerations": "No post-outcome or freeze information referenced.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:461 (build_transaction_features): formula `count(dayofweek >= 5) / (n + 1)`",
+      "known_limitations": "Zero-filled on left join when account has no matching transactions_additional records."
+    },
+    {
+      "position": 59,
+      "feature_name": "f_month_end_txn_ratio",
+      "dtype": "float32",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "transaction_behavioral",
+      "source_dataset_tables": [
+        "data/transactions/batch-*/part_*.parquet"
+      ],
+      "source_columns": [
+        "transaction_timestamp"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:462 (build_transaction_features)",
+      "time_cutoff_behavior": "Assumes extract transaction partition boundary <= 2025-06-30 (no explicit row-level ts <= cutoff filter inside loop); WINDOW_START=2025-06-01.",
+      "customer_group_leakage_considerations": "Per-account aggregation; no cross-customer label leakage.",
+      "post_outcome_leakage_considerations": "No post-outcome or freeze information referenced.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:462 (build_transaction_features): formula `count(day in {28,29,30,31}) / (n + 1)`",
+      "known_limitations": "Zero-filled on left join when account has no matching transactions_additional records."
+    },
+    {
+      "position": 60,
+      "feature_name": "f_active_span_days",
+      "dtype": "float32",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "transaction_behavioral",
+      "source_dataset_tables": [
+        "data/transactions/batch-*/part_*.parquet"
+      ],
+      "source_columns": [
+        "transaction_timestamp"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:463 (build_transaction_features)",
+      "time_cutoff_behavior": "Assumes extract transaction partition boundary <= 2025-06-30 (no explicit row-level ts <= cutoff filter inside loop); WINDOW_START=2025-06-01.",
+      "customer_group_leakage_considerations": "Per-account aggregation; no cross-customer label leakage.",
+      "post_outcome_leakage_considerations": "No post-outcome or freeze information referenced.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:463 (build_transaction_features): formula `(ts_max - ts_min).dt.days.clip(0)`",
+      "known_limitations": "Zero-filled on left join when account has no matching transactions_additional records."
+    },
+    {
+      "position": 61,
+      "feature_name": "f_unique_active_days",
+      "dtype": "float32",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "transaction_behavioral",
+      "source_dataset_tables": [
+        "data/transactions/batch-*/part_*.parquet"
+      ],
+      "source_columns": [
+        "transaction_timestamp"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:464 (build_transaction_features)",
+      "time_cutoff_behavior": "Assumes extract transaction partition boundary <= 2025-06-30 (no explicit row-level ts <= cutoff filter inside loop); WINDOW_START=2025-06-01.",
+      "customer_group_leakage_considerations": "Per-account aggregation; no cross-customer label leakage.",
+      "post_outcome_leakage_considerations": "No post-outcome or freeze information referenced.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:464 (build_transaction_features): formula `Sum of per-file date nunique`",
+      "known_limitations": "Zero/NaN fallback applied on merge; chunked nunique sums across 50-file batches can overcount repeated CPs/IPs across chunks."
+    },
+    {
+      "position": 62,
+      "feature_name": "f_txn_density",
+      "dtype": "float32",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "transaction_behavioral",
+      "source_dataset_tables": [
+        "data/transactions/batch-*/part_*.parquet"
+      ],
+      "source_columns": [
+        "transaction_timestamp"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:465 (build_transaction_features)",
+      "time_cutoff_behavior": "Assumes extract transaction partition boundary <= 2025-06-30 (no explicit row-level ts <= cutoff filter inside loop); WINDOW_START=2025-06-01.",
+      "customer_group_leakage_considerations": "Per-account aggregation; no cross-customer label leakage.",
+      "post_outcome_leakage_considerations": "No post-outcome or freeze information referenced.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:465 (build_transaction_features): formula `n / (udays + 1)`",
+      "known_limitations": "Zero-filled on left join when account has no matching transactions_additional records."
+    },
+    {
+      "position": 63,
+      "feature_name": "f_recent_30d_count",
+      "dtype": "int16",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "transaction_behavioral",
+      "source_dataset_tables": [
+        "data/transactions/batch-*/part_*.parquet"
+      ],
+      "source_columns": [
+        "transaction_timestamp"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:466 (build_transaction_features)",
+      "time_cutoff_behavior": "Assumes extract transaction partition boundary <= 2025-06-30 (no explicit row-level ts <= cutoff filter inside loop); WINDOW_START=2025-06-01.",
+      "customer_group_leakage_considerations": "Per-account aggregation; no cross-customer label leakage.",
+      "post_outcome_leakage_considerations": "No post-outcome or freeze information referenced.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:466 (build_transaction_features): formula `Count where ts >= 2025-06-01`",
+      "known_limitations": "Zero-filled on left join when account has no matching transactions_additional records."
+    },
+    {
+      "position": 64,
+      "feature_name": "f_burst_index",
+      "dtype": "float32",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "transaction_behavioral",
+      "source_dataset_tables": [
+        "data/transactions/batch-*/part_*.parquet"
+      ],
+      "source_columns": [
+        "transaction_timestamp"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:467 (build_transaction_features)",
+      "time_cutoff_behavior": "Assumes extract transaction partition boundary <= 2025-06-30 (no explicit row-level ts <= cutoff filter inside loop); WINDOW_START=2025-06-01.",
+      "customer_group_leakage_considerations": "Per-account aggregation; no cross-customer label leakage.",
+      "post_outcome_leakage_considerations": "No post-outcome or freeze information referenced.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:467 (build_transaction_features): formula `n_recent / (n / (spans/30 + 1) + 1e-9)`",
+      "known_limitations": "Zero-filled on left join when account has no matching transactions_additional records."
+    },
+    {
+      "position": 65,
+      "feature_name": "f_salary_cycle_credits",
+      "dtype": "int16",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "transaction_behavioral",
+      "source_dataset_tables": [
+        "data/transactions/batch-*/part_*.parquet"
+      ],
+      "source_columns": [
+        "txn_type",
+        "transaction_timestamp",
+        "amount"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:468 (build_transaction_features)",
+      "time_cutoff_behavior": "Assumes extract transaction partition boundary <= 2025-06-30 (no explicit row-level ts <= cutoff filter inside loop); WINDOW_START=2025-06-01.",
+      "customer_group_leakage_considerations": "Per-account aggregation; no cross-customer label leakage.",
+      "post_outcome_leakage_considerations": "No post-outcome or freeze information referenced.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:468 (build_transaction_features): formula `Count(cr & day in 1..5 & abs(amount) > 10000)`",
+      "known_limitations": "Zero-filled on left join when account has no matching transactions_additional records."
+    },
+    {
+      "position": 66,
+      "feature_name": "f_reversal_count",
+      "dtype": "int8",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "transaction_behavioral",
+      "source_dataset_tables": [
+        "data/transactions/batch-*/part_*.parquet"
+      ],
+      "source_columns": [
+        "amount"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:469 (build_transaction_features)",
+      "time_cutoff_behavior": "Assumes extract transaction partition boundary <= 2025-06-30 (no explicit row-level ts <= cutoff filter inside loop); WINDOW_START=2025-06-01.",
+      "customer_group_leakage_considerations": "Per-account aggregation; no cross-customer label leakage.",
+      "post_outcome_leakage_considerations": "No post-outcome or freeze information referenced.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:469 (build_transaction_features): formula `Count where amount < 0`",
+      "known_limitations": "Zero-filled on left join when account has no matching transactions_additional records."
+    },
+    {
+      "position": 67,
+      "feature_name": "f_reversal_ratio",
+      "dtype": "float32",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "transaction_behavioral",
+      "source_dataset_tables": [
+        "data/transactions/batch-*/part_*.parquet"
+      ],
+      "source_columns": [
+        "amount"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:470 (build_transaction_features)",
+      "time_cutoff_behavior": "Assumes extract transaction partition boundary <= 2025-06-30 (no explicit row-level ts <= cutoff filter inside loop); WINDOW_START=2025-06-01.",
+      "customer_group_leakage_considerations": "Per-account aggregation; no cross-customer label leakage.",
+      "post_outcome_leakage_considerations": "No post-outcome or freeze information referenced.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:470 (build_transaction_features): formula `n_rev / (n + 1)`",
+      "known_limitations": "Zero-filled on left join when account has no matching transactions_additional records."
+    },
+    {
+      "position": 68,
+      "feature_name": "f_avg_mcc_anomaly",
+      "dtype": "float32",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "transaction_behavioral",
+      "source_dataset_tables": [
+        "data/transactions/batch-*/part_*.parquet"
+      ],
+      "source_columns": [
+        "mcc_code",
+        "amount"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:471 (build_transaction_features)",
+      "time_cutoff_behavior": "Assumes extract transaction partition boundary <= 2025-06-30 (no explicit row-level ts <= cutoff filter inside loop); WINDOW_START=2025-06-01.",
+      "customer_group_leakage_considerations": "Unlabeled extract-wide aggregation (MCC mean or shared CP > 5 accounts) across all accounts without is_mule labels; weak transductive coupling across splits possible.",
+      "post_outcome_leakage_considerations": "No post-outcome or freeze information referenced.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:471 (build_transaction_features): formula `sum(abs(amount) / (mcc_mean + 1)) / (n + 1)`",
+      "known_limitations": "Zero-filled on left join when account has no matching transactions_additional records."
+    },
+    {
+      "position": 69,
+      "feature_name": "f_max_mcc_anomaly",
+      "dtype": "float32",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "transaction_behavioral",
+      "source_dataset_tables": [
+        "data/transactions/batch-*/part_*.parquet"
+      ],
+      "source_columns": [
+        "mcc_code",
+        "amount"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:472 (build_transaction_features)",
+      "time_cutoff_behavior": "Assumes extract transaction partition boundary <= 2025-06-30 (no explicit row-level ts <= cutoff filter inside loop); WINDOW_START=2025-06-01.",
+      "customer_group_leakage_considerations": "Unlabeled extract-wide aggregation (MCC mean or shared CP > 5 accounts) across all accounts without is_mule labels; weak transductive coupling across splits possible.",
+      "post_outcome_leakage_considerations": "No post-outcome or freeze information referenced.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:472 (build_transaction_features): formula `max(abs(amount) / (mcc_mean + 1))`",
+      "known_limitations": "Zero-filled on left join when account has no matching transactions_additional records."
+    },
+    {
+      "position": 70,
+      "feature_name": "f_balance_volatility",
+      "dtype": "float64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "transaction_additional_balance_geo_ip",
+      "source_dataset_tables": [
+        "data/transactions_additional/batch-*/part_*.parquet"
+      ],
+      "source_columns": [
+        "balance_after_transaction"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:480 (build_transaction_features)",
+      "time_cutoff_behavior": "Assumes extract transaction partition boundary <= 2025-06-30 (no explicit row-level ts <= cutoff filter inside loop); WINDOW_START=2025-06-01.",
+      "customer_group_leakage_considerations": "Per-account aggregation; no cross-customer label leakage.",
+      "post_outcome_leakage_considerations": "No post-outcome or freeze information referenced.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:480 (build_transaction_features): formula `Std dev of balance_after_transaction via sum/sum_sq`",
+      "known_limitations": "Zero-filled on left join when account has no matching transactions_additional records."
+    },
+    {
+      "position": 71,
+      "feature_name": "f_min_balance",
+      "dtype": "float64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "transaction_additional_balance_geo_ip",
+      "source_dataset_tables": [
+        "data/transactions_additional/batch-*/part_*.parquet"
+      ],
+      "source_columns": [
+        "balance_after_transaction"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:481 (build_transaction_features)",
+      "time_cutoff_behavior": "Assumes extract transaction partition boundary <= 2025-06-30 (no explicit row-level ts <= cutoff filter inside loop); WINDOW_START=2025-06-01.",
+      "customer_group_leakage_considerations": "Per-account aggregation; no cross-customer label leakage.",
+      "post_outcome_leakage_considerations": "No post-outcome or freeze information referenced.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:481 (build_transaction_features): formula `min(balance_after_transaction)`",
+      "known_limitations": "Zero-filled on left join when account has no matching transactions_additional records."
+    },
+    {
+      "position": 72,
+      "feature_name": "f_geo_spread",
+      "dtype": "float32",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "transaction_additional_balance_geo_ip",
+      "source_dataset_tables": [
+        "data/transactions_additional/batch-*/part_*.parquet"
+      ],
+      "source_columns": [
+        "latitude",
+        "longitude"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:487 (build_transaction_features)",
+      "time_cutoff_behavior": "Assumes extract transaction partition boundary <= 2025-06-30 (no explicit row-level ts <= cutoff filter inside loop); WINDOW_START=2025-06-01.",
+      "customer_group_leakage_considerations": "Per-account aggregation; no cross-customer label leakage.",
+      "post_outcome_leakage_considerations": "No post-outcome or freeze information referenced.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:487 (build_transaction_features): formula `sqrt(var(lat) + var(lon))`",
+      "known_limitations": "Zero-filled on left join when account has no matching transactions_additional records."
+    },
+    {
+      "position": 73,
+      "feature_name": "f_unique_ips",
+      "dtype": "float32",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "transaction_additional_balance_geo_ip",
+      "source_dataset_tables": [
+        "data/transactions_additional/batch-*/part_*.parquet"
+      ],
+      "source_columns": [
+        "ip_address"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:490 (build_transaction_features)",
+      "time_cutoff_behavior": "Assumes extract transaction partition boundary <= 2025-06-30 (no explicit row-level ts <= cutoff filter inside loop); WINDOW_START=2025-06-01.",
+      "customer_group_leakage_considerations": "Per-account aggregation; no cross-customer label leakage.",
+      "post_outcome_leakage_considerations": "No post-outcome or freeze information referenced.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:490 (build_transaction_features): formula `nunique(ip_address) summed across chunks`",
+      "known_limitations": "Zero/NaN fallback applied on merge; chunked nunique sums across 50-file batches can overcount repeated CPs/IPs across chunks."
+    },
+    {
+      "position": 74,
+      "feature_name": "f_ip_per_txn",
+      "dtype": "float32",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "transaction_additional_balance_geo_ip",
+      "source_dataset_tables": [
+        "data/transactions_additional/batch-*/part_*.parquet"
+      ],
+      "source_columns": [
+        "ip_address"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:491 (build_transaction_features)",
+      "time_cutoff_behavior": "Assumes extract transaction partition boundary <= 2025-06-30 (no explicit row-level ts <= cutoff filter inside loop); WINDOW_START=2025-06-01.",
+      "customer_group_leakage_considerations": "Per-account aggregation; no cross-customer label leakage.",
+      "post_outcome_leakage_considerations": "No post-outcome or freeze information referenced.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:491 (build_transaction_features): formula `ip_nuniq / (n + 1)`",
+      "known_limitations": "Zero-filled on left join when account has no matching transactions_additional records."
+    },
+    {
+      "position": 75,
+      "feature_name": "f_ip_prefix_nuniq",
+      "dtype": "float32",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "transaction_additional_balance_geo_ip",
+      "source_dataset_tables": [
+        "data/transactions_additional/batch-*/part_*.parquet"
+      ],
+      "source_columns": [
+        "ip_address"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:493 (build_transaction_features)",
+      "time_cutoff_behavior": "Assumes extract transaction partition boundary <= 2025-06-30 (no explicit row-level ts <= cutoff filter inside loop); WINDOW_START=2025-06-01.",
+      "customer_group_leakage_considerations": "Per-account aggregation; no cross-customer label leakage.",
+      "post_outcome_leakage_considerations": "No post-outcome or freeze information referenced.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:493 (build_transaction_features): formula `nunique(/24 ip_prefix)`",
+      "known_limitations": "Zero/NaN fallback applied on merge; chunked nunique sums across 50-file batches can overcount repeated CPs/IPs across chunks."
+    },
+    {
+      "position": 76,
+      "feature_name": "f_ip_prefix_ratio",
+      "dtype": "float32",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "transaction_additional_balance_geo_ip",
+      "source_dataset_tables": [
+        "data/transactions_additional/batch-*/part_*.parquet"
+      ],
+      "source_columns": [
+        "ip_address"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:494 (build_transaction_features)",
+      "time_cutoff_behavior": "Assumes extract transaction partition boundary <= 2025-06-30 (no explicit row-level ts <= cutoff filter inside loop); WINDOW_START=2025-06-01.",
+      "customer_group_leakage_considerations": "Per-account aggregation; no cross-customer label leakage.",
+      "post_outcome_leakage_considerations": "No post-outcome or freeze information referenced.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:494 (build_transaction_features): formula `ip_prefix_nuniq / (ip_nuniq + 1)`",
+      "known_limitations": "Zero-filled on left join when account has no matching transactions_additional records."
+    },
+    {
+      "position": 77,
+      "feature_name": "f_clt_cash_fraction",
+      "dtype": "float32",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "transaction_additional_balance_geo_ip",
+      "source_dataset_tables": [
+        "data/transactions_additional/batch-*/part_*.parquet"
+      ],
+      "source_columns": [
+        "transaction_sub_type"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:497 (build_transaction_features)",
+      "time_cutoff_behavior": "Assumes extract transaction partition boundary <= 2025-06-30 (no explicit row-level ts <= cutoff filter inside loop); WINDOW_START=2025-06-01.",
+      "customer_group_leakage_considerations": "Per-account aggregation; no cross-customer label leakage.",
+      "post_outcome_leakage_considerations": "No post-outcome or freeze information referenced.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:497 (build_transaction_features): formula `count(transaction_sub_type == 'CLT_CASH') / (n + 1)`",
+      "known_limitations": "Zero-filled on left join when account has no matching transactions_additional records."
+    },
+    {
+      "position": 78,
+      "feature_name": "f_loan_txn_fraction",
+      "dtype": "float32",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "transaction_additional_balance_geo_ip",
+      "source_dataset_tables": [
+        "data/transactions_additional/batch-*/part_*.parquet"
+      ],
+      "source_columns": [
+        "transaction_sub_type"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:499 (build_transaction_features)",
+      "time_cutoff_behavior": "Assumes extract transaction partition boundary <= 2025-06-30 (no explicit row-level ts <= cutoff filter inside loop); WINDOW_START=2025-06-01.",
+      "customer_group_leakage_considerations": "Per-account aggregation; no cross-customer label leakage.",
+      "post_outcome_leakage_considerations": "No post-outcome or freeze information referenced.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:499 (build_transaction_features): formula `count(transaction_sub_type == 'LOAN') / (n + 1)`",
+      "known_limitations": "Zero-filled on left join when account has no matching transactions_additional records."
+    },
+    {
+      "position": 79,
+      "feature_name": "f_near_zero_bal_ratio",
+      "dtype": "float32",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "transaction_additional_balance_geo_ip",
+      "source_dataset_tables": [
+        "data/transactions_additional/batch-*/part_*.parquet"
+      ],
+      "source_columns": [
+        "balance_after_transaction"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:503 (build_transaction_features)",
+      "time_cutoff_behavior": "Assumes extract transaction partition boundary <= 2025-06-30 (no explicit row-level ts <= cutoff filter inside loop); WINDOW_START=2025-06-01.",
+      "customer_group_leakage_considerations": "Per-account aggregation; no cross-customer label leakage.",
+      "post_outcome_leakage_considerations": "No post-outcome or freeze information referenced.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:503 (build_transaction_features): formula `count(abs(bal) < 1000) / (n + 1)`",
+      "known_limitations": "Zero-filled on left join when account has no matching transactions_additional records."
+    },
+    {
+      "position": 80,
+      "feature_name": "f_negative_bal_ratio",
+      "dtype": "float32",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "transaction_additional_balance_geo_ip",
+      "source_dataset_tables": [
+        "data/transactions_additional/batch-*/part_*.parquet"
+      ],
+      "source_columns": [
+        "balance_after_transaction"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:504 (build_transaction_features)",
+      "time_cutoff_behavior": "Assumes extract transaction partition boundary <= 2025-06-30 (no explicit row-level ts <= cutoff filter inside loop); WINDOW_START=2025-06-01.",
+      "customer_group_leakage_considerations": "Per-account aggregation; no cross-customer label leakage.",
+      "post_outcome_leakage_considerations": "No post-outcome or freeze information referenced.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:504 (build_transaction_features): formula `count(bal < 0) / (n + 1)`",
+      "known_limitations": "Zero-filled on left join when account has no matching transactions_additional records."
+    },
+    {
+      "position": 81,
+      "feature_name": "f_balance_range",
+      "dtype": "float32",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "transaction_additional_balance_geo_ip",
+      "source_dataset_tables": [
+        "data/transactions_additional/batch-*/part_*.parquet"
+      ],
+      "source_columns": [
+        "balance_after_transaction"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:506 (build_transaction_features)",
+      "time_cutoff_behavior": "Assumes extract transaction partition boundary <= 2025-06-30 (no explicit row-level ts <= cutoff filter inside loop); WINDOW_START=2025-06-01.",
+      "customer_group_leakage_considerations": "Per-account aggregation; no cross-customer label leakage.",
+      "post_outcome_leakage_considerations": "No post-outcome or freeze information referenced.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:506 (build_transaction_features): formula `np.log1p((bal_max - bal_min).clip(0))`",
+      "known_limitations": "Zero-filled on left join when account has no matching transactions_additional records."
+    },
+    {
+      "position": 82,
+      "feature_name": "f_min_balance_raw",
+      "dtype": "float64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "transaction_additional_balance_geo_ip",
+      "source_dataset_tables": [
+        "data/transactions_additional/batch-*/part_*.parquet"
+      ],
+      "source_columns": [
+        "balance_after_transaction"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:507 (build_transaction_features)",
+      "time_cutoff_behavior": "Assumes extract transaction partition boundary <= 2025-06-30 (no explicit row-level ts <= cutoff filter inside loop); WINDOW_START=2025-06-01.",
+      "customer_group_leakage_considerations": "Per-account aggregation; no cross-customer label leakage.",
+      "post_outcome_leakage_considerations": "No post-outcome or freeze information referenced.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:507 (build_transaction_features): formula `min(balance_after_transaction.fillna(0))`",
+      "known_limitations": "Zero-filled on left join when account has no matching transactions_additional records."
+    },
+    {
+      "position": 83,
+      "feature_name": "f_geo_range",
+      "dtype": "float32",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "transaction_additional_balance_geo_ip",
+      "source_dataset_tables": [
+        "data/transactions_additional/batch-*/part_*.parquet"
+      ],
+      "source_columns": [
+        "latitude",
+        "longitude"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:511 (build_transaction_features)",
+      "time_cutoff_behavior": "Assumes extract transaction partition boundary <= 2025-06-30 (no explicit row-level ts <= cutoff filter inside loop); WINDOW_START=2025-06-01.",
+      "customer_group_leakage_considerations": "Per-account aggregation; no cross-customer label leakage.",
+      "post_outcome_leakage_considerations": "No post-outcome or freeze information referenced.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:511 (build_transaction_features): formula `Bounding box diagonal sqrt((lat_max-lat_min)^2 + (lon_max-lon_min)^2)`",
+      "known_limitations": "Zero-filled on left join when account has no matching transactions_additional records."
+    },
+    {
+      "position": 84,
+      "feature_name": "f_geo_spread_lat",
+      "dtype": "float32",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "transaction_additional_balance_geo_ip",
+      "source_dataset_tables": [
+        "data/transactions_additional/batch-*/part_*.parquet"
+      ],
+      "source_columns": [
+        "latitude"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:512 (build_transaction_features)",
+      "time_cutoff_behavior": "Assumes extract transaction partition boundary <= 2025-06-30 (no explicit row-level ts <= cutoff filter inside loop); WINDOW_START=2025-06-01.",
+      "customer_group_leakage_considerations": "Per-account aggregation; no cross-customer label leakage.",
+      "post_outcome_leakage_considerations": "No post-outcome or freeze information referenced.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:512 (build_transaction_features): formula `sqrt(var(latitude))`",
+      "known_limitations": "Zero-filled on left join when account has no matching transactions_additional records."
+    },
+    {
+      "position": 85,
+      "feature_name": "f_lat_range",
+      "dtype": "float32",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "transaction_additional_balance_geo_ip",
+      "source_dataset_tables": [
+        "data/transactions_additional/batch-*/part_*.parquet"
+      ],
+      "source_columns": [
+        "latitude"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:516 (build_transaction_features)",
+      "time_cutoff_behavior": "Assumes extract transaction partition boundary <= 2025-06-30 (no explicit row-level ts <= cutoff filter inside loop); WINDOW_START=2025-06-01.",
+      "customer_group_leakage_considerations": "Per-account aggregation; no cross-customer label leakage.",
+      "post_outcome_leakage_considerations": "No post-outcome or freeze information referenced.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:516 (build_transaction_features): formula `(lat_max - lat_min).clip(0)`",
+      "known_limitations": "Zero-filled on left join when account has no matching transactions_additional records."
+    },
+    {
+      "position": 86,
+      "feature_name": "f_lon_range",
+      "dtype": "float32",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "transaction_additional_balance_geo_ip",
+      "source_dataset_tables": [
+        "data/transactions_additional/batch-*/part_*.parquet"
+      ],
+      "source_columns": [
+        "longitude"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:517 (build_transaction_features)",
+      "time_cutoff_behavior": "Assumes extract transaction partition boundary <= 2025-06-30 (no explicit row-level ts <= cutoff filter inside loop); WINDOW_START=2025-06-01.",
+      "customer_group_leakage_considerations": "Per-account aggregation; no cross-customer label leakage.",
+      "post_outcome_leakage_considerations": "No post-outcome or freeze information referenced.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:517 (build_transaction_features): formula `(lon_max - lon_min).clip(0)`",
+      "known_limitations": "Zero-filled on left join when account has no matching transactions_additional records."
+    },
+    {
+      "position": 87,
+      "feature_name": "f_shared_counterparties",
+      "dtype": "int16",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "bipartite_graph_structural",
+      "source_dataset_tables": [
+        "data/transactions/batch-*/part_*.parquet"
+      ],
+      "source_columns": [
+        "account_id",
+        "counterparty_id"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:557 (build_graph_features)",
+      "time_cutoff_behavior": "Assumes extract transaction partition boundary <= 2025-06-30 (no explicit row-level ts <= cutoff filter inside loop); WINDOW_START=2025-06-01.",
+      "customer_group_leakage_considerations": "Unlabeled extract-wide aggregation (MCC mean or shared CP > 5 accounts) across all accounts without is_mule labels; weak transductive coupling across splits possible.",
+      "post_outcome_leakage_considerations": "No post-outcome or freeze information referenced.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:557 (build_graph_features): formula `Count of distinct counterparties connected to > 5 accounts`",
+      "known_limitations": "Zero-filled on left join when account has no matching transactions_additional records."
+    },
+    {
+      "position": 88,
+      "feature_name": "f_total_cp_connections",
+      "dtype": "int16",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "bipartite_graph_structural",
+      "source_dataset_tables": [
+        "data/transactions/batch-*/part_*.parquet"
+      ],
+      "source_columns": [
+        "account_id",
+        "counterparty_id"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:558 (build_graph_features)",
+      "time_cutoff_behavior": "Assumes extract transaction partition boundary <= 2025-06-30 (no explicit row-level ts <= cutoff filter inside loop); WINDOW_START=2025-06-01.",
+      "customer_group_leakage_considerations": "Per-account aggregation; no cross-customer label leakage.",
+      "post_outcome_leakage_considerations": "No post-outcome or freeze information referenced.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:558 (build_graph_features): formula `nunique(counterparty_id) in unique (account_id, counterparty_id) edge table`",
+      "known_limitations": "Zero/NaN fallback applied on merge; chunked nunique sums across 50-file batches can overcount repeated CPs/IPs across chunks."
+    },
+    {
+      "position": 89,
+      "feature_name": "f_graph_in_degree",
+      "dtype": "int64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "missing_generator_artifact_only",
+      "source_dataset_tables": [
+        "features/all_features_v4.parquet (origin table unverified in source)"
+      ],
+      "source_columns": [],
+      "generating_script_or_function": null,
+      "time_cutoff_behavior": "UNKNOWN (no generating script in repository)",
+      "customer_group_leakage_considerations": "UNKNOWN (no generating script to verify whether graph/novelty features were computed globally or within folds)",
+      "post_outcome_leakage_considerations": "No explicit post-flag name; generator absence prevents independent temporal-cutoff proof",
+      "provenance_status": "ARTIFACT_ONLY",
+      "provenance_evidence": "Present in frozen models/feature_cols.pkl[89] and features/all_features_v4.parquet (nulls=0); referenced downstream only in ['scripts/run_scientific_validation_and_ablation.py', 'audit/run_independent_audit_verification.py', 'experiments/meta_model_experiment.py', 'docs/model_registry_audit.md', 'explain_xai.py'] without source generation formula.",
+      "known_limitations": "Mentioned only in downstream ablation/audit/XAI/submission scripts; original builder script absent from feature_builders/."
+    },
+    {
+      "position": 90,
+      "feature_name": "f_graph_out_degree",
+      "dtype": "int64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "missing_generator_artifact_only",
+      "source_dataset_tables": [
+        "features/all_features_v4.parquet (origin table unverified in source)"
+      ],
+      "source_columns": [],
+      "generating_script_or_function": null,
+      "time_cutoff_behavior": "UNKNOWN (no generating script in repository)",
+      "customer_group_leakage_considerations": "UNKNOWN (no generating script to verify whether graph/novelty features were computed globally or within folds)",
+      "post_outcome_leakage_considerations": "No explicit post-flag name; generator absence prevents independent temporal-cutoff proof",
+      "provenance_status": "ARTIFACT_ONLY",
+      "provenance_evidence": "Present in frozen models/feature_cols.pkl[90] and features/all_features_v4.parquet (nulls=0); referenced downstream only in ['scripts/run_scientific_validation_and_ablation.py', 'audit/run_independent_audit_verification.py', 'experiments/meta_model_experiment.py', 'docs/model_registry_audit.md'] without source generation formula.",
+      "known_limitations": "Mentioned only in downstream ablation/audit/XAI/submission scripts; original builder script absent from feature_builders/."
+    },
+    {
+      "position": 91,
+      "feature_name": "f_graph_in_vol",
+      "dtype": "float64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "missing_generator_artifact_only",
+      "source_dataset_tables": [
+        "features/all_features_v4.parquet (origin table unverified in source)"
+      ],
+      "source_columns": [],
+      "generating_script_or_function": null,
+      "time_cutoff_behavior": "UNKNOWN (no generating script in repository)",
+      "customer_group_leakage_considerations": "UNKNOWN (no generating script to verify whether graph/novelty features were computed globally or within folds)",
+      "post_outcome_leakage_considerations": "No explicit post-flag name; generator absence prevents independent temporal-cutoff proof",
+      "provenance_status": "ARTIFACT_ONLY",
+      "provenance_evidence": "Present in frozen models/feature_cols.pkl[91] and features/all_features_v4.parquet (nulls=0); referenced downstream only in ['scripts/run_scientific_validation_and_ablation.py', 'audit/run_independent_audit_verification.py'] without source generation formula.",
+      "known_limitations": "Mentioned only in downstream ablation/audit/XAI/submission scripts; original builder script absent from feature_builders/."
+    },
+    {
+      "position": 92,
+      "feature_name": "f_graph_out_vol",
+      "dtype": "float64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "missing_generator_artifact_only",
+      "source_dataset_tables": [
+        "features/all_features_v4.parquet (origin table unverified in source)"
+      ],
+      "source_columns": [],
+      "generating_script_or_function": null,
+      "time_cutoff_behavior": "UNKNOWN (no generating script in repository)",
+      "customer_group_leakage_considerations": "UNKNOWN (no generating script to verify whether graph/novelty features were computed globally or within folds)",
+      "post_outcome_leakage_considerations": "No explicit post-flag name; generator absence prevents independent temporal-cutoff proof",
+      "provenance_status": "ARTIFACT_ONLY",
+      "provenance_evidence": "Present in frozen models/feature_cols.pkl[92] and features/all_features_v4.parquet (nulls=0); referenced downstream only in ['scripts/run_scientific_validation_and_ablation.py', 'audit/run_independent_audit_verification.py'] without source generation formula.",
+      "known_limitations": "Mentioned only in downstream ablation/audit/XAI/submission scripts; original builder script absent from feature_builders/."
+    },
+    {
+      "position": 93,
+      "feature_name": "f_graph_passthrough",
+      "dtype": "float64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "missing_generator_artifact_only",
+      "source_dataset_tables": [
+        "features/all_features_v4.parquet (origin table unverified in source)"
+      ],
+      "source_columns": [],
+      "generating_script_or_function": null,
+      "time_cutoff_behavior": "UNKNOWN (no generating script in repository)",
+      "customer_group_leakage_considerations": "UNKNOWN (no generating script to verify whether graph/novelty features were computed globally or within folds)",
+      "post_outcome_leakage_considerations": "No explicit post-flag name; generator absence prevents independent temporal-cutoff proof",
+      "provenance_status": "ARTIFACT_ONLY",
+      "provenance_evidence": "Present in frozen models/feature_cols.pkl[93] and features/all_features_v4.parquet (nulls=0); referenced downstream only in ['scripts/run_scientific_validation_and_ablation.py', 'audit/run_independent_audit_verification.py', 'docs/model_registry_audit.md'] without source generation formula.",
+      "known_limitations": "Mentioned only in downstream ablation/audit/XAI/submission scripts; original builder script absent from feature_builders/."
+    },
+    {
+      "position": 94,
+      "feature_name": "f_graph_fan_in",
+      "dtype": "float64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "missing_generator_artifact_only",
+      "source_dataset_tables": [
+        "features/all_features_v4.parquet (origin table unverified in source)"
+      ],
+      "source_columns": [],
+      "generating_script_or_function": null,
+      "time_cutoff_behavior": "UNKNOWN (no generating script in repository)",
+      "customer_group_leakage_considerations": "UNKNOWN (no generating script to verify whether graph/novelty features were computed globally or within folds)",
+      "post_outcome_leakage_considerations": "No explicit post-flag name; generator absence prevents independent temporal-cutoff proof",
+      "provenance_status": "ARTIFACT_ONLY",
+      "provenance_evidence": "Present in frozen models/feature_cols.pkl[94] and features/all_features_v4.parquet (nulls=0); referenced downstream only in ['scripts/run_scientific_validation_and_ablation.py', 'audit/run_independent_audit_verification.py'] without source generation formula.",
+      "known_limitations": "Mentioned only in downstream ablation/audit/XAI/submission scripts; original builder script absent from feature_builders/."
+    },
+    {
+      "position": 95,
+      "feature_name": "f_graph_fan_out",
+      "dtype": "float64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "missing_generator_artifact_only",
+      "source_dataset_tables": [
+        "features/all_features_v4.parquet (origin table unverified in source)"
+      ],
+      "source_columns": [],
+      "generating_script_or_function": null,
+      "time_cutoff_behavior": "UNKNOWN (no generating script in repository)",
+      "customer_group_leakage_considerations": "UNKNOWN (no generating script to verify whether graph/novelty features were computed globally or within folds)",
+      "post_outcome_leakage_considerations": "No explicit post-flag name; generator absence prevents independent temporal-cutoff proof",
+      "provenance_status": "ARTIFACT_ONLY",
+      "provenance_evidence": "Present in frozen models/feature_cols.pkl[95] and features/all_features_v4.parquet (nulls=0); referenced downstream only in ['scripts/run_scientific_validation_and_ablation.py', 'audit/run_independent_audit_verification.py', 'explain_xai.py'] without source generation formula.",
+      "known_limitations": "Mentioned only in downstream ablation/audit/XAI/submission scripts; original builder script absent from feature_builders/."
+    },
+    {
+      "position": 96,
+      "feature_name": "f_graph_vol_asym",
+      "dtype": "float64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "missing_generator_artifact_only",
+      "source_dataset_tables": [
+        "features/all_features_v4.parquet (origin table unverified in source)"
+      ],
+      "source_columns": [],
+      "generating_script_or_function": null,
+      "time_cutoff_behavior": "UNKNOWN (no generating script in repository)",
+      "customer_group_leakage_considerations": "UNKNOWN (no generating script to verify whether graph/novelty features were computed globally or within folds)",
+      "post_outcome_leakage_considerations": "No explicit post-flag name; generator absence prevents independent temporal-cutoff proof",
+      "provenance_status": "ARTIFACT_ONLY",
+      "provenance_evidence": "Present in frozen models/feature_cols.pkl[96] and features/all_features_v4.parquet (nulls=0); referenced downstream only in ['scripts/run_scientific_validation_and_ablation.py', 'audit/run_independent_audit_verification.py'] without source generation formula.",
+      "known_limitations": "Mentioned only in downstream ablation/audit/XAI/submission scripts; original builder script absent from feature_builders/."
+    },
+    {
+      "position": 97,
+      "feature_name": "f_graph_in_count",
+      "dtype": "int64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "missing_generator_artifact_only",
+      "source_dataset_tables": [
+        "features/all_features_v4.parquet (origin table unverified in source)"
+      ],
+      "source_columns": [],
+      "generating_script_or_function": null,
+      "time_cutoff_behavior": "UNKNOWN (no generating script in repository)",
+      "customer_group_leakage_considerations": "UNKNOWN (no generating script to verify whether graph/novelty features were computed globally or within folds)",
+      "post_outcome_leakage_considerations": "No explicit post-flag name; generator absence prevents independent temporal-cutoff proof",
+      "provenance_status": "ARTIFACT_ONLY",
+      "provenance_evidence": "Present in frozen models/feature_cols.pkl[97] and features/all_features_v4.parquet (nulls=0); referenced downstream only in ['scripts/run_scientific_validation_and_ablation.py', 'audit/run_independent_audit_verification.py'] without source generation formula.",
+      "known_limitations": "Mentioned only in downstream ablation/audit/XAI/submission scripts; original builder script absent from feature_builders/."
+    },
+    {
+      "position": 98,
+      "feature_name": "f_graph_out_count",
+      "dtype": "int64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "missing_generator_artifact_only",
+      "source_dataset_tables": [
+        "features/all_features_v4.parquet (origin table unverified in source)"
+      ],
+      "source_columns": [],
+      "generating_script_or_function": null,
+      "time_cutoff_behavior": "UNKNOWN (no generating script in repository)",
+      "customer_group_leakage_considerations": "UNKNOWN (no generating script to verify whether graph/novelty features were computed globally or within folds)",
+      "post_outcome_leakage_considerations": "No explicit post-flag name; generator absence prevents independent temporal-cutoff proof",
+      "provenance_status": "ARTIFACT_ONLY",
+      "provenance_evidence": "Present in frozen models/feature_cols.pkl[98] and features/all_features_v4.parquet (nulls=0); referenced downstream only in ['scripts/run_scientific_validation_and_ablation.py', 'audit/run_independent_audit_verification.py'] without source generation formula.",
+      "known_limitations": "Mentioned only in downstream ablation/audit/XAI/submission scripts; original builder script absent from feature_builders/."
+    },
+    {
+      "position": 99,
+      "feature_name": "f_burst_ratio",
+      "dtype": "float64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "missing_generator_artifact_only",
+      "source_dataset_tables": [
+        "features/all_features_v4.parquet (origin table unverified in source)"
+      ],
+      "source_columns": [],
+      "generating_script_or_function": null,
+      "time_cutoff_behavior": "UNKNOWN (no generating script in repository)",
+      "customer_group_leakage_considerations": "UNKNOWN (no generating script to verify whether graph/novelty features were computed globally or within folds)",
+      "post_outcome_leakage_considerations": "No explicit post-flag name; generator absence prevents independent temporal-cutoff proof",
+      "provenance_status": "ARTIFACT_ONLY",
+      "provenance_evidence": "Present in frozen models/feature_cols.pkl[99] and features/all_features_v4.parquet (nulls=0); referenced downstream only in ['scripts/run_scientific_validation_and_ablation.py', 'audit/run_independent_audit_verification.py'] without source generation formula.",
+      "known_limitations": "Mentioned only in downstream ablation/audit/XAI/submission scripts; original builder script absent from feature_builders/."
+    },
+    {
+      "position": 100,
+      "feature_name": "f_dormant_months",
+      "dtype": "float64",
+      "null_count_in_matrix": 3350,
+      "missing_pct_in_matrix": 2.0917,
+      "feature_family": "missing_generator_artifact_only",
+      "source_dataset_tables": [
+        "features/all_features_v4.parquet (origin table unverified in source)"
+      ],
+      "source_columns": [],
+      "generating_script_or_function": null,
+      "time_cutoff_behavior": "UNKNOWN (no generating script in repository)",
+      "customer_group_leakage_considerations": "UNKNOWN (no generating script to verify whether graph/novelty features were computed globally or within folds)",
+      "post_outcome_leakage_considerations": "No explicit post-flag name; generator absence prevents independent temporal-cutoff proof",
+      "provenance_status": "ARTIFACT_ONLY",
+      "provenance_evidence": "Present in frozen models/feature_cols.pkl[100] and features/all_features_v4.parquet (nulls=3350); referenced downstream only in ['scripts/run_scientific_validation_and_ablation.py', 'audit/run_independent_audit_verification.py'] without source generation formula.",
+      "known_limitations": "Mentioned only in downstream ablation/audit/XAI/submission scripts; original builder script absent from feature_builders/."
+    },
+    {
+      "position": 101,
+      "feature_name": "f_sudden_activation",
+      "dtype": "float64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "missing_generator_artifact_only",
+      "source_dataset_tables": [
+        "features/all_features_v4.parquet (origin table unverified in source)"
+      ],
+      "source_columns": [],
+      "generating_script_or_function": null,
+      "time_cutoff_behavior": "UNKNOWN (no generating script in repository)",
+      "customer_group_leakage_considerations": "UNKNOWN (no generating script to verify whether graph/novelty features were computed globally or within folds)",
+      "post_outcome_leakage_considerations": "No explicit post-flag name; generator absence prevents independent temporal-cutoff proof",
+      "provenance_status": "ARTIFACT_ONLY",
+      "provenance_evidence": "Present in frozen models/feature_cols.pkl[101] and features/all_features_v4.parquet (nulls=0); referenced downstream only in ['scripts/run_scientific_validation_and_ablation.py', 'audit/run_independent_audit_verification.py', 'explain_xai.py', 'make_submission.py'] without source generation formula.",
+      "known_limitations": "Mentioned only in downstream ablation/audit/XAI/submission scripts; original builder script absent from feature_builders/."
+    },
+    {
+      "position": 102,
+      "feature_name": "f_bal_volatility",
+      "dtype": "float64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "unknown_legacy_artifact_column",
+      "source_dataset_tables": [
+        "features/all_features_v4.parquet (origin table unknown)"
+      ],
+      "source_columns": [],
+      "generating_script_or_function": null,
+      "time_cutoff_behavior": "UNKNOWN (originating script absent from repository)",
+      "customer_group_leakage_considerations": "UNKNOWN (cannot rule out customer/group or cross-split coupling without generator code)",
+      "post_outcome_leakage_considerations": "Column name does not reference freeze/label, but absence of generator prevents independent post-outcome verification",
+      "provenance_status": "UNKNOWN_PROVENANCE",
+      "provenance_evidence": "Present ONLY in frozen models/feature_cols.pkl[102] and features/all_features_v4.parquet (nulls=0/160153). Zero code or documentation references in repository.",
+      "known_limitations": "Formula unrecoverable from repository; MUST NOT be reconstructed by guessing. Note f_bal_near_zero_v2 is null in 159,415 / 160,153 rows (99.54%) and imputed to 0.0 during inference via .fillna(0)."
+    },
+    {
+      "position": 103,
+      "feature_name": "f_bal_near_zero_v2",
+      "dtype": "float64",
+      "null_count_in_matrix": 159415,
+      "missing_pct_in_matrix": 99.5392,
+      "feature_family": "unknown_legacy_artifact_column",
+      "source_dataset_tables": [
+        "features/all_features_v4.parquet (origin table unknown)"
+      ],
+      "source_columns": [],
+      "generating_script_or_function": null,
+      "time_cutoff_behavior": "UNKNOWN (originating script absent from repository)",
+      "customer_group_leakage_considerations": "UNKNOWN (cannot rule out customer/group or cross-split coupling without generator code)",
+      "post_outcome_leakage_considerations": "Column name does not reference freeze/label, but absence of generator prevents independent post-outcome verification",
+      "provenance_status": "UNKNOWN_PROVENANCE",
+      "provenance_evidence": "Present ONLY in frozen models/feature_cols.pkl[103] and features/all_features_v4.parquet (nulls=159415/160153). Zero code or documentation references in repository.",
+      "known_limitations": "Formula unrecoverable from repository; MUST NOT be reconstructed by guessing. Note f_bal_near_zero_v2 is null in 159,415 / 160,153 rows (99.54%) and imputed to 0.0 during inference via .fillna(0)."
+    },
+    {
+      "position": 104,
+      "feature_name": "f_avg_drain_days",
+      "dtype": "float64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "missing_generator_artifact_only",
+      "source_dataset_tables": [
+        "features/all_features_v4.parquet (origin table unverified in source)"
+      ],
+      "source_columns": [],
+      "generating_script_or_function": null,
+      "time_cutoff_behavior": "UNKNOWN (no generating script in repository)",
+      "customer_group_leakage_considerations": "UNKNOWN (no generating script to verify whether graph/novelty features were computed globally or within folds)",
+      "post_outcome_leakage_considerations": "No explicit post-flag name; generator absence prevents independent temporal-cutoff proof",
+      "provenance_status": "ARTIFACT_ONLY",
+      "provenance_evidence": "Present in frozen models/feature_cols.pkl[104] and features/all_features_v4.parquet (nulls=0); referenced downstream only in ['scripts/run_scientific_validation_and_ablation.py', 'audit/run_independent_audit_verification.py'] without source generation formula.",
+      "known_limitations": "Mentioned only in downstream ablation/audit/XAI/submission scripts; original builder script absent from feature_builders/."
+    },
+    {
+      "position": 105,
+      "feature_name": "f_fast_drain_ratio",
+      "dtype": "float64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "missing_generator_artifact_only",
+      "source_dataset_tables": [
+        "features/all_features_v4.parquet (origin table unverified in source)"
+      ],
+      "source_columns": [],
+      "generating_script_or_function": null,
+      "time_cutoff_behavior": "UNKNOWN (no generating script in repository)",
+      "customer_group_leakage_considerations": "UNKNOWN (no generating script to verify whether graph/novelty features were computed globally or within folds)",
+      "post_outcome_leakage_considerations": "No explicit post-flag name; generator absence prevents independent temporal-cutoff proof",
+      "provenance_status": "ARTIFACT_ONLY",
+      "provenance_evidence": "Present in frozen models/feature_cols.pkl[105] and features/all_features_v4.parquet (nulls=0); referenced downstream only in ['scripts/run_scientific_validation_and_ablation.py', 'audit/run_independent_audit_verification.py', 'explain_xai.py', 'make_submission.py'] without source generation formula.",
+      "known_limitations": "Mentioned only in downstream ablation/audit/XAI/submission scripts; original builder script absent from feature_builders/."
+    },
+    {
+      "position": 106,
+      "feature_name": "f_geo_spread_km",
+      "dtype": "float64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "geo_ip_balance_velocity",
+      "source_dataset_tables": [
+        "data/transactions_additional/batch-*/part_*.parquet",
+        "data/transactions/batch-*/part_*.parquet"
+      ],
+      "source_columns": [
+        "latitude",
+        "longitude"
+      ],
+      "generating_script_or_function": "feature_builders/add_geo_features.py:168 (add_geo_features.main)",
+      "time_cutoff_behavior": "Assumes extract transaction partition boundary <= 2025-06-30.",
+      "customer_group_leakage_considerations": "Per-account aggregation; no label usage.",
+      "post_outcome_leakage_considerations": "No post-outcome freeze information referenced.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/add_geo_features.py:168 (add_geo_features.main): formula `sqrt((std(lat)*111)^2 + (std(lon)*111)^2)`",
+      "known_limitations": "Builder swallows per-file exceptions (`except Exception: pass`) and falls back to positional index matching if path replacement fails."
+    },
+    {
+      "position": 107,
+      "feature_name": "f_geo_lat_std",
+      "dtype": "float64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "geo_ip_balance_velocity",
+      "source_dataset_tables": [
+        "data/transactions_additional/batch-*/part_*.parquet"
+      ],
+      "source_columns": [
+        "latitude"
+      ],
+      "generating_script_or_function": "feature_builders/add_geo_features.py:169 (add_geo_features.main)",
+      "time_cutoff_behavior": "Assumes extract transaction partition boundary <= 2025-06-30.",
+      "customer_group_leakage_considerations": "Per-account aggregation; no label usage.",
+      "post_outcome_leakage_considerations": "No post-outcome freeze information referenced.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/add_geo_features.py:169 (add_geo_features.main): formula `np.std(lats)`",
+      "known_limitations": "Builder swallows per-file exceptions (`except Exception: pass`) and falls back to positional index matching if path replacement fails."
+    },
+    {
+      "position": 108,
+      "feature_name": "f_geo_lon_std",
+      "dtype": "float64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "geo_ip_balance_velocity",
+      "source_dataset_tables": [
+        "data/transactions_additional/batch-*/part_*.parquet"
+      ],
+      "source_columns": [
+        "longitude"
+      ],
+      "generating_script_or_function": "feature_builders/add_geo_features.py:170 (add_geo_features.main)",
+      "time_cutoff_behavior": "Assumes extract transaction partition boundary <= 2025-06-30.",
+      "customer_group_leakage_considerations": "Per-account aggregation; no label usage.",
+      "post_outcome_leakage_considerations": "No post-outcome freeze information referenced.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/add_geo_features.py:170 (add_geo_features.main): formula `np.std(lons)`",
+      "known_limitations": "Builder swallows per-file exceptions (`except Exception: pass`) and falls back to positional index matching if path replacement fails."
+    },
+    {
+      "position": 109,
+      "feature_name": "f_geo_unique_locs",
+      "dtype": "float64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "geo_ip_balance_velocity",
+      "source_dataset_tables": [
+        "data/transactions_additional/batch-*/part_*.parquet"
+      ],
+      "source_columns": [
+        "latitude",
+        "longitude"
+      ],
+      "generating_script_or_function": "feature_builders/add_geo_features.py:171 (add_geo_features.main)",
+      "time_cutoff_behavior": "Assumes extract transaction partition boundary <= 2025-06-30.",
+      "customer_group_leakage_considerations": "Per-account aggregation; no label usage.",
+      "post_outcome_leakage_considerations": "No post-outcome freeze information referenced.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/add_geo_features.py:171 (add_geo_features.main): formula `Count of unique (round(lat,1), round(lon,1)) pairs`",
+      "known_limitations": "Builder swallows per-file exceptions (`except Exception: pass`) and falls back to positional index matching if path replacement fails."
+    },
+    {
+      "position": 110,
+      "feature_name": "f_ip_nuniq_v2",
+      "dtype": "float64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "geo_ip_balance_velocity",
+      "source_dataset_tables": [
+        "data/transactions_additional/batch-*/part_*.parquet"
+      ],
+      "source_columns": [
+        "ip_address"
+      ],
+      "generating_script_or_function": "feature_builders/add_geo_features.py:172 (add_geo_features.main)",
+      "time_cutoff_behavior": "Assumes extract transaction partition boundary <= 2025-06-30.",
+      "customer_group_leakage_considerations": "Per-account aggregation; no label usage.",
+      "post_outcome_leakage_considerations": "No post-outcome freeze information referenced.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/add_geo_features.py:172 (add_geo_features.main): formula `Exact set size of distinct ip_address across all partitions`",
+      "known_limitations": "Builder swallows per-file exceptions (`except Exception: pass`) and falls back to positional index matching if path replacement fails."
+    },
+    {
+      "position": 111,
+      "feature_name": "f_ip_prefix_nuniq_v2",
+      "dtype": "float64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "geo_ip_balance_velocity",
+      "source_dataset_tables": [
+        "data/transactions_additional/batch-*/part_*.parquet"
+      ],
+      "source_columns": [
+        "ip_address"
+      ],
+      "generating_script_or_function": "feature_builders/add_geo_features.py:173 (add_geo_features.main)",
+      "time_cutoff_behavior": "Assumes extract transaction partition boundary <= 2025-06-30.",
+      "customer_group_leakage_considerations": "Per-account aggregation; no label usage.",
+      "post_outcome_leakage_considerations": "No post-outcome freeze information referenced.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/add_geo_features.py:173 (add_geo_features.main): formula `Exact set size of /24 IP prefixes`",
+      "known_limitations": "Builder swallows per-file exceptions (`except Exception: pass`) and falls back to positional index matching if path replacement fails."
+    },
+    {
+      "position": 112,
+      "feature_name": "f_bal_range",
+      "dtype": "float64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "geo_ip_balance_velocity",
+      "source_dataset_tables": [
+        "data/transactions_additional/batch-*/part_*.parquet"
+      ],
+      "source_columns": [
+        "balance_after_transaction"
+      ],
+      "generating_script_or_function": "feature_builders/add_geo_features.py:174 (add_geo_features.main)",
+      "time_cutoff_behavior": "Assumes extract transaction partition boundary <= 2025-06-30.",
+      "customer_group_leakage_considerations": "Per-account aggregation; no label usage.",
+      "post_outcome_leakage_considerations": "No post-outcome freeze information referenced.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/add_geo_features.py:174 (add_geo_features.main): formula `np.log1p(bal_max - bal_min)`",
+      "known_limitations": "Builder swallows per-file exceptions (`except Exception: pass`) and falls back to positional index matching if path replacement fails."
+    },
+    {
+      "position": 113,
+      "feature_name": "f_bal_std",
+      "dtype": "float64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "geo_ip_balance_velocity",
+      "source_dataset_tables": [
+        "data/transactions_additional/batch-*/part_*.parquet"
+      ],
+      "source_columns": [
+        "balance_after_transaction"
+      ],
+      "generating_script_or_function": "feature_builders/add_geo_features.py:175 (add_geo_features.main)",
+      "time_cutoff_behavior": "Assumes extract transaction partition boundary <= 2025-06-30.",
+      "customer_group_leakage_considerations": "Per-account aggregation; no label usage.",
+      "post_outcome_leakage_considerations": "No post-outcome freeze information referenced.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/add_geo_features.py:175 (add_geo_features.main): formula `np.log1p(np.std(bals))`",
+      "known_limitations": "Builder swallows per-file exceptions (`except Exception: pass`) and falls back to positional index matching if path replacement fails."
+    },
+    {
+      "position": 114,
+      "feature_name": "f_bal_cv_v2",
+      "dtype": "float64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "geo_ip_balance_velocity",
+      "source_dataset_tables": [
+        "data/transactions_additional/batch-*/part_*.parquet"
+      ],
+      "source_columns": [
+        "balance_after_transaction"
+      ],
+      "generating_script_or_function": "feature_builders/add_geo_features.py:176 (add_geo_features.main)",
+      "time_cutoff_behavior": "Assumes extract transaction partition boundary <= 2025-06-30.",
+      "customer_group_leakage_considerations": "Per-account aggregation; no label usage.",
+      "post_outcome_leakage_considerations": "No post-outcome freeze information referenced.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/add_geo_features.py:176 (add_geo_features.main): formula `np.std(bals) / (mean(abs(bals)) + 1e-9)`",
+      "known_limitations": "Builder swallows per-file exceptions (`except Exception: pass`) and falls back to positional index matching if path replacement fails."
+    },
+    {
+      "position": 115,
+      "feature_name": "f_bal_near_zero_v3",
+      "dtype": "float64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "geo_ip_balance_velocity",
+      "source_dataset_tables": [
+        "data/transactions_additional/batch-*/part_*.parquet"
+      ],
+      "source_columns": [
+        "balance_after_transaction"
+      ],
+      "generating_script_or_function": "feature_builders/add_geo_features.py:177 (add_geo_features.main)",
+      "time_cutoff_behavior": "Assumes extract transaction partition boundary <= 2025-06-30.",
+      "customer_group_leakage_considerations": "Per-account aggregation; no label usage.",
+      "post_outcome_leakage_considerations": "No post-outcome freeze information referenced.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/add_geo_features.py:177 (add_geo_features.main): formula `mean(abs(bals) < 100)`",
+      "known_limitations": "Builder swallows per-file exceptions (`except Exception: pass`) and falls back to positional index matching if path replacement fails."
+    },
+    {
+      "position": 116,
+      "feature_name": "f_bal_negative_ratio",
+      "dtype": "float64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "geo_ip_balance_velocity",
+      "source_dataset_tables": [
+        "data/transactions_additional/batch-*/part_*.parquet"
+      ],
+      "source_columns": [
+        "balance_after_transaction"
+      ],
+      "generating_script_or_function": "feature_builders/add_geo_features.py:178 (add_geo_features.main)",
+      "time_cutoff_behavior": "Assumes extract transaction partition boundary <= 2025-06-30.",
+      "customer_group_leakage_considerations": "Per-account aggregation; no label usage.",
+      "post_outcome_leakage_considerations": "No post-outcome freeze information referenced.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/add_geo_features.py:178 (add_geo_features.main): formula `mean(bals < 0)`",
+      "known_limitations": "Builder swallows per-file exceptions (`except Exception: pass`) and falls back to positional index matching if path replacement fails."
+    },
+    {
+      "position": 117,
+      "feature_name": "f_txn_bal_ratio",
+      "dtype": "float64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "geo_ip_balance_velocity",
+      "source_dataset_tables": [
+        "data/transactions_additional/batch-*/part_*.parquet",
+        "data/transactions/batch-*/part_*.parquet"
+      ],
+      "source_columns": [
+        "balance_after_transaction",
+        "amount"
+      ],
+      "generating_script_or_function": "feature_builders/add_geo_features.py:179 (add_geo_features.main)",
+      "time_cutoff_behavior": "Assumes extract transaction partition boundary <= 2025-06-30.",
+      "customer_group_leakage_considerations": "Per-account aggregation; no label usage.",
+      "post_outcome_leakage_considerations": "No post-outcome freeze information referenced.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/add_geo_features.py:179 (add_geo_features.main): formula `mean(abs(amount) / abs(bal)) for abs(bal) > 100`",
+      "known_limitations": "Builder swallows per-file exceptions (`except Exception: pass`) and falls back to positional index matching if path replacement fails."
+    },
+    {
+      "position": 118,
+      "feature_name": "f_high_bal_ratio",
+      "dtype": "float64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "geo_ip_balance_velocity",
+      "source_dataset_tables": [
+        "data/transactions_additional/batch-*/part_*.parquet",
+        "data/transactions/batch-*/part_*.parquet"
+      ],
+      "source_columns": [
+        "balance_after_transaction",
+        "amount"
+      ],
+      "generating_script_or_function": "feature_builders/add_geo_features.py:180 (add_geo_features.main)",
+      "time_cutoff_behavior": "Assumes extract transaction partition boundary <= 2025-06-30.",
+      "customer_group_leakage_considerations": "Per-account aggregation; no label usage.",
+      "post_outcome_leakage_considerations": "No post-outcome freeze information referenced.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/add_geo_features.py:180 (add_geo_features.main): formula `share(abs(amount)/abs(bal) > 0.5) over len+1`",
+      "known_limitations": "Builder swallows per-file exceptions (`except Exception: pass`) and falls back to positional index matching if path replacement fails."
+    },
+    {
+      "position": 119,
+      "feature_name": "f_smurf_ratio",
+      "dtype": "float64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "missing_generator_artifact_only",
+      "source_dataset_tables": [
+        "features/all_features_v4.parquet (origin table unverified in source)"
+      ],
+      "source_columns": [],
+      "generating_script_or_function": null,
+      "time_cutoff_behavior": "UNKNOWN (no generating script in repository)",
+      "customer_group_leakage_considerations": "UNKNOWN (no generating script to verify whether graph/novelty features were computed globally or within folds)",
+      "post_outcome_leakage_considerations": "No explicit post-flag name; generator absence prevents independent temporal-cutoff proof",
+      "provenance_status": "ARTIFACT_ONLY",
+      "provenance_evidence": "Present in frozen models/feature_cols.pkl[119] and features/all_features_v4.parquet (nulls=0); referenced downstream only in ['explain_xai.py'] without source generation formula.",
+      "known_limitations": "Mentioned only in downstream ablation/audit/XAI/submission scripts; original builder script absent from feature_builders/."
+    },
+    {
+      "position": 120,
+      "feature_name": "f_weekday_only",
+      "dtype": "float64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "missing_generator_artifact_only",
+      "source_dataset_tables": [
+        "features/all_features_v4.parquet (origin table unverified in source)"
+      ],
+      "source_columns": [],
+      "generating_script_or_function": null,
+      "time_cutoff_behavior": "UNKNOWN (no generating script in repository)",
+      "customer_group_leakage_considerations": "UNKNOWN (no generating script to verify whether graph/novelty features were computed globally or within folds)",
+      "post_outcome_leakage_considerations": "No explicit post-flag name; generator absence prevents independent temporal-cutoff proof",
+      "provenance_status": "ARTIFACT_ONLY",
+      "provenance_evidence": "Present in frozen models/feature_cols.pkl[120] and features/all_features_v4.parquet (nulls=0); referenced downstream only in ['scripts/run_scientific_validation_and_ablation.py', 'audit/run_independent_audit_verification.py'] without source generation formula.",
+      "known_limitations": "Mentioned only in downstream ablation/audit/XAI/submission scripts; original builder script absent from feature_builders/."
+    },
+    {
+      "position": 121,
+      "feature_name": "f_morning_ratio",
+      "dtype": "float64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "missing_generator_artifact_only",
+      "source_dataset_tables": [
+        "features/all_features_v4.parquet (origin table unverified in source)"
+      ],
+      "source_columns": [],
+      "generating_script_or_function": null,
+      "time_cutoff_behavior": "UNKNOWN (no generating script in repository)",
+      "customer_group_leakage_considerations": "UNKNOWN (no generating script to verify whether graph/novelty features were computed globally or within folds)",
+      "post_outcome_leakage_considerations": "No explicit post-flag name; generator absence prevents independent temporal-cutoff proof",
+      "provenance_status": "ARTIFACT_ONLY",
+      "provenance_evidence": "Present in frozen models/feature_cols.pkl[121] and features/all_features_v4.parquet (nulls=0); referenced downstream only in ['scripts/run_scientific_validation_and_ablation.py', 'audit/run_independent_audit_verification.py', 'experiments/meta_model_experiment.py'] without source generation formula.",
+      "known_limitations": "Mentioned only in downstream ablation/audit/XAI/submission scripts; original builder script absent from feature_builders/."
+    },
+    {
+      "position": 122,
+      "feature_name": "f_amount_cv",
+      "dtype": "float64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "unknown_legacy_artifact_column",
+      "source_dataset_tables": [
+        "features/all_features_v4.parquet (origin table unknown)"
+      ],
+      "source_columns": [],
+      "generating_script_or_function": null,
+      "time_cutoff_behavior": "UNKNOWN (originating script absent from repository)",
+      "customer_group_leakage_considerations": "UNKNOWN (cannot rule out customer/group or cross-split coupling without generator code)",
+      "post_outcome_leakage_considerations": "Column name does not reference freeze/label, but absence of generator prevents independent post-outcome verification",
+      "provenance_status": "UNKNOWN_PROVENANCE",
+      "provenance_evidence": "Present ONLY in frozen models/feature_cols.pkl[122] and features/all_features_v4.parquet (nulls=0/160153). Zero code or documentation references in repository.",
+      "known_limitations": "Formula unrecoverable from repository; MUST NOT be reconstructed by guessing. Note f_bal_near_zero_v2 is null in 159,415 / 160,153 rows (99.54%) and imputed to 0.0 during inference via .fillna(0)."
+    },
+    {
+      "position": 123,
+      "feature_name": "f_slow_burn",
+      "dtype": "float64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "missing_generator_artifact_only",
+      "source_dataset_tables": [
+        "features/all_features_v4.parquet (origin table unverified in source)"
+      ],
+      "source_columns": [],
+      "generating_script_or_function": null,
+      "time_cutoff_behavior": "UNKNOWN (no generating script in repository)",
+      "customer_group_leakage_considerations": "UNKNOWN (no generating script to verify whether graph/novelty features were computed globally or within folds)",
+      "post_outcome_leakage_considerations": "No explicit post-flag name; generator absence prevents independent temporal-cutoff proof",
+      "provenance_status": "ARTIFACT_ONLY",
+      "provenance_evidence": "Present in frozen models/feature_cols.pkl[123] and features/all_features_v4.parquet (nulls=0); referenced downstream only in ['scripts/run_scientific_validation_and_ablation.py', 'audit/run_independent_audit_verification.py'] without source generation formula.",
+      "known_limitations": "Mentioned only in downstream ablation/audit/XAI/submission scripts; original builder script absent from feature_builders/."
+    },
+    {
+      "position": 124,
+      "feature_name": "f_credit_debit_ratio",
+      "dtype": "float64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "transaction_behavioral",
+      "source_dataset_tables": [
+        "data/transactions/batch-*/part_*.parquet"
+      ],
+      "source_columns": [
+        "amount",
+        "txn_type"
+      ],
+      "generating_script_or_function": "feature_builders/build_features.py:446 (build_transaction_features)",
+      "time_cutoff_behavior": "Assumes extract transaction partition boundary <= 2025-06-30 (no explicit row-level ts <= cutoff filter inside loop); WINDOW_START=2025-06-01.",
+      "customer_group_leakage_considerations": "Per-account aggregation; no cross-customer label leakage.",
+      "post_outcome_leakage_considerations": "No post-outcome or freeze information referenced.",
+      "provenance_status": "SOURCE_REPRODUCIBLE",
+      "provenance_evidence": "Verified in feature_builders/build_features.py:446 (build_transaction_features): formula `sum_cr / (sum_db + 1)`",
+      "known_limitations": "Zero-filled on left join when account has no matching transactions_additional records."
+    },
+    {
+      "position": 125,
+      "feature_name": "f_passthrough_index",
+      "dtype": "float64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "unknown_legacy_artifact_column",
+      "source_dataset_tables": [
+        "features/all_features_v4.parquet (origin table unknown)"
+      ],
+      "source_columns": [],
+      "generating_script_or_function": null,
+      "time_cutoff_behavior": "UNKNOWN (originating script absent from repository)",
+      "customer_group_leakage_considerations": "UNKNOWN (cannot rule out customer/group or cross-split coupling without generator code)",
+      "post_outcome_leakage_considerations": "Column name does not reference freeze/label, but absence of generator prevents independent post-outcome verification",
+      "provenance_status": "UNKNOWN_PROVENANCE",
+      "provenance_evidence": "Present ONLY in frozen models/feature_cols.pkl[125] and features/all_features_v4.parquet (nulls=0/160153). Zero code or documentation references in repository.",
+      "known_limitations": "Formula unrecoverable from repository; MUST NOT be reconstructed by guessing. Note f_bal_near_zero_v2 is null in 159,415 / 160,153 rows (99.54%) and imputed to 0.0 during inference via .fillna(0)."
+    },
+    {
+      "position": 126,
+      "feature_name": "f_cp_novelty",
+      "dtype": "float64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "missing_generator_artifact_only",
+      "source_dataset_tables": [
+        "features/all_features_v4.parquet (origin table unverified in source)"
+      ],
+      "source_columns": [],
+      "generating_script_or_function": null,
+      "time_cutoff_behavior": "UNKNOWN (no generating script in repository)",
+      "customer_group_leakage_considerations": "UNKNOWN (no generating script to verify whether graph/novelty features were computed globally or within folds)",
+      "post_outcome_leakage_considerations": "No explicit post-flag name; generator absence prevents independent temporal-cutoff proof",
+      "provenance_status": "ARTIFACT_ONLY",
+      "provenance_evidence": "Present in frozen models/feature_cols.pkl[126] and features/all_features_v4.parquet (nulls=0); referenced downstream only in ['scripts/run_scientific_validation_and_ablation.py', 'audit/run_independent_audit_verification.py'] without source generation formula.",
+      "known_limitations": "Mentioned only in downstream ablation/audit/XAI/submission scripts; original builder script absent from feature_builders/."
+    },
+    {
+      "position": 127,
+      "feature_name": "f_txn_acceleration",
+      "dtype": "float64",
+      "null_count_in_matrix": 0,
+      "missing_pct_in_matrix": 0.0,
+      "feature_family": "missing_generator_artifact_only",
+      "source_dataset_tables": [
+        "features/all_features_v4.parquet (origin table unverified in source)"
+      ],
+      "source_columns": [],
+      "generating_script_or_function": null,
+      "time_cutoff_behavior": "UNKNOWN (no generating script in repository)",
+      "customer_group_leakage_considerations": "UNKNOWN (no generating script to verify whether graph/novelty features were computed globally or within folds)",
+      "post_outcome_leakage_considerations": "No explicit post-flag name; generator absence prevents independent temporal-cutoff proof",
+      "provenance_status": "ARTIFACT_ONLY",
+      "provenance_evidence": "Present in frozen models/feature_cols.pkl[127] and features/all_features_v4.parquet (nulls=0); referenced downstream only in ['scripts/run_scientific_validation_and_ablation.py', 'audit/run_independent_audit_verification.py', 'experiments/meta_model_experiment.py', 'docs/model_registry_audit.md', 'explain_xai.py'] without source generation formula.",
+      "known_limitations": "Mentioned only in downstream ablation/audit/XAI/submission scripts; original builder script absent from feature_builders/."
+    }
+  ]
+}
