@@ -1,0 +1,97 @@
+{
+  "manifest_version": "independent_audit_manifest_v1.0",
+  "audit_timestamp": "2026-11-24T06:47:38Z",
+  "auditor_role": "Independent ML Research Auditor & Model Governance Reviewer",
+  "evidence_artifacts": {
+    "data/train_labels.parquet": {
+      "path": "data/train_labels.parquet",
+      "exists": true,
+      "sha256": "0742a8c20ff235f5dc1a0df6a971e9939506012604b971435589552cbb0c52c0",
+      "size_bytes": 656649
+    },
+    "data/test_accounts.parquet": {
+      "path": "data/test_accounts.parquet",
+      "exists": true,
+      "sha256": "00e31e1a226dee2ff5b9389b18ab6d01c52c5e16eaadac11e40ee8ae3356c6b9",
+      "size_bytes": 437689
+    },
+    "data/serving/account_predictions.parquet": {
+      "path": "data/serving/account_predictions.parquet",
+      "exists": true,
+      "sha256": "fbc279167ebd32251e54272e57e0af543357a4a9f1d1244294bd92e6e4d7b61b",
+      "size_bytes": 1967043
+    },
+    "data/serving/account_dimension.parquet": {
+      "path": "data/serving/account_dimension.parquet",
+      "exists": true,
+      "sha256": "3600027400b2791a84041ecf681d3b5a5fb8327e65d8be43d5e25bd2f751a419",
+      "size_bytes": 11396480
+    },
+    "models/lgb_models.pkl": {
+      "path": "models/lgb_models.pkl",
+      "exists": true,
+      "sha256": "429b1435096d13c26290887e5e0dd85cdddd18f3d7ceb1fe3b183e199853d9d7",
+      "size_bytes": 14255927
+    },
+    "models/xgb_models.pkl": {
+      "path": "models/xgb_models.pkl",
+      "exists": true,
+      "sha256": "fd8b94e7863047b3d178655e4a97cd08fb6d3de45413774378f5f806efbabfdf",
+      "size_bytes": 3383153
+    },
+    "models/cb_models.pkl": {
+      "path": "models/cb_models.pkl",
+      "exists": true,
+      "sha256": "46f00241ac150ce241f765f5525e432c2bba8e48bce2b256c73be793146f2c0a",
+      "size_bytes": 1980852
+    },
+    "models/feature_cols.pkl": {
+      "path": "models/feature_cols.pkl",
+      "exists": true,
+      "sha256": "27df7fea6a683207ab1761dc8f5cdcc6ddfe8bbfc92f902088828dd37eb7a7ad",
+      "size_bytes": 2571
+    },
+    "models/model_registry.json": {
+      "path": "models/model_registry.json",
+      "exists": true,
+      "sha256": "ca291cd8e37f7f6cb03dd8ea8787ce89aca3c420423997357f40d478e864cc57",
+      "size_bytes": 3511
+    },
+    "docs/scientific_validation_and_ablation_results.json": {
+      "path": "docs/scientific_validation_and_ablation_results.json",
+      "exists": true,
+      "sha256": "e0494d8cc295015bb9e431e543e36dcaac8d00a48e7c06816f3571356d126c22",
+      "size_bytes": 9674
+    },
+    "docs/clustered_bootstrap_sensitivity_results.json": {
+      "path": "docs/clustered_bootstrap_sensitivity_results.json",
+      "exists": true,
+      "sha256": "38a99b6cf88ce91f03b30e6a2e1bb67ee3aac6736396221cb62cd9150d0e999e",
+      "size_bytes": 65852
+    },
+    "docs/decision_replay_archetype_validation.json": {
+      "path": "docs/decision_replay_archetype_validation.json",
+      "exists": true,
+      "sha256": "3363f5b5bd73083c3310307cad2fea32cfc5929f8e50148e32ef9b790307870c",
+      "size_bytes": 5492
+    },
+    "docs/verification_engine_expert_review.json": {
+      "path": "docs/verification_engine_expert_review.json",
+      "exists": true,
+      "sha256": "773fdab4247c3a86acf9e170022ee85ae698c4539aa9be3af59914ca8b310a34",
+      "size_bytes": 50373
+    },
+    "docs/final_scientific_validation_report.md": {
+      "path": "docs/final_scientific_validation_report.md",
+      "exists": true,
+      "sha256": "058ed610e781a806fbe735771826fde6ed60e6e431c1308f696aeaf07d188485",
+      "size_bytes": 25224
+    },
+    "audit/independent_audit_results.json": {
+      "path": "audit/independent_audit_results.json",
+      "exists": true,
+      "sha256": "73c96ad60a971229390e7c766e806963fe60a2c39d053fd11f8f9e5134b19e56",
+      "size_bytes": 17785
+    }
+  }
+}

@@ -1,0 +1,424 @@
+{
+  "audit_metadata": {
+    "timestamp": "2026-11-24T06:46:47Z",
+    "evaluation_standard": "RBIH NFPC Phase 2 Independent Audit Protocol",
+    "auditor_role": "Independent ML Research Auditor & Model Governance Reviewer"
+  },
+  "audits": {
+    "audit_1_pr_metrics": {
+      "audit_name": "PR Metric Reproducibility",
+      "status": "PASS",
+      "positive_class_count": 2683,
+      "total_account_count": 96091,
+      "prevalence": 0.02792145,
+      "constant_prediction_ap": 0.02792145,
+      "constant_prediction_ap_matches_prevalence": true,
+      "constant_prediction_trapezoidal_pr_auc": 0.51396072,
+      "theoretical_trapezoidal_artifact": 0.51396072,
+      "trapezoidal_matches_theoretical": true,
+      "target_permutation_ap": 0.0269,
+      "target_permutation_roc_auc": 0.49156,
+      "full_model_reported_roc_auc": 0.95274,
+      "full_model_reported_ap": 0.74281,
+      "full_model_reported_trap_pr": 0.74262,
+      "evidence_files": [
+        "data/train_labels.parquet",
+        "scripts/run_scientific_validation_and_ablation.py",
+        "docs/scientific_validation_and_ablation_results.json"
+      ],
+      "audit_finding": "Authoritative Average Precision successfully reproduced. Trapezoidal anomaly proved as (1 + pi)/2 artifact."
+    },
+    "audit_2_holdout_integrity": {
+      "audit_name": "Holdout Integrity",
+      "status": "PARTIAL",
+      "total_labeled_accounts": 96091,
+      "unlabelled_test_accounts": 64062,
+      "historical_exposure_confirmed": true,
+      "declared_untouched_holdout_exists": false,
+      "reason_for_partial": "All 96,091 labeled accounts were in the training set during iterative feature engineering, hotspot definitions, and threshold searches. No pre-committed, untouched labeled holdout exists. Carving a customer-grouped split post-hoc cannot be certified as an untouched holdout.",
+      "external_validation_requirements": [
+        "RBIH NFPC Phase 3 ground-truth labels for the 64,062 test accounts",
+        "Post-cutoff temporal cohort (transactions strictly after July 1, 2025)",
+        "External institutional bank ledger extract unseen during development"
+      ],
+      "evidence_files": [
+        "data/train_labels.parquet",
+        "data/test_accounts.parquet",
+        "train_model.py",
+        "feature_pipeline.py"
+      ],
+      "audit_finding": "PARTIAL grade correctly maintained. Zero false untouched holdouts claimed."
+    },
+    "audit_3_feature_ablation": {
+      "audit_name": "Feature Ablation & Fold Variance",
+      "status": "PASS",
+      "group_disjointness_verified": true,
+      "feature_counts": {
+        "behavioral": 58,
+        "temporal": 28,
+        "relational": 17,
+        "demographic_kyc": 25,
+        "total_sum": 128
+      },
+      "fold_level_metrics": [
+        {
+          "fold": 1,
+          "n_val": 19228,
+          "mules": 519,
+          "roc_auc": 0.95838,
+          "average_precision": 0.80374,
+          "f1_at_0_46": 0.81569
+        },
+        {
+          "fold": 2,
+          "n_val": 19212,
+          "mules": 544,
+          "roc_auc": 0.94295,
+          "average_precision": 0.68654,
+          "f1_at_0_46": 0.76336
+        },
+        {
+          "fold": 3,
+          "n_val": 19212,
+          "mules": 518,
+          "roc_auc": 0.94995,
+          "average_precision": 0.7124,
+          "f1_at_0_46": 0.77996
+        },
+        {
+          "fold": 4,
+          "n_val": 19215,
+          "mules": 524,
+          "roc_auc": 0.95825,
+          "average_precision": 0.74414,
+          "f1_at_0_46": 0.77615
+        },
+        {
+          "fold": 5,
+          "n_val": 19224,
+          "mules": 578,
+          "roc_auc": 0.95327,
+          "average_precision": 0.7588,
+          "f1_at_0_46": 0.79114
+        }
+      ],
+      "fold_level_summary": {
+        "roc_auc_mean": 0.95256,
+        "roc_auc_std": 0.00644,
+        "ap_mean": 0.74112,
+        "ap_std": 0.04485,
+        "f1_mean": 0.78526,
+        "f1_std": 0.01969
+      },
+      "pooled_oof_roc_auc": 0.95078,
+      "pooled_oof_ap": 0.7463,
+      "incremental_lifts_verified": {
+        "temporal_alone_lift": {
+          "comparison": "B (Beh + Temp) vs A (Beh)",
+          "features_added": 28,
+          "delta_roc_auc": 0.06625,
+          "delta_average_precision": 0.26909,
+          "delta_best_f1": 0.26001,
+          "delta_recall_top_1pct": 0.04883
+        },
+        "relational_alone_lift": {
+          "comparison": "C (Beh + Rel) vs A (Beh)",
+          "features_added": 17,
+          "delta_roc_auc": 0.06793,
+          "delta_average_precision": 0.27355,
+          "delta_best_f1": 0.27562,
+          "delta_recall_top_1pct": 0.04659
+        },
+        "joint_temp_and_rel_lift": {
+          "comparison": "D (Beh + Temp + Rel) vs A (Beh)",
+          "features_added": 45,
+          "delta_roc_auc": 0.08142,
+          "delta_average_precision": 0.32973,
+          "delta_best_f1": 0.33177,
+          "delta_recall_top_1pct": 0.04808
+        },
+        "relational_over_temporal_lift": {
+          "comparison": "D (Beh + Temp + Rel) vs B (Beh + Temp)",
+          "features_added": 17,
+          "delta_roc_auc": 0.01517,
+          "delta_average_precision": 0.06064,
+          "delta_best_f1": 0.07176,
+          "delta_recall_top_1pct": -0.00075
+        },
+        "demographics_lift": {
+          "comparison": "E (Full 128) vs D (Beh + Temp + Rel)",
+          "features_added": 25,
+          "delta_roc_auc": 0.00161,
+          "delta_average_precision": 0.00802,
+          "delta_best_f1": 0.00359,
+          "delta_recall_top_1pct": 0.00336
+        }
+      },
+      "terminology_distinction": "Incremental relational contribution refers to adding graph features to behavioral/temporal features (Delta ROC = +0.06793 over Beh; Delta ROC = +0.01517 over Beh+Temp). It must NOT be conflated with a standalone relational-only model.",
+      "evidence_files": [
+        "models/feature_cols.pkl",
+        "models/lgb_models.pkl",
+        "models/xgb_models.pkl",
+        "models/cb_models.pkl",
+        "docs/scientific_validation_and_ablation_results.json"
+      ],
+      "audit_finding": "Feature disjointness verified. Fold-level variance evaluated across 5 customer folds."
+    },
+    "audit_4_sensitivity_benchmark": {
+      "audit_name": "Sensitivity Benchmark",
+      "status": "PASS",
+      "accounts_per_tier": 25,
+      "total_accounts_sampled": 100,
+      "total_scenarios_evaluated": 60000,
+      "population_tier_weights": {
+        "LOW": 0.9664,
+        "CRITICAL": 0.0198,
+        "MEDIUM": 0.0078,
+        "HIGH": 0.006
+      },
+      "unweighted_sample_mean_vol_retention": 84.41,
+      "population_weighted_mean_vol_retention": 94.43,
+      "stratum_comparison_table": {
+        "CRITICAL": {
+          "population_count": 3165,
+          "population_weight_pct": 1.98,
+          "sample_accounts": 25,
+          "volume_retention_mean": 81.79,
+          "clustered_95_ci": [
+            73.12,
+            89.62
+          ],
+          "naive_95_ci": [
+            80.29,
+            83.29
+          ],
+          "ci_width_ratio": 5.5,
+          "rank_stability_pct": 80.0
+        },
+        "HIGH": {
+          "population_count": 967,
+          "population_weight_pct": 0.6,
+          "sample_accounts": 25,
+          "volume_retention_mean": 75.92,
+          "clustered_95_ci": [
+            67.25,
+            83.46
+          ],
+          "naive_95_ci": [
+            74.31,
+            77.53
+          ],
+          "ci_width_ratio": 5.03,
+          "rank_stability_pct": 60.0
+        },
+        "MEDIUM": {
+          "population_count": 1249,
+          "population_weight_pct": 0.78,
+          "sample_accounts": 25,
+          "volume_retention_mean": 85.05,
+          "clustered_95_ci": [
+            79.98,
+            89.51
+          ],
+          "naive_95_ci": [
+            84.16,
+            85.95
+          ],
+          "ci_width_ratio": 5.32,
+          "rank_stability_pct": 80.0
+        },
+        "LOW": {
+          "population_count": 154772,
+          "population_weight_pct": 96.64,
+          "sample_accounts": 25,
+          "volume_retention_mean": 94.88,
+          "clustered_95_ci": [
+            92.79,
+            96.74
+          ],
+          "naive_95_ci": [
+            94.52,
+            95.24
+          ],
+          "ci_width_ratio": 5.49,
+          "rank_stability_pct": 100.0
+        }
+      },
+      "the_20pct_cliff_analysis": "Audited src/services/sensitivity.py lines 193-208. RankStabilityStatus.STABLE requires: abs(degree_delta) <= 15.0 and vol_retention >= 75.0. At 20% edge masking, expected degree loss is 20.0%, which exceeds the 15.0% threshold. The cliff is a deterministic classification threshold boundary effect of the 15% rule cutoff, not a chaotic collapse of model scoring (as model scores remain 100% invariant).",
+      "synthetic_vs_real_world_distinction": "Uniform simulated edge masking tests algorithmic robustness under missing links. It must NOT be extrapolated into claims about factual banking ledger completeness, which is bounded by institutional clearing networks (NPCI UPI / NEFT) and bank ledger boundaries.",
+      "evidence_files": [
+        "docs/clustered_bootstrap_sensitivity_results.json",
+        "src/services/sensitivity.py",
+        "scripts/run_clustered_bootstrap_sensitivity.py"
+      ],
+      "audit_finding": "Account-clustered bootstrap verified (5.0-5.8x wider uncertainty). Population-weighted aggregate calculated."
+    },
+    "audit_5_verification_engine": {
+      "audit_name": "Verification Engine Review",
+      "status": "PARTIAL",
+      "accounts_audited": 15,
+      "actions_audited": 41,
+      "tier1_automated_rules": {
+        "status": "PASS",
+        "description": "Rule trigger conditions, evidence IDs, deduplication, and schema validation",
+        "duplicate_rate": 0.0,
+        "unsupported_rate": 0.0,
+        "evidence_linkage_rate": 1.0
+      },
+      "tier2_internal_engineering": {
+        "status": "PASS",
+        "description": "Internal engineering review of permissions, role segregation, and institutional banking sources (CBS, C-KYC, NCRP 1930)",
+        "grounded_sources_verified": true
+      },
+      "tier3_external_human_assessment": {
+        "status": "PARTIAL",
+        "description": "Formal double-blind evaluation by independent external bank AML compliance officers",
+        "conducted": false,
+        "audit_downgrade_note": "DOWNGRADE NOTICE: The previous sprint claimed PASS on verification review based on internal domain-perspective assessment. Because no external independent banking officer sign-off exists, this criterion is downgraded to PARTIAL / PENDING EXTERNAL HUMAN REVIEW. Operational time-savings remain strictly disclaimed."
+      },
+      "evidence_files": [
+        "docs/verification_engine_expert_review.json",
+        "src/services/verification.py",
+        "scripts/run_verification_engine_evaluation.py"
+      ],
+      "audit_finding": "Rule logic and source grounding PASS. External human assessment downgraded to PARTIAL (pending external user study)."
+    },
+    "audit_6_decision_replay": {
+      "audit_name": "Decision Replay Multi-Archetype",
+      "status": "PASS",
+      "distinct_archetype_count": 6,
+      "strictly_distinct_account_ids_verified": true,
+      "archetype_reconstructions": {
+        "Normal_Savings": {
+          "account_id": "ACCT_159056",
+          "description": "Standard Active Retail Savings Account",
+          "bit_identical_inputs": true,
+          "bit_identical_outputs": true,
+          "tier_policy_match": true,
+          "execution_time_ms": 49.12,
+          "floating_point_tolerance": 1e-06,
+          "overall_status": "PASS"
+        },
+        "Critical_Burst_Mule": {
+          "account_id": "ACCT_156301",
+          "description": "High-Velocity Burst Smurfing Mule Account",
+          "bit_identical_inputs": true,
+          "bit_identical_outputs": true,
+          "tier_policy_match": true,
+          "execution_time_ms": 19.06,
+          "floating_point_tolerance": 1e-06,
+          "overall_status": "PASS"
+        },
+        "Commercial_Current": {
+          "account_id": "ACCT_006862",
+          "description": "Commercial / Current Enterprise Account",
+          "bit_identical_inputs": true,
+          "bit_identical_outputs": true,
+          "tier_policy_match": true,
+          "execution_time_ms": 18.04,
+          "floating_point_tolerance": 1e-06,
+          "overall_status": "PASS"
+        },
+        "Unresolved_Endpoints": {
+          "account_id": "ACCT_073424",
+          "description": "Account Transacting with Unmapped CBS Endpoints (Distinct)",
+          "bit_identical_inputs": true,
+          "bit_identical_outputs": true,
+          "tier_policy_match": true,
+          "execution_time_ms": 17.57,
+          "floating_point_tolerance": 1e-06,
+          "overall_status": "PASS"
+        },
+        "Dormant_Low_Balance": {
+          "account_id": "ACCT_003324",
+          "description": "Dormant / Minimal Transaction Evidence Account",
+          "bit_identical_inputs": true,
+          "bit_identical_outputs": true,
+          "tier_policy_match": true,
+          "execution_time_ms": 18.05,
+          "floating_point_tolerance": 1e-06,
+          "overall_status": "PASS"
+        },
+        "High_Txn_Volume": {
+          "account_id": "ACCT_097111",
+          "description": "High Historical Transaction Volume Account",
+          "bit_identical_inputs": true,
+          "bit_identical_outputs": true,
+          "tier_policy_match": true,
+          "execution_time_ms": 17.56,
+          "floating_point_tolerance": 1e-06,
+          "overall_status": "PASS"
+        }
+      },
+      "tamper_detection_audit": {
+        "input_feature_tampering_detected": true,
+        "output_score_tampering_detected": true,
+        "artifact_manifest_tampering_detected": true,
+        "missing_artifact_handling_detected": true
+      },
+      "exact_vs_tolerance_distinction": "RFC-8785 canonical JSON bytes and SHA-256 digests achieve EXACT bit-identical equality. Floating-point values are sanitized to 6 decimal places to prevent IEEE-754 precision drift across platforms.",
+      "evidence_files": [
+        "src/services/replay.py",
+        "tests/test_decision_replay.py",
+        "docs/decision_replay_archetype_validation.json"
+      ],
+      "audit_finding": "All 6 strictly distinct archetypes reproduced bit-identically. All 4 tamper attacks detected."
+    },
+    "audit_7_model_registry": {
+      "audit_name": "Model Registry Reconciliation",
+      "status": "PASS",
+      "registry_version": "model_registry_v2.1_authoritative",
+      "authoritative_model": "v7_GBDT_Ensemble",
+      "reconciled_metrics": {
+        "lightgbm_standalone_cv_roc_auc": 0.95274,
+        "ensemble_oof_roc_auc": 0.95078,
+        "reconciliation_explanation": "The repository previously cited two closely aligned ROC-AUC figures: 0.95274 and 0.95078. These metrics represent two distinct evaluation scopes: 1. 0.95274 represents the single-model LightGBM 5-fold cross-validation mean ROC-AUC on the 128 leakage-free features. 2. 0.95078 represents the full 3-model weighted ensemble (LightGBM 0.60 + XGBoost 0.35 + CatBoost 0.05) out-of-fold blended prediction ROC-AUC across all 96,091 training accounts after score calibration. Both figures are empirically verified, reproducible, and valid within their respective definitions."
+      },
+      "ranking_vs_calibration_separation": {
+        "discrimination_ranking_metric": "Out-of-Fold ROC-AUC: 0.95078, Average Precision: 0.74630",
+        "probabilistic_calibration_metric": "Power Calibration (param=0.85), Expected Calibration Error (ECE): 0.00531, Brier Score: 0.01002"
+      },
+      "artifact_hash_verification": {
+        "lgb_models.pkl": {
+          "sha256": "429b1435096d13c26290887e5e0dd85cdddd18f3d7ceb1fe3b183e199853d9d7",
+          "matches_registry": true
+        },
+        "xgb_models.pkl": {
+          "sha256": "fd8b94e7863047b3d178655e4a97cd08fb6d3de45413774378f5f806efbabfdf",
+          "matches_registry": true
+        },
+        "cb_models.pkl": {
+          "sha256": "46f00241ac150ce241f765f5525e432c2bba8e48bce2b256c73be793146f2c0a",
+          "matches_registry": true
+        },
+        "feature_cols.pkl": {
+          "sha256": "27df7fea6a683207ab1761dc8f5cdcc6ddfe8bbfc92f902088828dd37eb7a7ad",
+          "matches_registry": true
+        },
+        "ensemble_weights.pkl": {
+          "sha256": "95d9696228e73fa627800356e402c4ca55dbf1a94cbccf6b6ebf32ebfa2e6eb0",
+          "matches_registry": true
+        },
+        "best_threshold.pkl": {
+          "sha256": "eb8a9aef66bf386390319a2e158516fb14cfc0a32192a0cdc96a452e0b27d756",
+          "matches_registry": true
+        },
+        "score_transform.pkl": {
+          "sha256": "9441f2a419b3167e0d940bf01befb1238fbed6df086902c505a29a307e13c74b",
+          "matches_registry": true
+        }
+      },
+      "all_artifact_hashes_verified": true,
+      "serving_predictions_row_count": 160153,
+      "serving_predictions_verified": true,
+      "evidence_files": [
+        "models/model_registry.json",
+        "models/lgb_models.pkl",
+        "models/xgb_models.pkl",
+        "models/cb_models.pkl",
+        "data/serving/account_predictions.parquet"
+      ],
+      "audit_finding": "Model registry verified. Physical artifact hashes match 100%. Ranking discrimination separated from calibration."
+    }
+  }
+}
