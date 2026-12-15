@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: mulex-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-mulex}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in environment or .env}
+      POSTGRES_DB: ${POSTGRES_DB:-mulex}
+    ports:
+      - "5432:5432"
+    volumes:
+      - mulex_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-mulex} -d ${POSTGRES_DB:-mulex}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  backend:
+    build: .
+    container_name: mulex-backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models:ro
+      - ./output:/app/output
+      - ./configs:/app/configs:ro
+    environment:
+      - ENVIRONMENT=production
+      - LOG_LEVEL=INFO
+      - HOST=0.0.0.0
+      - PORT=8000
+      - DATABASE_URL=postgresql+psycopg://${POSTGRES_USER:-mulex}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-mulex}
+      - JWT_SECRET_KEY=${JWT_SECRET_KEY:?Set strong JWT_SECRET_KEY in environment or .env}
+      - AUTH_ENFORCE_READ_ENDPOINTS=true
+    restart: unless-stopped
+
+volumes:
+  mulex_pgdata:
