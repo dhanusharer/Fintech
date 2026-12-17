@@ -1,24 +1,22 @@
 """
-pipeline.py - AML Mule Detection Full Pipeline
-==============================================
-Single command to run the full workflow end to end.
+pipeline.py - AML Mule Detection Full Pipeline [LEGACY / DEPRECATED ENTRYPOINT]
+=============================================================================
+SAFETY & DEPRECATION NOTICE (Phase 0.5A):
+  DO NOT EXECUTE THIS SCRIPT AGAINST ACTIVE PRODUCTION/SERVING ARTIFACTS.
+  This legacy orchestrator invokes `train_model.py`, which uses non-grouped
+  `StratifiedKFold`, pseudo-labeling, and does NOT strip the 4 post-flag
+  freeze features (`f_account_frozen`, `f_ever_frozen`, `f_freeze_unfreeze`,
+  `f_days_frozen`). Additionally, active `features/all_features_v4.parquet`
+  contains historical v3/v4 columns whose builder scripts are absent from
+  `feature_builders/`.
 
-Usage:
+  Canonical active model-training script (do NOT run without governance review):
+      python scripts/retrain_leakage_free_ensemble.py
+
+Original Usage:
     python pipeline.py
     python pipeline.py --from 3
     python pipeline.py --skip-features
-
-Steps:
-    1. feature_builders.build_features          - base transaction + static features
-    2. feature_builders.add_advanced_features   - burst, velocity, graph centrality
-    3. feature_builders.add_geo_features        - geo, IP, balance velocity
-    4. feature_builders.build_cp_features_final - label-free counterparty features
-    5. feature_builders.add_label_features      - branch label features -> all_features_v4
-    6. train_model.py             - pass 1, generate OOF scores
-    7. feature_builders.build_network_features  - OOF-based network features
-    8. train_model.py             - pass 2, train final models
-    9. make_submission.py         - generate submission.csv
-    10. explain_xai.py            - generate XAI outputs
 """
 
 import argparse

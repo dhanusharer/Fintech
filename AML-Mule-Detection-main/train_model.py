@@ -1,6 +1,18 @@
 """
-AML Mule Detection - Model Training v7
-======================================
+AML Mule Detection - Model Training v7 [LEGACY / DEPRECATED TRAINING PATH]
+==========================================================================
+SAFETY & DEPRECATION NOTICE (Phase 0.5A):
+  DO NOT EXECUTE THIS SCRIPT TO REGENERATE ACTIVE `models/*.pkl`.
+  Unlike the canonical active pipeline (`scripts/retrain_leakage_free_ensemble.py`),
+  this legacy script:
+    1. Uses `StratifiedKFold` instead of customer-grouped `StratifiedGroupKFold(customer_id)`.
+    2. Does NOT exclude the 4 post-outcome freeze features (`f_account_frozen`,
+       `f_ever_frozen`, `f_freeze_unfreeze`, `f_days_frozen`).
+    3. Retains `f_branch_mule_rate_v2` / `f_branch_is_hotspot_v2` computed globally
+       and overwrites LightGBM models with test-set pseudo-labeling.
+
+  Canonical active training command: `python scripts/retrain_leakage_free_ensemble.py`
+
 Key upgrades over v6:
 1. Optimises F1 using the competition-style fixed score grid
 2. Searches score transforms that improve grid-F1 without giving up AUC
