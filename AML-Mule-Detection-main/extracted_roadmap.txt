@@ -1,0 +1,650 @@
+MULE-X
+Product DifferentiationStrategy & Revised Roadmap
+From a mule-risk dashboard to an evidence-quality and observability intelligence layer
+STRATEGIC DECISION DOCUMENT  |  VERSION 1.0  |  23 NOVEMBER 2026
+Recommended strategic direction
+Position MULE-X as a model-agnostic alert-investigation and evidence-quality layer. For each mule-risk alert, it should show what the available data supports, what remains unresolved or unobservable, how conclusions behave under controlled visibility-loss scenarios, and which next verification step is justified.
+Decision in one sentence
+Do not compete by adding another risk model, graph canvas or generic AML dashboard; compete by making the limits and reliability of investigative evidence measurable, reproducible and operationally useful.
+1. Executive recommendation
+MULE-X has a credible technical foundation: the team reports a working FastAPI backend, a 160,153-account serving index, transaction and counterparty audits, a typed relationship graph, a React dashboard and server-side account triage. The next phase should not simply add more screens. It should redirect the product around one narrow job that can be tested with the available dataset.
+The product thesis
+Given an existing mule-risk alert and a bounded set of bank records, MULE-X prepares a reproducible evidence pack that separates observed facts, derived indicators, model inferences and unknowns; quantifies the dataset-observed relationship coverage; tests how findings change under controlled missing-link scenarios; and recommends the next verification step that the available evidence actually justifies.
+What changes from the existing plan
+Existing plan emphasis
+Revised plan emphasis
+Decision
+Dashboard, risk queue and account score
+Alert-to-evidence workflow; keep dashboard as entry point
+Retain, but make it supporting UI
+Generic graph visualisation
+Typed relationships plus explicit observability and sensitivity metadata
+Reframe and measure
+Evidence cards and SHAP explanations
+Evidence assertions with source references, time cutoffs and provenance
+Upgrade
+Generic next-action recommendations
+Deterministic verification actions triggered by identifiable data gaps
+Constrain and validate
+More ML/GNN models
+Leakage-safe baseline, controlled ablations and missingness stress tests
+Defer model expansion
+Case management and PDF exports
+Reproducible assessment snapshot and audit-ready evidence manifest
+Build after contracts and persistence
+Critical qualification
+The proposed pillars are not individually unique. Oracle Nexus publicly describes evidence gathering, entity correlation, recommended next actions, investigation narratives and governed case workflows. Neo4j GraphAware publicly describes graph-based financial-crime detection, investigation context and evidence provenance. RBIH MuleHunter documentation describes account-level features, model development, rules, monitoring and retraining. Therefore, MULE-X must not claim that evidence gathering, graph analytics or next-best-action is new. [1][2][3]
+The differentiator is a focused, measurable combination and operating contract: show exactly what is observable in the supplied data, prevent unsupported conclusions, quantify sensitivity to simulated visibility loss, and make each recommended verification action traceable to a specific information gap. This is a product hypothesis, not a proven market-first claim.
+2. Market reality and competitive positioning
+The competitive bar is already high. Public product descriptions show that established providers cover many capabilities in the current MULE-X roadmap. Public vendor pages are evidence of marketed capabilities, not independent proof of effectiveness in every deployment. The comparison below should guide positioning, not be treated as a complete feature audit.
+Reference solution
+Publicly described capabilities
+Implication for MULE-X
+RBIH MuleHunter.ai
+Mule-account detection lifecycle; data preparation; account/transaction features; model development; business rules; indicators; operations; monitoring and retraining. [1]
+Do not position MULE-X as a replacement detector or claim basic feature engineering/risk scoring as new.
+Oracle Nexus / AI Investigator
+Shared entity intelligence; evidence gathering; behaviour summaries; entity correlation; next-action recommendations; narrative preparation; case workflows and governance. [2]
+Evidence packs, next actions and case management alone are not enough differentiation.
+Neo4j GraphAware Financial Crime Intelligence
+Graph-native fraud patterns; connected investigation alerts; relationship tracing; evidence provenance and decision reconstruction. [3]
+A graph explorer and evidence lineage are table stakes for a graph-centric pitch.
+Karnataka Grameena Bank EFRM RFP (July 2026)
+Requirements include mule scoring, monitoring, investigation, network analysis, cross-channel/customer/account data, device/IP/location and complaint/beneficiary linkages, plus future integration with MuleHunter where authorised. [4]
+A realistic bank procurement scope already expects broad integrated fraud tooling. MULE-X should be narrower and augment existing systems.
+Public research on the RBIH NFPC dataset
+An October 2026 preprint reports heterogeneous relational learning and time-aware account-level modelling on this dataset. [5]
+GNNs and generic relational modelling on this exact dataset are not a defensible novelty claim by themselves.
+Positioning decision
+Recommended category
+Model-agnostic alert investigation and evidence-quality layer for mule-risk workflows under bounded or incomplete data visibility.
+Primary user hypothesis: AML/fraud investigators and model-validation analysts who receive alerts from an existing detection system and need to decide what can be substantiated from available account, transaction and relationship data. The initial target is a research prototype for single-institution historical data, not a cross-bank production service.
+What MULE-X is not
+Not a MuleHunter replacement, and no direct MuleHunter integration should be claimed unless a documented, authorised interface exists.
+Not a real-time transaction interdiction or account-freezing system.
+Not a full cross-bank graph: the current dataset does not reveal complete downstream activity of external counterparties.
+Not a regulatory reporting or legal decision engine.
+Not a generic AI chatbot for AML analysts.
+3. The differentiated product concept
+North-star user question
+North-star question
+When an account is flagged, what can we actually support from the available records, what remains unknown, how sensitive are our findings to missing relationships, and what should an investigator verify next?
+Five product pillars
+Pillar
+What it does
+What makes it useful
+MVP definition
+1. Evidence ledger
+Represents each investigative assertion as observed, derived, model-inferred or unknown, with record references and transformation lineage.
+Prevents a feature attribution or heuristic from being presented as a fact.
+Every displayed evidence item has a type, time window, source reference or explicit reason no source reference is available, version and caveat.
+2. Relationship observability profile
+Quantifies what the dataset contains and how identifiers/relationships are resolved.
+Makes data visibility limits explicit instead of implying the graph is complete.
+Per-account counts/shares by verified internal, unresolved account-like, domestic external and foreign endpoint; denominators stated.
+3. Visibility sensitivity lab
+Recomputes graph-derived context under controlled edge/identity masking scenarios.
+Shows whether a network-derived finding is stable or fragile under simulated missingness.
+Baseline plus random and targeted masking scenarios; report deltas and ranking stability. Never call it probability of hidden activity.
+4. Next verification engine
+Maps a documented data gap to a concrete, deterministic verification step.
+Turns the dossier into a useful investigation sequence instead of another chart.
+Rule-based recommendations only; each has trigger, reason, supporting references, required source and owner/action type.
+5. Decision replay
+Reconstructs an assessment as-of a given cutoff using immutable dataset/model/feature/policy identifiers.
+Allows reviewers to understand why a historical score or conclusion appeared.
+Replay manifest and deterministic regeneration for selected account assessments.
+The central UX model
+Panel
+Question answered
+Do not conflate with
+Risk
+How did the model rank this account under a specific model/version/cutoff?
+Evidence strength or probability unless calibrated.
+Evidence
+Which underlying records support each displayed finding?
+SHAP attribution or general model importance.
+Observability
+Which relevant fields and relationship classes are present/resolved in this dataset?
+Completeness of the true real-world network.
+Sensitivity
+How do graph-derived findings change under explicitly simulated missingness?
+A calibrated confidence score.
+Next verification
+What concrete data check could reduce a specific known gap?
+An instruction to freeze, report or accuse an account.
+4. Data-grounded scope and constraints
+The following are project-team findings from the uploaded Phase 1.2 audit report; they are treated as reported empirical results, not independently re-run in this document.
+Reported fact
+Value
+Correct interpretation
+Accounts in serving dataset
+160,153
+Account universe represented in this extract.
+Transactions audited
+397,875,323
+Historical records processed in the team audit; not proof of complete bank-wide visibility.
+Distinct counterparty IDs
+140,957
+Namespace catalogue in available transaction records.
+Account-formatted counterparty IDs
+34,273
+A syntactic category, not automatically a verified account.
+Mapped to accounts table
+27,446 (80.08% of account-formatted IDs)
+Identifier match within this dataset.
+Unmapped account-formatted IDs
+6,827 (19.92% of account-formatted IDs)
+Unresolved endpoints; do not infer they are closed, dormant or settlement accounts.
+Domestic external CP IDs
+105,683
+External endpoint identifiers; downstream transaction paths are not present unless separately observed.
+Foreign endpoint IDs
+1,000
+Foreign endpoint class in the extract.
+Negative amount records
+1,960,227
+Signed postings requiring transaction-type-aware semantics.
+The 80.08% figure must be labelled “account-formatted counterparty identifier match rate” or similar. It is not “80.08% of the true transaction network observed.” The dataset does not provide a denominator for all real-world counterparties or all downstream paths.
+What we can and cannot measure
+Can measure from current extract, if fields are validated
+Cannot establish from current extract alone
+Share/count of observed counterparty IDs that match account_dimension.
+Completeness of the real-world bank/customer network.
+Share/count of transaction records or amount associated with each endpoint class.
+All downstream transactions of external merchants or foreign endpoints.
+Presence/nullness/validity of specific fields in each source.
+The true reason an account-like ID is absent from accounts.parquet.
+Source-record traceability of our derived assertions.
+Whether an anomaly interval is the actual start/end of suspicious behaviour without interval ground truth.
+Sensitivity of computed graph features to controlled edge masking.
+The actual pattern of missing edges in the real network unless independently observed.
+Data prerequisites
+Freeze a dataset manifest with file checksums, schema version, extract date and transformation version.
+Verify transaction-to-additional-table join coverage and duplicate semantics before citing source records.
+Document amount sign, debit/credit and reversal interpretation at transaction-code level; preserve raw signed amount.
+Keep all labels and post-investigation fields out of inference and evidence features unless explicitly used only for offline evaluation.
+Do not invent suspicious start/end intervals. Use candidate anomaly windows until valid interval ground truth and metric protocol are confirmed.
+5. Technical design: make the differentiator concrete
+5.1 Evidence assertion contract
+Do not store evidence as free-form strings. Each card/claim should be a typed assertion with a source trail and explicit epistemic status.
+Field
+Purpose / requirement
+assertion_id
+Stable identifier for the evidence item.
+account_id / assessment_id
+Entity and assessment to which it belongs.
+assertion_type
+OBSERVED_FACT, DERIVED_INDICATOR, MODEL_INFERENCE, UNKNOWN, or DATA_GAP.
+claim_code / title
+Controlled, versioned vocabulary; avoid unbounded free text.
+value + unit
+Machine-readable observed/derived value.
+observation_window
+Start/end and timezone; distinguishes event time from processing time.
+source_refs
+One or more source table/file/partition/transaction identifiers, where available.
+transformation_id
+Feature/rule/query version used to derive the item.
+identity_resolution_status
+VERIFIED_INTERNAL, UNRESOLVED, EXTERNAL, FOREIGN, NOT_APPLICABLE.
+limitations
+What cannot be inferred from this evidence.
+created_at + snapshot_id
+Reproducibility and point-in-time context.
+MVP rule
+No investigator-facing factual claim should be shown without a provenance path or an explicit label explaining why the source is unavailable. Model inferences and heuristics must be visibly distinct from observed facts.
+5.2 Observability profile
+Use precise names and denominators. Calculate both identifier counts and transaction-weighted measures; do not combine them into a single “network completeness score.”
+Metric
+Suggested definition
+Caveat
+Account-formatted ID match rate
+Distinct ACCT-formatted counterparty IDs present in accounts dimension / all distinct ACCT-formatted counterparty IDs.
+Identifier resolution within the extract only.
+Transaction-weighted internal account link share
+Transactions whose counterparty resolves to an internal account / transactions with a non-null counterparty ID.
+Report count-weighted and amount-weighted versions separately.
+Unresolved endpoint share
+Transactions involving unresolved account-formatted endpoints / transactions with a non-null counterparty ID.
+Does not reveal why endpoint is unresolved.
+External endpoint share
+Transactions involving domestic/foreign external endpoint IDs / transactions with a non-null counterparty ID.
+External visibility is limited to observations in the bank extract.
+Evidence source-reference rate
+Displayed assertions with at least one resolvable source reference / all displayed assertions requiring source evidence.
+A traceability measure, not evidentiary sufficiency.
+Field coverage
+Non-null/valid records for a field in a defined population/time window.
+Always state population, denominator and missingness rule.
+Temporal coverage
+Observed time span and gaps in records for the relevant account.
+Not proof that all activity during the interval is present.
+5.3 Visibility sensitivity lab
+Build a controlled experiment runner over the observed graph. It should support at least: (a) random edge masking; (b) degree/volume-biased edge masking; and (c) hiding a controlled subset of mapped internal endpoints. Run multiple fixed random seeds at predeclared masking rates such as 5%, 10%, 20% and 40%. These are experimental settings, not claims about real missingness.
+Keep the account population, train/validation/test partition and model cutoff fixed across scenarios.
+Recompute only features and outputs affected by the masked graph; do not retrain on test labels.
+Compare network-feature changes, top-K ranking overlap, Spearman rank correlation, PR-AUC/Recall@K where valid labels exist, and recommendation stability.
+Report random masking and targeted masking separately. Random deletion alone can overstate robustness when missingness is structured.
+Label results “scenario sensitivity under simulated missingness,” never “probability of hidden links” or “true network confidence.”
+5.4 Next verification engine
+Start deterministic. Define a rule registry where a known gap triggers a narrowly scoped verification action. A recommendation must not imply that unavailable data can be magically obtained.
+Trigger/data gap
+Allowed recommendation example
+Not allowed
+Unresolved account-formatted endpoint
+Check approved account-master snapshot or request authorised identifier resolution.
+Assume it is a closed mule account.
+Missing transaction enrichment row
+Review enrichment pipeline/join coverage for the referenced transaction IDs.
+Invent device/IP/geolocation context.
+No reliable interval labels
+Treat burst as candidate; inspect source transactions around the candidate window.
+Call it a confirmed laundering period.
+External counterparty has no downstream records
+Record downstream visibility limitation; request approved external source if available.
+Draw a multi-hop fund trail.
+Model result sensitive to graph masking
+Review account using non-graph evidence and validate missing relationship data.
+Present a numeric uncertainty probability without calibration.
+6. Research programme and proof of differentiation
+The product thesis must be tested, not asserted. These experiments establish whether MULE-X improves model ranking, evidence traceability, robustness or investigator work. A negative result is a valid finding and should be reported.
+Experiment
+Hypothesis
+Method
+Primary measures
+Decision gate
+E0: Baseline integrity
+Existing risk metrics are reproducible and leakage-free.
+Audit labels/features; customer-grouped and chronological splits; target permutation; inspect top features; reproduce OOF correctly.
+PR-AUC, ROC-AUC, Recall@K, Precision@K, leakage tests, score distributions.
+Do not market model metrics until passed.
+E1: Feature ablation
+Temporal and relational features add incremental value.
+Compare behavioural-only, +temporal, +verified-relational, combined models on identical splits/cutoffs.
+PR-AUC, Precision@K, Recall@K, false-positive rate, paired bootstrap CIs.
+Keep only components with repeatable value or clear investigation benefit.
+E2: Visibility stress
+Observability metadata helps reveal when graph findings are fragile.
+Random and targeted edge masking; multiple fixed seeds; same held-out accounts.
+Top-K overlap, Spearman rank correlation, graph feature drift, metric degradation, recommendation stability.
+Call it sensitivity analysis, not real missing-link probability.
+E3: Evidence provenance
+The platform can trace displayed claims to data.
+Audit every displayed assertion and test source references/version chain.
+Source-reference rate, unresolved-source rate, unsupported-claim rate, replayability.
+Target zero unsupported factual claims.
+E4: Next verification usefulness
+Gap-driven actions help reviewers resolve data uncertainty.
+Expert review of recommendation usefulness; controlled case vignettes; later small user study.
+Reviewer agreement, action relevance, time-to-find-supporting-record, unsupported-action rate.
+No claims of productivity gain until users are tested.
+E5: Decision replay
+Historical assessments can be reconstructed.
+Persist snapshot, feature, model, policy, graph and code versions; rerun selected accounts.
+Exact/within-tolerance replay rate; missing dependency rate.
+Target reproducible output for all supported assessments.
+E0 is a release gate, not optional research
+Model integrity warning
+Earlier project reports described perfect ROC-AUC/PR-AUC and zero Brier/log-loss for some calibration methods. Those results are unusual and must be investigated before being shown as validated. Verify target leakage, duplicated/customer-linked records across folds, post-flag features, calibration fit/evaluation separation and target-permutation behaviour.
+Do not use the earlier perfect metrics as a product success claim until the independent validation review passes. Keep risk scores labelled as ranking signals if calibration remains unverified.
+Statistical protocol
+Pre-register splits, cutoffs, feature groups, masking scenarios, primary metrics and thresholds before looking at final test outcomes.
+Use customer-grouped and chronological validation where entity relationships and time support it; document any limitations of the official competition split.
+Use repeated seeds for stochastic experiments and paired bootstrap confidence intervals for model comparisons.
+Keep test labels unavailable during feature/threshold/observability design decisions.
+Separate model-quality metrics from investigation-quality metrics. Improvements in one do not imply improvements in the other.
+7. Product success metrics and definitions
+MULE-X should have a scorecard that does not collapse risk, evidence and data coverage into one opaque number.
+Metric group
+Metric
+Definition / purpose
+Do not claim
+Detection
+PR-AUC / Recall@K / Precision@K
+Ranking quality under a specified evaluation protocol.
+Do not compare across different splits or label definitions without qualification.
+Evidence
+Source-reference rate
+Share of evidence assertions with resolvable source references.
+Not legal admissibility or correctness by itself.
+Evidence
+Unsupported-claim rate
+Share of factual claims lacking valid backing or clear qualification.
+Must not be hidden in an aggregate score.
+Observability
+Identifier mapping rate
+Resolved account-formatted IDs / all account-formatted IDs in the defined extract.
+Not true-world network completeness.
+Observability
+Transaction-weighted endpoint mix
+Shares of transactions by verified internal, unresolved, domestic external and foreign endpoint class.
+Not amount of fraud hidden outside the bank.
+Sensitivity
+Top-K ranking overlap
+Overlap of prioritised accounts between base and masked graph scenarios.
+Not calibrated model uncertainty.
+Sensitivity
+Recommendation stability
+Fraction of recommendations unchanged across declared scenarios.
+Not proof the recommendation is correct.
+Operations
+Decision replay success
+Share of supported historical assessments reconstructed from pinned versions.
+Not proof the underlying model is valid.
+User value
+Time-to-evidence
+Time for a reviewer to locate/verify relevant source records in a controlled study.
+No productivity claim without user testing.
+User value
+Reviewer usefulness/agreement
+Expert-rated relevance and actionability of recommended verification steps.
+Small convenience samples are not market validation.
+North-star metric
+Evidence-backed investigation readiness
+For a defined set of alerts, measure the proportion for which MULE-X can produce (1) a reproducible assessment, (2) a source-linked evidence pack, (3) a clearly quantified dataset-observability profile and (4) explicit data gaps with justified verification steps. This is a composite workflow outcome; report each component separately rather than hiding failures in one score.
+8. Customer discovery and product validation
+A technical prototype on a public dataset is not enough to establish buyer demand. Before presenting MULE-X as a product with a unique market need, conduct structured discovery with practitioners.
+Target interviewees
+AML / fraud investigators who review mule-account alerts.
+Fraud analytics or model-validation analysts.
+Financial-crime operations managers or supervisors.
+Bank data/platform architects responsible for account, transaction and case data.
+Aim for 5–8 exploratory interviews as an initial discovery sample, then broaden if patterns are inconsistent. This is a practical starting target, not a statistically representative sample.
+Questions to validate
+When an alert arrives, which pieces of evidence are hardest to obtain or verify?
+How do investigators distinguish an alert with strong supporting records from one with incomplete context?
+How are unknown/unmapped counterparties handled today?
+What is the most common reason a graph or entity investigation reaches a dead end?
+Which next verification steps are currently manual or repetitive?
+How is the original basis for an alert reconstructed months later?
+Would an observability/sensitivity report change a decision or simply add another screen?
+What existing tool would this need to integrate with, and what would prevent adoption?
+Prototype test
+Show the same anonymised case in two conditions: (A) a conventional account-risk dossier; (B) a MULE-X dossier with evidence assertion types, dataset-observed relationship mix, visibility sensitivity and gap-triggered verification steps. Ask practitioners to perform a defined task and compare comprehension, time-to-supporting-record, confidence calibration and action relevance. Randomise order where feasible to reduce learning bias.
+Market-validation gate
+Continue with the proposed differentiation only if interviewees identify evidence/visibility gaps as a real pain and the prototype measurably improves task performance or decision quality. If they instead prioritise real-time prevention, cross-bank intelligence or complaint/beneficiary enrichment, the current dataset cannot support those needs; revise the target user or obtain authorised data before claiming to solve them.
+9. Revised execution roadmap
+M2.1 and M2.2 are reported complete. Preserve the existing backend and React scaffolding. Reframe subsequent milestones so that each one builds and proves the differentiator rather than merely adding a screen.
+Milestone
+Scope
+Deliverables
+Acceptance gate
+G0: Research and integrity gate
+Run in parallel with UI work. Market/user validation and model integrity.
+Competitor feature matrix; 5–8 interviews or documented outreach attempts; leakage/calibration re-audit; fixed evaluation protocol.
+No unverified model claims; product problem validated or positioning revised.
+M2.3: Evidence-first dossier
+Replace generic dossier with a claim-centred investigation view.
+Evidence assertion API/schema; source-linked evidence cards; observed/derived/inferred/unknown labels; provenance drawer; time cutoff.
+Every factual claim has a source trail or explicit limitation; risk separate from evidence.
+M2.4: Observability profile
+Quantify dataset-observed relationship and field coverage per account.
+Backend observability service; per-account and cohort profile; denominator definitions; typed graph summary.
+Metrics reconcile to audit tables; no “true network completeness” claim.
+M2.5: Visibility sensitivity lab
+Run controlled graph/identity masking scenarios.
+Scenario registry; fixed seeds; random/targeted masking; results store; ranking/recommendation stability view.
+Reproducible scenario results, clear synthetic-missingness label, no fabricated paths.
+M2.6: Next verification engine
+Turn known data gaps into deterministic, traceable verification steps.
+Rule registry; action catalogue; trigger-to-action mapping; recommendation API; reviewer feedback capture design.
+Every action has trigger, rationale, data dependency and limitation; zero unsupported actions in tests.
+M2.7: Decision replay and temporal evidence
+Make assessments reproducible and temporal claims inspectable.
+Pinned assessment manifest; transaction references; temporal episodes with candidate label; replay API.
+Selected assessments replay deterministically or document exact source of non-determinism.
+M2.8: Integrated analyst pilot
+Complete graph/timeline UI, persistent notes/cases only with backend support, export and usability tests.
+End-to-end workflow; export manifest; user study; accessibility/security/performance report.
+Practitioner feedback, validated product metrics and no critical data/privacy defects.
+Suggested sequence / duration
+A realistic plan is 8–12 weeks depending on team size and access to domain reviewers. G0 should run in parallel, not block all UI work. Prioritise M2.3 and M2.4 before building a large case-management system or adding another GNN.
+Weeks
+Main focus
+Exit artifact
+1
+G0: model integrity, competitive gap review, interview guide and API contracts
+Signed-off research protocol and revised PRD
+2–3
+M2.3 evidence dossier and provenance schema
+Working account investigation view
+4–5
+M2.4 observability metrics and graph data coverage
+Per-account observability profile
+6–7
+M2.5 sensitivity scenario engine and experiments
+Scenario analysis report and UI
+8–9
+M2.6 deterministic next verification rules
+Recommendation API and evaluated examples
+10
+M2.7 replay and temporal evidence
+Reproducible assessment workflow
+11–12
+M2.8 practitioner testing, exports, security and integration hardening
+Pilot-ready research demonstration
+10. Revised system architecture
+The existing FastAPI backend remains the foundation. Add only the services that directly support the product thesis. Keep the model-risk calculation independent from evidence and observability calculations.
+Layer
+Component
+Responsibility
+Input
+Alert adapter (generic schema)
+Accept an alert or account assessment from MULE-X or an authorised external detector; do not claim direct MuleHunter integration without approval/API access.
+Data foundation
+Point-in-time data layer
+Dataset snapshot, cutoff enforcement, canonical IDs, source-record references and quality metadata.
+Risk
+Existing model service
+Risk ranking and model/version metadata; independent validation gate.
+Relationship
+Typed graph service
+Verified internal accounts, unresolved account endpoints, domestic external counterparties, foreign endpoints; no fabricated edges.
+Evidence
+Evidence assertion service
+Observed/derived/model-inferred/unknown claims with source refs and transformations.
+Observability
+Coverage profile service
+Identifier match, endpoint mix, transaction/field/time coverage with explicit denominators.
+Sensitivity
+Scenario engine
+Controlled missing-edge/identity masking, recomputation and ranking stability; synthetic scenarios labelled.
+Action
+Next verification rule engine
+Deterministic gap-to-action mapping with source, trigger, owner and limitation.
+Reproducibility
+Assessment replay registry
+Pins dataset/model/feature/policy/graph/code versions, cutoff and output hashes.
+Presentation
+React workbench
+Risk/evidence separation, observability view, sensitivity analysis, recommended verification and source drill-through.
+Proposed API additions
+Endpoint (proposed)
+Purpose
+Important contract rule
+GET /api/v1/accounts/{id}/observability
+Per-account observability profile.
+Every measure defines its population and denominator.
+GET /api/v1/accounts/{id}/evidence-manifest
+Evidence assertions and source references.
+Each assertion typed and versioned; no unsupported factual claims.
+POST /api/v1/accounts/{id}/sensitivity-runs
+Run/queue a controlled visibility scenario.
+Scenario config explicit; not presented as real missingness.
+GET /api/v1/sensitivity-runs/{run_id}
+Scenario results and comparisons.
+Includes seeds, masking strategy, model/graph versions and caveats.
+GET /api/v1/accounts/{id}/verification-actions
+Deterministic next verification actions.
+Each action explains trigger, rationale, dependency and owner.
+GET /api/v1/assessments/{id}/replay-manifest
+Metadata required to reconstruct an assessment.
+No silent substitution of latest model or dataset.
+These are proposed contracts. Inspect current routes/OpenAPI before adding anything; extend existing APIs where appropriate and do not create duplicate endpoints.
+11. Claims policy: what we may and may not say
+Potential claim
+Current status
+Allowed wording
+“MULE-X detects mules better than MuleHunter.”
+Unsupported; no controlled comparison or access to MuleHunter internals.
+Do not claim.
+“MULE-X introduces graph-based mule detection.”
+Not novel; graph and relational approaches are established and published on this dataset. [5][6]
+Say MULE-X evaluates typed relational context as part of an evidence-quality workflow.
+“MULE-X shows 80.08% of the true network.”
+Incorrect denominator.
+“80.08% of distinct account-formatted counterparty IDs in this extract matched the account dimension, based on the team audit.”
+“MULE-X knows why 6,827 accounts are missing.”
+Not proven.
+“6,827 account-formatted endpoints remain unresolved in this extract.”
+“MULE-X predicts missing links.”
+Not implemented or validated.
+Only discuss controlled missingness sensitivity experiments.
+“MULE-X gives next-best actions better than Oracle.”
+Unsupported; Oracle markets similar functions. [2]
+“MULE-X prototypes deterministic verification steps tied to explicit data gaps; usefulness will be assessed with practitioners.”
+“MULE-X is regulator-compliant / production-ready.”
+Not established.
+“Research prototype; production controls and institutional validation remain future work.”
+“MULE-X reduces investigation time by X%.”
+No user study yet.
+Do not claim until measured with practitioners under a defined protocol.
+Research novelty boundary
+The combination may be differentiated in scope and evaluation, but this document does not establish a first-in-market or first-in-literature claim. The literature already includes heterogeneous fraud graphs, uncertainty-aware spatio-temporal models and incomplete/noisy graph research. MULE-X must conduct a focused novelty search before publishing an academic novelty claim. [5][6][7][8]
+12. Risks, mitigations and kill criteria
+Risk
+Why it matters
+Mitigation / decision rule
+Market overlap
+Oracle, Neo4j and other providers already market evidence, graph, next-action and audit features.
+Narrow the job to measurable observability/sensitivity and alert evidence quality; validate with users.
+False novelty claim
+Generic graph/GNN methods already exist, including on RBIH NFPC.
+No “first”/“unique” claim without a literature and vendor gap review.
+Unknown true network completeness
+Dataset only exposes its own records and endpoint identifiers.
+Report observed-data coverage, not real-world completeness.
+Synthetic missingness misread as reality
+Masking experiment is a stress test, not a measurement of actual missing-edge process.
+Separate scenario results from naturally observed unresolved endpoints.
+Label/model leakage
+Prior perfect metrics are suspicious and can invalidate all model claims.
+G0 integrity gate: target permutation, feature audit, grouped/temporal splits and nested calibration.
+Low value next actions
+Data gaps may not map to actionable information sources.
+Use only actions grounded in available/authorised sources; test with investigators.
+No practitioner access
+A technically interesting tool may solve no priority problem.
+Interview users before expanding features; pivot if pain is weak.
+Single dataset overfit
+One historical extract cannot prove generalisation across banks.
+Describe as single-dataset prototype; seek authorised second dataset for later external validation.
+Too much scope
+Case management, agentic AI, cross-bank graph and real-time monitoring dilute focus.
+Defer until core evidence/observability thesis is validated.
+Kill / pivot criteria
+If users do not identify incomplete evidence/relationship visibility as a meaningful investigation problem, reconsider the product wedge.
+If observability indicators cannot be defined with defensible denominators, rename/reduce them to field-coverage and identifier-resolution diagnostics.
+If sensitivity scenarios do not change or clarify investigator decisions, retain them as research diagnostics rather than a headline product feature.
+If next-verification actions cannot be linked to an authorised source or a concrete data owner, do not show them as actionable recommendations.
+If the model-integrity gate fails, do not display model-performance claims; the product may still demonstrate evidence-quality workflows independent of the model.
+13. Immediate next sprint: what the team should do now
+Sprint objective
+Ship a narrow end-to-end differentiator slice for one account: a source-linked evidence dossier with an explicit relationship-observability profile and a small set of deterministic verification suggestions. Do not attempt the entire platform at once.
+Work item
+Owner role
+Output
+Acceptance test
+Audit existing APIs/data lineage
+Backend/data engineer
+Field-to-source map and exact current response contracts.
+Every proposed evidence field exists or is explicitly marked unavailable.
+Define evidence assertion schema
+Backend + ML engineer
+Typed assertion contract and examples.
+Observed/derived/inferred/unknown statuses validated by tests.
+Implement observability calculations
+Data engineer
+Per-account relation/field/time coverage.
+Reconciles to source partitions and has explicit denominators.
+Implement deterministic verification catalogue
+Domain/ML lead
+Rules mapping data gaps to verification actions.
+Each recommendation has trigger, source dependency and limitation.
+Build dossier UX slice
+Frontend engineer
+Account dossier with Risk, Evidence, Observability and Next checks.
+No fabricated fields; each panel loads from real API or clearly shows unavailable.
+Independent model integrity review
+ML validation owner
+Leakage and calibration re-audit report.
+No performance claim until the gate passes.
+Practitioner discovery
+Product lead
+5–8 interview notes or documented outreach.
+Problem statement supported/modified based on evidence.
+One-account acceptance walkthrough
+Open an account from the triage queue.
+See the risk score, model version and explicit calibration status.
+Open an evidence assertion and navigate to its supporting source transaction(s).
+See the account’s counterparty breakdown with exact denominators and mapping statuses.
+See which relationships are verified, unresolved or external; no invented downstream paths.
+Review a scenario sensitivity result, clearly labelled simulated if used.
+Receive a deterministic verification suggestion tied to a specific data gap.
+Export or save a reproducible assessment manifest only if the required backend support exists.
+14. Master prompt for the coding agent
+Use this prompt as the new strategic instruction for the next MULE-X workstream. It supersedes the assumption that the next phase is simply a generic account dashboard build.
+Agent mission
+Build the smallest end-to-end product slice that demonstrates MULE-X’s differentiator: evidence quality and relationship observability for an existing mule-risk alert under incomplete data visibility.
+ROLE AND NON-GOALS
+Act as a principal full-stack architect and financial-crime data engineer. Preserve the completed backend and M2.1/M2.2 frontend. Do not build a replacement mule detector, real-time interdiction, cross-bank network, generic chatbot or full case-management platform in this sprint.
+FIRST: INSPECT
+Inspect repo, API/OpenAPI, schemas, dataset manifest, source references, graph node types, model artifacts and current UI. Report which proposed metrics/fields are actually available. Never invent a field or endpoint.
+BUILD 1: EVIDENCE ASSERTION CONTRACT
+Create typed assertions: OBSERVED_FACT, DERIVED_INDICATOR, MODEL_INFERENCE, UNKNOWN and DATA_GAP. Each assertion includes account/assessment ID, source references where available, time window, transformation/rule/model version, identity status and limitations. Separate model attribution from observed evidence.
+BUILD 2: OBSERVABILITY PROFILE
+Compute exact per-account dataset-observed relationship mix, identifier mapping rates, transaction-weighted endpoint shares, time/field coverage and source-reference rates. Every metric must have a denominator, population and caveat. Never call these true-world network completeness.
+BUILD 3: NEXT VERIFICATION RULES
+Create a deterministic rule registry mapping an identified data gap to an allowed verification step. Each recommendation includes trigger, reason, supporting IDs, required source/owner, priority and limitations. Never fabricate unavailable data or recommend coercive actions.
+BUILD 4: FRONTEND DOSSIER SLICE
+Modify the account dossier to show Risk, Evidence, Observability and Next verification sections. Keep current triage working. Display the model calibration/validation status truthfully. Make unresolved/external endpoints visually distinct and do not invent scores or paths.
+OPTIONAL RESEARCH SPIKE: SENSITIVITY
+Only after the base evidence profile is correct, implement offline graph edge-masking experiments with fixed seeds, random and targeted strategies, scenario rates, rank stability and metric changes. Label outputs simulated. Do not claim real missing-link probability.
+MODEL INTEGRITY GATE
+Investigate previously reported perfect AUC/PR-AUC and zero calibration errors. Check post-flag fields, target leakage, duplicates, customer grouping, temporal split, fold separation, calibration fit/evaluation separation and target permutation. Do not publish model claims until validated.
+QUALITY GATES
+Tests cover denominator correctness, source-reference integrity, label non-leakage, unresolved endpoint handling, no fabricated graph edges, scenario reproducibility, safe empty states and UI/API contract compatibility.
+DELIVERABLES
+Updated architecture/PRD; evidence schema; observability API and report; deterministic verification catalogue; integrated one-account UI; model-integrity status; tests; benchmark; known limitations; user-research questions.
+REPORTING
+At completion, classify each item PASS/PARTIAL/FAIL. Report files changed, APIs used, data fields verified, tests, experiment results and unresolved assumptions. Do not declare novelty or product-market fit from code completion.
+15. Sources and evidence base
+Research and product positioning references accessed 23 November 2026. Vendor materials describe vendors’ own products and should be treated as capability claims, not independent comparative benchmarks.
+[1] RBIH — MuleHunter technical documentation
+https://docs.rbihub.in/mule-hunter
+Public documentation outlines data requirements, features, model development, business-rule engine, operations, indicators, monitoring/retraining and post-deployment MIS.
+[2] Oracle — Oracle Nexus for Financial Crime Investigations
+https://www.oracle.com/financial-services/aml-financial-crime-compliance/oracle-nexus/
+Describes shared entity intelligence, evidence gathering, behaviour summaries, entity correlation, recommended next actions, narratives, case workflows and governance.
+[3] Neo4j / GraphAware — Financial Crime Intelligence
+https://neo4j.com/graphaware/financial-crime-intelligence/
+Describes graph-native financial-crime detection, connected investigation alerts, relationship tracing and evidence provenance.
+[4] Karnataka Grameena Bank — EFRM RFP, GeM Bid GEM/2026/B/7783416 dated 14 July 2026
+https://ftp.karnatakagb.bank.in/public/tender-files/7783416-KAGB_GEM_EFRM_RFP_14072026_compressed.pdf
+Public procurement scope includes mule detection, network analysis, multiple cross-channel identifiers, dashboards, feedback loop and possible future authorised MuleHunter integration.
+[5] Ahmad & Deodhar — Money-Mule Detection as a Relational Learning Problem: A Study on the RBIH NFPC Dataset (arXiv, 15 Oct 2026)
+https://arxiv.org/abs/2610.21314
+Preprint using the RBIH NFPC dataset for heterogeneous relational and time-aware account-level learning. Results are author-reported and should be independently reproduced.
+[6] Chen et al. — FinFraudBench: A Heterogeneous Graph Benchmark for Financial Fraud Detection (arXiv, 15 Aug 2026)
+https://arxiv.org/abs/2608.15177
+Recent benchmark work emphasising heterogeneous financial entity graphs, realistic imbalance and limited-label evaluation.
+[7] A Survey of Machine Learning and Deep Learning for Financial Fraud Detection: Architectures, Data Modalities, and Real-World Deployment Challenges (Algorithms, 2026)
+https://www.mdpi.com/1999-4893/19/5/354
+Reviews noisy/incomplete financial graphs, missing links, topology drift and robustness approaches.
+[8] Shi & Tang — Uncertainty-aware spatio-temporal contrastive graph neural networks for cyber financial fraud detection and risk management (Scientific Reports, 2 Jun 2026)
+https://www.nature.com/articles/s41598-026-55651-1
+Research on temporal heterogeneous graph models and uncertainty-aware triage. It demonstrates that uncertainty-aware graph modelling is an active research area, not an unoccupied novelty claim.
+[9] RBI — Commercial Banks Fraud Risk Management Directions, 31 July 2026
+https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13641
+Relevant regulatory context for bank fraud-risk governance and early warning/red-flagging; MULE-X should not claim compliance from this document alone.

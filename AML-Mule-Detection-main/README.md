@@ -1,11 +1,54 @@
-# FinShield — AML Mule Account Detection System
+# FinShield / MULE-X — AML Mule Intelligence Platform
 ## Team TRUST BUILDERS | RBIH × IIT Delhi National Fraud Prevention Challenge 2026
+
+---
+
+## MULE-X Phase 1 Backend Platform (New)
+
+MULE-X provides a production-grade, evidence-first FastAPI backend with sub-5ms account lookups, centralized PII masking, verified AML indicators, temporal burst window candidates, and Cytoscape.js-compatible bipartite counterparty networks.
+
+### Quickstart Backend Server
+
+```bash
+# 1. Build serving data artifacts (runs once, ~5 seconds)
+python pipelines/build_serving_data.py
+
+# 2. Run the FastAPI Server
+python run_server.py
+```
+* **Interactive OpenAPI/Swagger Documentation:** [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
+* **System Readiness Probe:** [http://127.0.0.1:8000/health/ready](http://127.0.0.1:8000/health/ready)
+
+### Run Test Suite & Benchmarks
+
+```bash
+# Run 20/20 unit, integration, contract, and security tests
+pytest tests/test_phase1.py -v
+
+# Run performance & latency benchmark suite
+python scripts/benchmark_performance.py
+```
+
+### Core API Endpoints
+
+| Method | Endpoint | Description | P50 Latency |
+| :--- | :--- | :--- | :--- |
+| `GET` | `/health/live` | Process liveness probe | 3.16 ms |
+| `GET` | `/health/ready` | Data store & model readiness probe | 3.07 ms |
+| `GET` | `/api/v1/accounts` | Paginated triage queue (search, risk tier, sort) | 115.12 ms |
+| `GET` | `/api/v1/accounts/{id}` | 360° Account & Customer Dossier (Masked PII) | 3.82 ms |
+| `GET` | `/api/v1/accounts/{id}/risk` | Model score, risk tier, and top explanatory factors | 3.83 ms |
+| `GET` | `/api/v1/accounts/{id}/evidence`| Verifiable AML indicators with rule provenance | 115.13 ms |
+| `GET` | `/api/v1/accounts/{id}/timeline`| Transaction activity buckets & anomaly burst window | 486.07 ms |
+| `GET` | `/api/v1/accounts/{id}/network` | Bounded Cytoscape.js bipartite network graph | 166.03 ms |
+| `GET` | `/api/v1/model-metrics` | Published model benchmarks (leak-free) | 4.83 ms |
 
 ---
 
 ## Live Dashboard
 **[FinShield Analytics Dashboard](https://trust-guard-ai-seven.vercel.app/)**
 > Interactive dashboard showing model performance, feature importance, and mule detection insights.
+
 
 ## External Links
 | Resource | Link | Notes |

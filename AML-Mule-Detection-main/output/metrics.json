@@ -1,8 +1,7 @@
 {
-  "auc_roc": 0.94994,
-  "best_f1": 0.80102,
-  "best_f1_exact": 0.80132,
-  "best_threshold": 0.68,
+  "auc_roc": 0.95078,
+  "best_f1": 0.79628,
+  "best_threshold": 0.46,
   "ensemble_lgb": 0.6,
   "ensemble_xgb": 0.35,
   "ensemble_cb": 0.05,
@@ -10,5 +9,12 @@
   "feature_source": "features/all_features_v4.parquet",
   "n_train": 96091,
   "n_mule": 2683,
-  "n_features": 132
+  "n_features": 128,
+  "leakage_features_excluded": [
+    "f_account_frozen",
+    "f_ever_frozen",
+    "f_freeze_unfreeze",
+    "f_days_frozen"
+  ],
+  "validation_strategy": "StratifiedGroupKFold(n_splits=5, group=customer_id)"
 }
