@@ -24,10 +24,16 @@
 # --- Feature Caches, Model Weights, Outputs & Submissions ---
 /features/
 /submissions/
-/output/
 /catboost_info/
-/models/*
-!/models/model_registry.json
+/models/
+/output/*
+!/output/metrics.json
+!/output/analysis/
+/output/analysis/*
+!/output/analysis/model_architecture.png
+!/output/xai/
+/output/xai/*
+!/output/xai/xai_report.txt
 *.pkl
 *.pickle
 *.joblib
