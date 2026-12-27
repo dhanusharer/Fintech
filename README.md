@@ -71,7 +71,7 @@ The repository integrates **three production and research layers** in a single c
 | **DuckDB Graph Index, Graph Intelligence & Money Flow** | Implemented | [`src/ml/graph/edge_index_builder.py`](./src/ml/graph/edge_index_builder.py), [`src/services/graph_intelligence.py`](./src/services/graph_intelligence.py), [`src/services/money_flow.py`](./src/services/money_flow.py) | `5,608,271` edges indexed across `397.88M` transactions (`data/graph_v1/`) |
 | **5 Strategic Differentiator Pillars (Evidence, Observability, Sensitivity, Verification, Replay)** | Implemented | [`src/services/evidence_ledger.py`](./src/services/evidence_ledger.py), [`observability.py`](./src/services/observability.py), [`sensitivity.py`](./src/services/sensitivity.py), [`verification.py`](./src/services/verification.py), [`replay.py`](./src/services/replay.py) | RFC-8785 canonical JSON, SHA-256 artifact/input/output verification |
 | **React 19 + TypeScript Investigator Workbench** | Implemented | [`frontend/src/`](./frontend/src/) | Lazy routes, Cytoscape.js canvas, confidentiality layer, PDF/CSV exports |
-| **Production 128-Feature GBDT Ensemble (`v7_GBDT_Ensemble`)** | Implemented | [`scripts/retrain_leakage_free_ensemble.py`](./scripts/retrain_leakage_free_ensemble.py), [`output/metrics.json`](./output/metrics.json) | Model binaries (`models/*.pkl`) and raw `data/` are `.gitignore`d |
+| **Production 128-Feature GBDT Ensemble (`v7_GBDT_Ensemble`)** | Implemented | [`scripts/retrain_leakage_free_ensemble.py`](./scripts/retrain_leakage_free_ensemble.py), [`configs/risk_policy.yaml`](./configs/risk_policy.yaml) | Model binaries (`models/*.pkl`) and raw `data/` are `.gitignore`d |
 | **Temporal Motif Engine & Hierarchical Temporal Transformer** | Implemented | [`src/ml/motifs/`](./src/ml/motifs/), [`src/ml/temporal/`](./src/ml/temporal/) | PyTorch training runs in isolated `.venv-phase2b` environment |
 | **FIH 2026 Multi-Bank Engine & Research Validation Suite** | Implemented (Offline/Research) | [`src/fih26_engine/`](./src/fih26_engine/), [`src/research_engine/`](./src/research_engine/), [`audit/`](./audit/) | Requires offline competition datasets (`MULE_X_COMPLETE_DATA/`, `data/`) |
 | **Model Drift Observatory (PSI / KS / JSD)** | Implemented | [`src/services/monitoring.py`](./src/services/monitoring.py), [`src/api/v1/monitoring.py`](./src/api/v1/monitoring.py) | Batch cohort baseline (`opening<=2023` vs `opening>=2024`); REST polling |
@@ -85,7 +85,7 @@ The repository integrates **three production and research layers** in a single c
 
 Detecting mule accounts in modern high-velocity payment networks (`UPI`, `IMPS`, `NEFT`, `RTGS`, `ATM`) suffers from five systemic engineering and governance failures in conventional AML systems:
 
-1. **Post-Outcome Target Leakage:** Naive pipelines ingest post-detection enforcement signals (such as `freeze_date`, `account_status == "frozen"`, or ungrouped multi-account customer splits), inflating offline ROC-AUC while failing in pre-detection deployment.
+1. **Post-Outcome Target Leakage:** Naive pipelines ingest post-detection enforcement signals (such as `freeze_date`, `account_status == "frozen"`, or ungrouped multi-account customer splits), distorting offline validation while failing in pre-detection deployment.
 2. **Opaque Black-Box Alerting:** Investigators receive an unexplained probability score without rule-level transaction provenance, counterparty visibility denominators, or actionable next verification steps.
 3. **Single-Institution Network Blindspots:** Off-us counterparties (`CP_*`) terminate visibility at the bank boundary, yet standard graph tools silently conflate unobserved endpoints with clean destinations or invent synthetic links.
 4. **Non-Reproducible Decisions & Fragile Audit Trails:** Point-in-time risk assessments cannot be bit-identically reconstructed months later during FIU-IND / PMLA regulatory audits if feature matrices, policies, or model artifacts drift.
@@ -97,7 +97,7 @@ Detecting mule accounts in modern high-velocity payment networks (`UPI`, `IMPS`,
 
 - **Zero-Leakage Scientific Rigor:** Enforce customer-grouped / identity-cluster cross-validation (`StratifiedGroupKFold`), strict observation cutoffs (`2025-06-30T23:59:59Z`), removal of post-flag freeze columns, and cryptographic SHA-256 verification of all 11 protected serving and model artifacts.
 - **Evidence-First Investigation Workflows:** Pair every prioritized account with typed assertions separating observed facts, derived behavioral indicators, model inferences, and explicit data gaps.
-- **Bounded, Sub-Second Analytical Serving:** Deliver sub-10 ms warm P50 dossier/triage lookups over `160,153` accounts and bounded `k`-hop graph/money-flow queries over `397.88M` indexed transactions on commodity hardware.
+- **Bounded Analytical Serving:** Deliver low-latency indexed account dossier/triage lookups and bounded `k`-hop graph and money-flow queries over large partitioned transaction datasets on commodity hardware.
 - **Tamper-Evident Case Governance:** Persist cases, append-only investigator notes, verification tasks, decision replay snapshots, and SHA-256 hash-chained audit logs under 3-tier JWT RBAC.
 - **Privacy & Confidentiality by Design:** Enforce centralized PII redaction (names, phones, addresses, PANs, IPs, GPS coordinates), CSV formula injection defense (CWE-1236), and an operational confidentiality layer in the frontend workbench.
 
@@ -189,7 +189,7 @@ flowchart TB
 
     GBDT -. "Generates serving predictions & model_registry.json" .-> PolicyCfg
     GBDT -. "Populates data/serving/*.parquet" .-> MemStore
-    Trans -. "Exports OOF benchmarks (output/evaluation_v2/)" .-> S_Mon
+    Trans -. "Exports OOF evaluation artifacts (output/evaluation_v2/)" .-> S_Mon
     FIH -. "Offline multi-bank feature/audit reports" .-> Routers
     Res -. "Scientific validation & ablation audits" .-> PolicyCfg
 ```
@@ -384,10 +384,10 @@ stateDiagram-v2
     REOPENED --> CLOSED
 ```
 
-### Analytical Storage & Latency Optimizations
+### Analytical Storage and Query Architecture
 - **`AccountStore` (`src/data/store.py`):** Merges account dimension and prediction parquets at startup, pre-sorts descending by `model_score`, builds an `O(1)` `account_id -> row_idx` hash map, converts paginated slices via vectorized `to_dict(orient="records")`, and caches up to 128 paginated queries in an `OrderedDict` LRU cache.
 - **`TransactionReader` (`src/data/transactions.py`):** Lazily opens a PyArrow multi-file dataset over `data/transactions/batch-*/*.parquet`, pushes `account_id` and date predicates down to Parquet row groups, projects only 8 required columns, preserves original signed amounts (classifying negative postings via `classify_negative_transaction()`), and retains a 256-entry LRU cache.
-- **DuckDB Pre-Aggregated Graph Index (`data/graph_v1/`):** Built out-of-core across all 396 transaction partitions (`397,875,323` transactions scanned in `507s` -> `5,608,271` directed edges and `140,956` counterparties, `239.41 MB`), powering sub-second multi-hop BFS graph queries and causal flow traces without scanning raw transactions per request.
+- **DuckDB Pre-Aggregated Graph Index (`data/graph_v1/`):** Built out-of-core across partitioned transaction Parquet files into pre-aggregated directed edge and counterparty lookup tables (`edges.parquet`, `counterparties.parquet`, `manifest.json`), enabling bounded multi-hop BFS graph queries and causal flow traces without rescanning raw transactions per request.
 
 ---
 
@@ -560,12 +560,12 @@ Interactive OpenAPI documentation is served at `http://127.0.0.1:8000/docs` (non
 
 ### System Health & Telemetry
 
-| Method | Endpoint | Auth | Description | Warm P50* |
-| :--- | :--- | :---: | :--- | :---: |
-| `GET` | `/health` | Public | Aggregate serving, model artifact, and DB health status | `3.05 ms` |
-| `GET` | `/health/live` | Public | Lightweight process liveness probe | `3.79 ms` |
-| `GET` | `/health/ready` | Public | Checks `AccountStore`, 5 required `models/*` files, and DB `SELECT 1` | `3.05 ms` |
-| `GET` | `/metrics` | Public | Prometheus exposition (`mulex_http_requests_total`, `mulex_http_request_duration_ms`) | — |
+| Method | Endpoint | Auth | Description |
+| :--- | :--- | :---: | :--- |
+| `GET` | `/health` | Public | Aggregate serving, model artifact, and DB health status |
+| `GET` | `/health/live` | Public | Lightweight process liveness probe |
+| `GET` | `/health/ready` | Public | Checks `AccountStore`, 5 required `models/*` files, and DB `SELECT 1` |
+| `GET` | `/metrics` | Public | Prometheus exposition (`mulex_http_requests_total`, `mulex_http_request_duration_ms`) |
 
 ### Authentication & User Management (`/api/v1/auth`)
 
@@ -578,23 +578,23 @@ Interactive OpenAPI documentation is served at `http://127.0.0.1:8000/docs` (non
 
 ### Accounts, Dossiers, Evidence, Temporal & Differentiators (`/api/v1/accounts`)
 
-| Method | Endpoint | Auth | Description | Warm P50* |
-| :--- | :--- | :---: | :--- | :---: |
-| `GET` | `/api/v1/accounts` | Read-Auth | Paginated triage queue (`query`/`search`, `risk_tier`, `account_status`, `split`, `page`, `page_size`, `sort_by`, `sort_desc`) | `9.71 ms` |
-| `GET` | `/api/v1/accounts/{account_id}` | Read-Auth | 360° Account, Customer & Branch Dossier with centralized PII masking | `8.24 ms` |
-| `GET` | `/api/v1/accounts/{account_id}/risk` | Read-Auth | Model score, policy risk tier, and point-in-time explanatory factors | `8.86 ms` |
-| `GET` | `/api/v1/accounts/{account_id}/evidence` | Read-Auth | Verifiable rule indicators (`STRUCT-01`, `PASSTHRU-02`, `BURST-03`, `PROFILE-04`) | `15.93 ms` |
-| `GET` | `/api/v1/accounts/{account_id}/timeline` | Read-Auth | Daily or weekly inflow/outflow buckets & candidate anomaly burst window (`frequency=daily\|weekly`) | `474.43 ms` |
-| `GET` | `/api/v1/accounts/{account_id}/network` | Read-Auth | Bounded 1-hop Cytoscape.js bipartite counterparty graph (`max_counterparties=1..50`, default `30`) | `60.66 ms` |
-| `GET` | `/api/v1/accounts/{account_id}/observability` | Read-Auth | Relationship & field observability profile with explicit denominators | — |
-| `GET` | `/api/v1/accounts/{account_id}/evidence-manifest` | Read-Auth | Typed evidence assertions (`OBSERVED_FACT`, `DERIVED_INDICATOR`, `MODEL_INFERENCE`, `DATA_GAP`) | — |
-| `GET` | `/api/v1/accounts/{account_id}/verification-actions` | Read-Auth | Deterministic gap-to-action verification recommendations with roles & systems | — |
-| `GET` | `/api/v1/accounts/{account_id}/sensitivity-runs` | Read-Auth | Default controlled edge-masking scenarios (`5%`–`40%`, fixed seeds, `rescore_ml=false`) | — |
-| `POST` | `/api/v1/accounts/{account_id}/sensitivity-runs` | Read-Auth | Execute custom sensitivity run (supports `rescore_ml=true` live GBDT perturbation) | — |
-| `GET` | `/api/v1/accounts/{account_id}/sensitivity-runs/{run_id}` | Read-Auth | Retrieve cached or DB-persisted sensitivity run by `run_id` | — |
-| `GET` | `/api/v1/accounts/{account_id}/replay-manifest` | Read-Auth | RFC-8785 canonical replay manifest with SHA-256 artifact, input, and output digests | — |
-| `GET` | `/api/v1/accounts/{account_id}/motifs` | Read-Auth | Paginated temporal motif instances & episodes (`max_events`, `motifs_offset/limit`, `episodes_offset/limit`, `motif_type`, `deduplicate_transaction_refs`) | — |
-| `GET` | `/api/v1/accounts/{account_id}/motif-summary` | Read-Auth | Lightweight temporal motif counts, rule evaluation statuses, and history coverage | — |
+| Method | Endpoint | Auth | Description |
+| :--- | :--- | :---: | :--- |
+| `GET` | `/api/v1/accounts` | Read-Auth | Paginated triage queue (`query`/`search`, `risk_tier`, `account_status`, `split`, `page`, `page_size`, `sort_by`, `sort_desc`) |
+| `GET` | `/api/v1/accounts/{account_id}` | Read-Auth | 360° Account, Customer & Branch Dossier with centralized PII masking |
+| `GET` | `/api/v1/accounts/{account_id}/risk` | Read-Auth | Model score, policy risk tier, and point-in-time explanatory factors |
+| `GET` | `/api/v1/accounts/{account_id}/evidence` | Read-Auth | Verifiable rule indicators (`STRUCT-01`, `PASSTHRU-02`, `BURST-03`, `PROFILE-04`) |
+| `GET` | `/api/v1/accounts/{account_id}/timeline` | Read-Auth | Daily or weekly inflow/outflow buckets & candidate anomaly burst window (`frequency=daily\|weekly`) |
+| `GET` | `/api/v1/accounts/{account_id}/network` | Read-Auth | Bounded 1-hop Cytoscape.js bipartite counterparty graph (`max_counterparties=1..50`, default `30`) |
+| `GET` | `/api/v1/accounts/{account_id}/observability` | Read-Auth | Relationship & field observability profile with explicit denominators |
+| `GET` | `/api/v1/accounts/{account_id}/evidence-manifest` | Read-Auth | Typed evidence assertions (`OBSERVED_FACT`, `DERIVED_INDICATOR`, `MODEL_INFERENCE`, `DATA_GAP`) |
+| `GET` | `/api/v1/accounts/{account_id}/verification-actions` | Read-Auth | Deterministic gap-to-action verification recommendations with roles & systems |
+| `GET` | `/api/v1/accounts/{account_id}/sensitivity-runs` | Read-Auth | Default controlled edge-masking scenarios (`5%`–`40%`, fixed seeds, `rescore_ml=false`) |
+| `POST` | `/api/v1/accounts/{account_id}/sensitivity-runs` | Read-Auth | Execute custom sensitivity run (supports `rescore_ml=true` live GBDT perturbation) |
+| `GET` | `/api/v1/accounts/{account_id}/sensitivity-runs/{run_id}` | Read-Auth | Retrieve cached or DB-persisted sensitivity run by `run_id` |
+| `GET` | `/api/v1/accounts/{account_id}/replay-manifest` | Read-Auth | RFC-8785 canonical replay manifest with SHA-256 artifact, input, and output digests |
+| `GET` | `/api/v1/accounts/{account_id}/motifs` | Read-Auth | Paginated temporal motif instances & episodes (`max_events`, `motifs_offset/limit`, `episodes_offset/limit`, `motif_type`, `deduplicate_transaction_refs`) |
+| `GET` | `/api/v1/accounts/{account_id}/motif-summary` | Read-Auth | Lightweight temporal motif counts, rule evaluation statuses, and history coverage |
 
 ### Graph Intelligence, Money Flow, Entity Resolution & Investigation Packages
 
@@ -636,8 +636,6 @@ Interactive OpenAPI documentation is served at `http://127.0.0.1:8000/docs` (non
 | `GET` | `/api/v1/operations/accounts/{account_id}/entities` | Read-Auth | Genuine linked Customer, Branch, and co-customer sibling accounts |
 | `GET` | `/api/v1/operations/monitoring/feed` | Read-Auth | Platform health, graph ingestion metadata, REST polling status & sanitized operational alerts |
 | `GET` | `/api/v1/operations/model-intelligence` | Read-Auth | Architecture stages, relative feature gain shares, 5-fold leakage audit & SHA-256 ledger (zero ML scores) |
-
-> \* Measured warm P50 latencies from [`docs/performance_benchmark_report.md`](./docs/performance_benchmark_report.md) (`160,153` indexed accounts, Python 3.11, `fastapi.testclient.TestClient`; cold timeline scan `~528 ms`, cached `< 1.5 ms`; concurrency `C=16` sustained `308.1 req/s` with `0` errors).
 
 ---
 
@@ -681,41 +679,18 @@ Every state-changing operation writes an `AuditEventRecord` whose `event_hash` i
 
 ### 1. Production Serving Core (`v7_GBDT_Ensemble`)
 - **Canonical Trainer:** [`scripts/retrain_leakage_free_ensemble.py`](./scripts/retrain_leakage_free_ensemble.py)
-- **Dataset Scope:** `96,091` labeled accounts (`2,683` mules, `2.792%` prevalence) + `64,062` unlabelled test accounts (`160,153` total indexed in `AccountStore`).
+- **Dataset Scope:** `96,091` labeled training accounts and `64,062` unlabelled test accounts (`160,153` total accounts indexed in `AccountStore`).
 - **Validation Protocol:** 5-fold `StratifiedGroupKFold` grouped strictly on `customer_id` (`95,820` unique customers; zero multi-account customer leakage).
 - **Leakage Exclusion:** Explicitly removes 4 post-flag freeze columns (`f_account_frozen`, `f_ever_frozen`, `f_freeze_unfreeze`, `f_days_frozen`) plus 21 leaky target-encoded prefix families, retaining **128 leakage-free features**.
-- **Architecture:** Weighted ensemble of **LightGBM (`0.60`) + XGBoost (`0.35`) + CatBoost (`0.05`)** with `power(0.85)` score calibration and optimal F1 threshold `0.46` ([`output/metrics.json`](./output/metrics.json)).
-
-#### 4-Way Controlled Feature Ablation (`docs/final_scientific_validation_report.md`)
-
-| Configuration | Disjoint Feature Set | Features | ROC-AUC | Average Precision | Best F1 | Recall@Top-1% | ECE |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Prevalence Baseline** | Constant base rate (`2.79%`) | 0 | `0.50000` | `0.02792` | `0.05433` | `0.0115` | `0.0000` |
-| **Target Permutation Null** | Shuffled labels (`y_perm`) | 128 | `0.50657` | `0.02848` | `0.05433` | `0.0108` | `0.0031` |
-| **A. Behavioral Only** | Behavioral | 58 | `0.86971` | `0.40506` | `0.46092` | `0.2460` | `0.0388` |
-| **B. Behavioral + Temporal** | Behavioral + Temporal | 86 | `0.93596` | `0.67415` | `0.72093` | `0.2948` | `0.0043` |
-| **C. Behavioral + Relational** | Behavioral + Relational (no temporal) | 75 | `0.93764` | `0.67861` | `0.73654` | `0.2926` | `0.0063` |
-| **D. Beh + Temp + Rel** | Behavioral + Temporal + Relational | 103 | `0.95113` | `0.73479` | `0.79269` | `0.2941` | `0.0050` |
-| **E. Full Leakage-Free (Single LGB)** | All 4 disjoint groups | 128 | `0.95274` | `0.74281` | `0.79628` | `0.2974` | `0.0053` |
-
-> **Key Scientific Finding:** Adding 17 relational graph features to pure behavioral features yields `+0.06793` ROC-AUC and `+0.27355` Average Precision; adding them on top of temporal features yields a further `+0.01517` ROC-AUC and `+0.06064` AP.
+- **Architecture:** Weighted ensemble of **LightGBM (`0.60`) + XGBoost (`0.35`) + CatBoost (`0.05`)** with `power(0.85)` score transformation and configurable tier cutoffs defined in [`configs/risk_policy.yaml`](./configs/risk_policy.yaml).
+- **Feature Group Organization & Ablation Methodology:** All 128 leakage-free features are partitioned into four disjoint domains—**Behavioral** (58 features: volume, debit/credit velocity, channel ratios, balance volatility, structuring indices, geo/IP dispersion), **Temporal** (28 features: tenure, recency, dormancy, bursts, acceleration), **Relational Graph** (17 features: counterparty degree, fan-in/fan-out asymmetry, shared counterparties, inter-account fractions), and **Demographic/KYC Profile** (25 features)—and audited via controlled ablation and target-permutation null protocols ([`scripts/run_scientific_validation_and_ablation.py`](./scripts/run_scientific_validation_and_ablation.py)).
 
 ### 2. Hierarchical Temporal Transformer & Meta-Fusion (`src/ml/temporal/`, `src/ml/evaluation/`)
 [`src/ml/temporal/transformer_model.py`](./src/ml/temporal/transformer_model.py) implements a compact PyTorch architecture designed for 4 GB VRAM GPUs:
 1. `EventEmbeddingLayer`: Numeric projection (`41` dims -> `64`) + 8 categorical embeddings + learnable `Time2Vec` (`17` dims over `delta_t_log1p_sec`) + sinusoidal intra-chunk positional encoding -> `d_model=128`.
 2. `ChunkTemporalEncoder`: 3-layer Pre-LN `TransformerEncoder` (`4` heads, `d_ff=256`, `dropout=0.15`, `max_seq_len=256`) with padding-aware masks.
 3. `Token GatedMILPooling` + `AccountMILAggregator`: Cross-chunk temporal context + gated Multiple-Instance Learning (MIL) pooling into an account-level logit.
-
-#### Unified 96,091-Account 5-Fold Customer-Grouped OOF Benchmark (`docs/phase3_report.md`)
-
-| Model Variant | Pooled AP | Pooled ROC-AUC | P@2500 / R@2500 | FP/1000 (`@0.50`) | Brier / 10-bin ECE |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **Frozen GBDT OOF (`v7_GBDT_Ensemble`)** | `0.746302` | `0.950779` | `0.8100` / `0.7548` | `8.149` (`783` FP) | `0.012351` / `0.038698` |
-| **Temporal Transformer (Raw)** | **`0.765911`** | `0.951398` | `0.8400` / `0.7827` | `4.548` (`437` FP) | Uncalibrated (withheld) |
-| **Temporal Transformer (Fold-Local Platt OOF)** | **`0.765911`** | `0.951398` | `0.8400` / `0.7827` | `4.517` (`434` FP) | `0.007214` / **`0.000178`** |
-| **Meta-Fusion (`GBDT + Transformer` OOF)** | `0.762559` (Mean Fold `0.769105`) | **`0.952814`** | **`0.8464` / `0.7887`** | **`4.402`** (`423` FP) | **`0.007212`** / `0.001268` |
-
-Top-3,000 alert recall increases from `0.8390` (`2,251` positives, GBDT) to `0.9053` (`2,429` positives, Meta-Fusion) while cutting false positives at `0.50` by 46% (`783 -> 423`).
+4. **Calibration & Multi-Modal Meta-Fusion:** Out-of-fold transformer logits undergo fold-local Platt calibration and are combined with the frozen 128-feature GBDT ensemble under identical 5-fold customer-grouped splits (`src/ml/evaluation/benchmark_suite.py`, [`scripts/run_phase3_model_eval.py`](./scripts/run_phase3_model_eval.py)).
 
 ### 3. Temporal Motif Detection Engine (`src/ml/motifs/`)
 Configured via [`configs/motif_rules_v1.yaml`](./configs/motif_rules_v1.yaml) (cutoff `2025-06-30T23:59:59Z`, history start `2020-07-01T00:00:00Z`, `BANK_INTEREST` and negative postings isolated from gross flows):
@@ -725,7 +700,7 @@ Configured via [`configs/motif_rules_v1.yaml`](./configs/motif_rules_v1.yaml) (c
 
 ### 4. Multi-Bank FIH 2026 Engine (`src/fih26_engine/`)
 An offline cross-bank ML and graph pipeline built across **5 heterogeneous banks** (`D2A` Sahyadri National Bank, `D2B` Meridian Bank, `D2C` Unnati SFB, `D2D` Deccan Urban Co-op, `D2E` Swift Payments Bank) spanning `D1` Core Banking (`1,177,060` accounts / `1,151,692` eval accounts / `445.90M` transactions), `D3` Digital Channel Context, `D4` Lending & Deposits, `D5` Lite parity (`176,157` accounts verified 100% D1 subset with zero duplicate injection), and `S5` Scam Artefacts:
-- **Pipelines (`v3`–`v6`):** `emergency_opt/`, `emergency_ap/`, `fih26_ap_sprint/`, `rank1_sprint/`, `v4_breakthrough/` (directed cross-bank RRN graph & non-circular Track-B fraud money trail), `v5_private_dominance/` (D3 digital & shell mules, multigraph temporal GNN, PU-debiased variational Pareto), and `v6_godmode/` (sub-quarter boundary PPR, transductive semi-supervised models, Lagrangian Exact-AP Pareto calibration — [`reports/fih26_v6/v6_sprint_summary.json`](./reports/fih26_v6/v6_sprint_summary.json) reports `v6_FINAL_Selected_Core` Mean AUC `0.97821`, Clean AP `0.75822`, `11/11` protected SHA-256 match).
+- **Pipelines (`v3`–`v6`):** `emergency_opt/`, `emergency_ap/`, `fih26_ap_sprint/`, `rank1_sprint/`, `v4_breakthrough/` (directed cross-bank RRN graph & non-circular Track-B fraud money trail), `v5_private_dominance/` (D3 digital & shell mules, multigraph temporal GNN, PU-debiased variational Pareto), and `v6_godmode/` (sub-quarter boundary PPR, transductive semi-supervised models, and Lagrangian Pareto calibration).
 - **Adversarial Compliance Guards ([`src/fih26_engine/tests_leakage_and_compliance.py`](./src/fih26_engine/tests_leakage_and_compliance.py)):** Enforces `BANNED_DIRECT_ACCOUNT_FEATURES`, zero cross-fold PAN/mobile/Aadhaar/identity-cluster overlap (`max_folds == 1`), federated `D2` isolation (separating `xbnk_*` global signals), post-snapshot preservation (`60,418` rows), and `11/11` legacy SHA-256 verification.
 
 ### 5. Research Validation Engine (`src/research_engine/`)
@@ -785,7 +760,7 @@ flowchart LR
 - **Node.js & npm:** Node `20+` / `22+` (verified on `v22.14.0`) for building and running `frontend/`
 - **Git:** For repository operations and Decision Replay commit provenance
 - **Docker & Docker Compose (optional):** Required only for containerized PostgreSQL 16 + FastAPI deployment
-- **Hardware Baseline:** `16 GB` RAM recommended for full-corpus serving (`~965 MB` single-worker RSS for `160,153` indexed accounts) and DuckDB out-of-core graph/research jobs; `>= 8 GB` free disk enforced by research/FIH26 guardrails
+- **Hardware Baseline:** `16 GB` RAM recommended for full-corpus analytical serving and DuckDB out-of-core graph/research jobs; `>= 8 GB` free disk enforced by research/FIH26 guardrails
 - **Datasets & Model Artifacts (for full live serving):** Raw banking parquets (`data/`), feature matrices (`features/`), binary model weights (`models/*.pkl`), and FIH26 multi-bank data (`MULE_X_COMPLETE_DATA/`) are excluded via [`.gitignore`](./.gitignore). Without them, the backend still boots in `degraded` health mode and unit/contract tests that mock or isolate fixtures run cleanly.
 
 ---
@@ -1086,7 +1061,7 @@ docker compose logs -f backend
 | `./output` | `/app/output` | `rw` | Evaluation benchmarks, sensitivity cohorts, and drift reports |
 | `./configs` | `/app/configs` | `ro` | Versioned risk, motif, and prioritization YAML policies |
 
-> **Deployment Scaling Note:** [`docs/performance_benchmark_report.md`](./docs/performance_benchmark_report.md) documents that each worker loads `AccountStore` independently (`~965 MB` RSS per process). On Windows hosts (which lack copy-on-write `fork()`), running `N` Uvicorn workers multiplies RAM linearly (`~3.9 GB` for 4 workers). In production Linux containers, size container memory limits accordingly (`>= 2 GB` per worker) and place a reverse proxy (e.g., Nginx/Traefik) in front of both the backend (`:8000`) and the built static frontend bundle (`frontend/dist/`).
+> **Deployment Scaling Note:** Each backend worker loads `AccountStore` independently into process memory. On Windows hosts (which lack copy-on-write `fork()`), running `N` Uvicorn workers multiplies RAM consumption linearly. In production Linux containers, size container memory limits accordingly (`>= 2 GB` per worker) and place a reverse proxy (e.g., Nginx/Traefik) in front of both the backend (`:8000`) and the built static frontend bundle (`frontend/dist/`).
 
 ---
 
@@ -1109,9 +1084,9 @@ docker compose logs -f backend
 Full governance disclosures are maintained in [`docs/final_known_limitations.md`](./docs/final_known_limitations.md) and [`docs/phase3_report.md`](./docs/phase3_report.md):
 
 1. **Statistical Suspicion Is Not Legal Proof:** High model risk scores indicate statistical deviation from baseline behavior; they never authorize automated account freezes or statutory STR filings without corroborative evidence and human officer review.
-2. **Internal Cross-Validation vs. Untouched External Holdout:** All NFPC benchmarks (`0.95078` GBDT ROC-AUC, `0.76591` Transformer AP, `0.95281` Meta-Fusion ROC-AUC) come from 5-fold customer-grouped OOF over `96,091` labeled accounts; the `64,062` test accounts remain unlabelled and no post-July-2025 external ground-truth holdout is bundled.
-3. **Single-Institution Visibility Boundary:** In NFPC serving data, ~75.7% of counterparties (`CP_*`) and `6,827` `UNRESOLVED_INTERNAL_LOOKING` identifiers terminate visibility at the reporting bank's boundary (`AMBIGUOUS_FLOW`).
-4. **Pending External Practitioner Field Trial:** The Deterministic Next Verification Engine (`src/services/verification.py`) has `0%` duplicate actions and `100%` evidence linkage, but has not yet undergone a double-blind time-motion trial with certified CAMS officers; MULE-X makes no empirical claims of "hours saved."
+2. **Internal Cross-Validation vs. Untouched External Holdout:** Internal validation for NFPC models relies on 5-fold customer-grouped out-of-fold (OOF) cross-validation over `96,091` labeled accounts; the `64,062` test accounts remain unlabelled and no post-July-2025 external ground-truth holdout is bundled.
+3. **Single-Institution Visibility Boundary:** In NFPC serving data, external counterparties (`CP_*`) and unresolved internal-looking identifiers (`UNRESOLVED_INTERNAL_LOOKING`) terminate visibility at the reporting bank's boundary (`AMBIGUOUS_FLOW`).
+4. **Pending External Practitioner Field Trial:** The Deterministic Next Verification Engine (`src/services/verification.py`) enforces deterministic action deduplication and evidence linkage, but has not yet undergone a double-blind time-motion trial with certified CAMS officers; MULE-X makes no empirical claims of "hours saved."
 5. **Batch Analytical Backend (No Live CBS / WebSocket Stream):** Live monitoring (`/api/v1/operations/monitoring/feed`) operates via 15-second REST polling over Parquet/DuckDB snapshots and SQLAlchemy state rather than a live core banking event bus.
 6. **Tamper-Evident vs. Tamper-Proof Storage:** SHA-256 hash chaining (`audit_events`) and Decision Replay provide cryptographic *tamper-evidence*; physical *tamper-proof* WORM/HSM persistence requires deployment-level storage infrastructure.
 7. **No Automated CI/CD Pipeline Yet:** No `.github/workflows/` CI definitions are currently committed; test, lint, and type-check suites must be executed locally before opening pull requests.
