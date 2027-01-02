@@ -1,0 +1,17 @@
+candidate,eval,AP,AUC,Full_AP
+Sub1_baseline,H3_Clean,0.64764,0.9392,0.35377
+Equal_Prob_5H,H3_Clean,0.67785,0.94721,0.36614
+Equal_Rank_5H,H3_Clean,0.64987,0.94539,0.35598
+Norm_Rank_Pow2,H3_Clean,0.65009,0.94592,0.35612
+Weighted_Rank_5H,H3_Clean,0.66455,0.94688,0.35873
+OOF_Logit_Stack_5H,H3_Clean,0.68661,0.9468,0.35818
+OOF_L1_Logit_Stack_5H,H3_Clean,0.68678,0.94703,0.36031
+OOF_Logit_Stack_5H+Q+Bank,H3_Clean,0.69071,0.95415,0.42265
+Q5_q_lgb_et_only,Q5_Clean,0.67887,0.94741,
+Q5_q_cb_gpu_only,Q5_Clean,0.64416,0.93596,
+Q5_Q_Prob_Blend,Q5_Clean,0.68154,0.94775,
+Q5_Q_Rank_Blend,Q5_Clean,0.67149,0.94658,
+Q5_OOF_MetaStack_(Q+H+Bank),Q5_Clean,0.68882,0.94806,
+Q6_q_lgb_et_only,Q6_Clean,0.65576,0.94806,
+Q6_Q_Prob_Blend,Q6_Clean,0.65879,0.94811,
+Q6_OOF_MetaStack_(Q+H+Bank),Q6_Clean,0.66591,0.95116,

@@ -1,0 +1,7 @@
+label_table,d5_records,d1_d4_records,overlap_records,d5_unique_records,conflicting_records,overlap_pct
+mule_flags,1078,7015,1078,0,0,100.0
+alerts,44272,294853,44272,0,0,100.0
+liens,56033,348699,56033,0,0,100.0
+complaints,1784,12361,1784,0,0,100.0
+fraud_transactions_reported,6214,41638,6214,0,0,100.0
+credit_targets,1622,11105,1622,0,0,100.0

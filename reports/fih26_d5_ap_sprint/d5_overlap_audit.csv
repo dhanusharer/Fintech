@@ -1,0 +1,12 @@
+entity,d5_count,target_count,overlap_count,d5_unique,conflicts,overlap_pct,target
+accounts_total,176157,1177060,176157,0,0,100.0,D1
+sample_submission_mule_accounts,172260,1151692,172260,0,0,100.0,D1_sample_sub
+customers_total,166239,1020596,166239,0,0,100.0,D1
+accounts_linked_to_D3_devices,176157,1177060,45578,0,0,25.8735,D3
+customers_linked_to_D4_loans,166239,1020596,13587,0,0,8.1732,D4
+accounts_bank_D2A,72169,471949,70451,1718,0,97.6195,D2A
+accounts_bank_D2B,51220,336406,50192,1028,0,97.993,D2B
+accounts_bank_D2C,22746,136418,0,22746,0,0.0,D2C
+accounts_bank_D2D,8942,57800,8753,189,0,97.8864,D2D
+accounts_bank_D2E,21080,149119,0,21080,0,0.0,D2E
+transactions_harmonised_all_24m,67191279,445902945,67191279,0,0,100.0,D1_all_24m

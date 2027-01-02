@@ -7,6 +7,7 @@ Preserves original signed amounts while computing explicit debit/credit flows.
 from collections import OrderedDict
 from glob import glob
 from pathlib import Path
+import threading
 from typing import Any, Dict, List, Optional
 import pyarrow.dataset as ds
 import pandas as pd
@@ -40,21 +41,24 @@ class TransactionReader:
     def __init__(self, max_cache_size: int = 256):
         self._dataset: Optional[ds.Dataset] = None
         self._initialized: bool = False
+        self._lock: threading.RLock = threading.RLock()
         # LRU cache: (account_id, limit, start_date, end_date) -> pd.DataFrame
         self._cache: OrderedDict = OrderedDict()
         self._max_cache_size = max_cache_size
 
     def _ensure_dataset(self) -> ds.Dataset:
-        """Lazily initialize PyArrow multi-file dataset with schema inspection."""
+        """Lazily initialize PyArrow multi-file dataset with thread-safe double-checked locking."""
         if self._dataset is None:
-            txn_pattern = str(settings.data_dir / "transactions" / "batch-*" / "*.parquet")
-            files = sorted(glob(txn_pattern))
-            if not files:
-                raise TransactionQueryError(f"No transaction partition files found matching {txn_pattern}")
-            
-            logger.info(f"Initializing PyArrow transaction dataset across {len(files)} partitions...")
-            self._dataset = ds.dataset(files, format="parquet")
-            self._initialized = True
+            with self._lock:
+                if self._dataset is None:
+                    txn_pattern = str(settings.data_dir / "transactions" / "batch-*" / "*.parquet")
+                    files = sorted(glob(txn_pattern))
+                    if not files:
+                        raise TransactionQueryError(f"No transaction partition files found matching {txn_pattern}")
+
+                    logger.info(f"Initializing PyArrow transaction dataset across {len(files)} partitions...")
+                    self._dataset = ds.dataset(files, format="parquet")
+                    self._initialized = True
         return self._dataset
 
     def get_account_transactions(
@@ -70,9 +74,10 @@ class TransactionReader:
         Preserves original signed amounts (negative values indicate reversals/adjustments).
         """
         cache_key = (account_id, limit, start_date, end_date)
-        if cache_key in self._cache:
-            self._cache.move_to_end(cache_key)
-            return self._cache[cache_key].copy()
+        with self._lock:
+            if cache_key in self._cache:
+                self._cache.move_to_end(cache_key)
+                return self._cache[cache_key].copy()
 
         try:
             dataset = self._ensure_dataset()
@@ -105,9 +110,10 @@ class TransactionReader:
                 df = df.iloc[-limit:]  # retain most recent transactions up to limit
 
             # Update bounded LRU cache
-            if len(self._cache) >= self._max_cache_size:
-                self._cache.popitem(last=False)
-            self._cache[cache_key] = df.copy()
+            with self._lock:
+                if len(self._cache) >= self._max_cache_size:
+                    self._cache.popitem(last=False)
+                self._cache[cache_key] = df.copy()
 
             return df
 

@@ -1,0 +1,121 @@
+{
+  "registry_version": "model_registry_v2.2_frozen_claims",
+  "authoritative_model_name": "v7_GBDT_Ensemble",
+  "model_architecture": "Heterogeneous Gradient Boosted Decision Tree Weighted Ensemble",
+  "effective_date": "2026-11-24",
+  "dataset_snapshot_id": "RBIH_NFPC_PHASE_2_FROZEN_202611",
+  "temporal_cutoff": "2025-06-30T23:59:59Z",
+  "total_training_accounts": 96091,
+  "positive_class_prevalence": 0.02792,
+  "feature_version": "v4_128_leakage_free",
+  "active_feature_count": 128,
+  "calibration_version": "power_0.85",
+  "ensemble_weights": {
+    "lightgbm": 0.6,
+    "xgboost": 0.35,
+    "catboost": 0.05
+  },
+  "operating_thresholds": {
+    "optimal_f1_threshold": 0.46,
+    "standard_operating_threshold": 0.5,
+    "policy_tier_cutoffs": {
+      "CRITICAL": 0.85,
+      "HIGH": 0.7,
+      "MEDIUM": 0.4,
+      "LOW": 0.0
+    }
+  },
+  "authoritative_metrics": {
+    "discrimination_ranking": {
+      "authoritative_production_model_roc_auc": 0.95078,
+      "authoritative_production_model_average_precision": 0.74630,
+      "lightgbm_standalone_cv_roc_auc": 0.95274,
+      "lightgbm_standalone_cv_average_precision": 0.74281,
+      "fold_level_average_precision_distribution": {
+        "fold_1": 0.80374,
+        "fold_2": 0.68654,
+        "fold_3": 0.71240,
+        "fold_4": 0.74414,
+        "fold_5": 0.75880,
+        "mean": 0.74112,
+        "std_dev": 0.04485
+      },
+      "prevalence_baseline_average_precision": 0.02792,
+      "target_permutation_null_average_precision": 0.02848,
+      "target_permutation_null_roc_auc": 0.50657
+    },
+    "probabilistic_calibration": {
+      "calibration_method": "power_transform",
+      "power_exponent": 0.85,
+      "expected_calibration_error_ece": 0.00531,
+      "brier_score_loss": 0.01002,
+      "binary_log_loss": 0.04428
+    }
+  },
+  "reconciliation": {
+    "average_precision_lineage_and_reconciliation": {
+      "value_0_74630": "Authoritative Production Metric: Computed on the concatenated 96,091 out-of-fold blended predictions of the full 3-model weighted GBDT ensemble (0.60 LGB + 0.35 XGB + 0.05 CB) after power calibration.",
+      "value_0_74281": "Single-Model Ablation Baseline: Computed on the concatenated 96,091 out-of-fold predictions of the standalone LightGBM model from Model E of the 4-way feature ablation study.",
+      "value_0_74112": "Fold-Level Cross-Validation Distribution: Unweighted arithmetic mean of the five validation fold AP scores ([0.80374, 0.68654, 0.71240, 0.74414, 0.75880] / 5), with sample standard deviation +/- 0.04485. Differences between pooled AP (0.74630) and mean fold AP (0.74112) arise because AP is non-linear and sensitive to global rank concatenation across folds."
+    },
+    "roc_auc_divergence_explanation": "0.95274 represents single-model LightGBM 5-fold CV mean ROC-AUC. 0.95078 represents the full 3-model blended ensemble pooled OOF ROC-AUC across all 96,091 training accounts."
+  },
+  "frozen_model_claims_and_governance_boundaries": {
+    "validation_boundary": "Customer-grouped 5-fold cross-validation is an INTERNAL validation scheme. It must NOT be described as an untouched final holdout.",
+    "external_generalization_status": "External temporal generalization (post-July 2025 transactions) and cross-institution generalization remain UNVERIFIED and require prospective data.",
+    "expert_validation_status": "Verification engine rules are deterministically verified in software and aligned with banking frameworks, but formal double-blind user evaluation with external bank compliance officers remains PENDING.",
+    "sensitivity_extrapolation_status": "Population-weighted volume retention (94.43%) is an analytical model-based projection, NOT an exact census measurement of all transactions.",
+    "the_20pct_cliff_mechanism": "The rank-stability drop at 20% random masking is a deterministic threshold boundary effect of the abs(degree_delta) <= 15.0% rule in src/services/sensitivity.py, not a breakdown of model scoring.",
+    "separation_of_concerns": "Ranking discrimination (ROC-AUC / AP) evaluates alert triage ordering. Probabilistic calibration (ECE / Brier) evaluates confidence reliability. The two are distinct and reported separately."
+  },
+  "artifact_manifest": {
+    "lgb_models.pkl": {
+      "path": "models/lgb_models.pkl",
+      "sha256": "429b1435096d13c26290887e5e0dd85cdddd18f3d7ceb1fe3b183e199853d9d7",
+      "exists": true,
+      "size_bytes": 14255927
+    },
+    "xgb_models.pkl": {
+      "path": "models/xgb_models.pkl",
+      "sha256": "fd8b94e7863047b3d178655e4a97cd08fb6d3de45413774378f5f806efbabfdf",
+      "exists": true,
+      "size_bytes": 3383153
+    },
+    "cb_models.pkl": {
+      "path": "models/cb_models.pkl",
+      "sha256": "46f00241ac150ce241f765f5525e432c2bba8e48bce2b256c73be793146f2c0a",
+      "exists": true,
+      "size_bytes": 1980852
+    },
+    "feature_cols.pkl": {
+      "path": "models/feature_cols.pkl",
+      "sha256": "27df7fea6a683207ab1761dc8f5cdcc6ddfe8bbfc92f902088828dd37eb7a7ad",
+      "exists": true,
+      "size_bytes": 2571
+    },
+    "ensemble_weights.pkl": {
+      "path": "models/ensemble_weights.pkl",
+      "sha256": "95d9696228e73fa627800356e402c4ca55dbf1a94cbccf6b6ebf32ebfa2e6eb0",
+      "exists": true,
+      "size_bytes": 41
+    },
+    "best_threshold.pkl": {
+      "path": "models/best_threshold.pkl",
+      "sha256": "eb8a9aef66bf386390319a2e158516fb14cfc0a32192a0cdc96a452e0b27d756",
+      "exists": true,
+      "size_bytes": 21
+    },
+    "score_transform.pkl": {
+      "path": "models/score_transform.pkl",
+      "sha256": "9441f2a419b3167e0d940bf01befb1238fbed6df086902c505a29a307e13c74b",
+      "exists": true,
+      "size_bytes": 59
+    }
+  },
+  "serving_prediction_provenance": {
+    "path": "data/serving/account_predictions.parquet",
+    "sha256": "fbc279167ebd32251e54272e57e0af543357a4a9f1d1244294bd92e6e4d7b61b",
+    "total_accounts": 160153,
+    "inference_mode": "Live GBDT ensemble inference on 128 leakage-free features"
+  }
+}

@@ -25,7 +25,12 @@
 /features/
 /submissions/
 /catboost_info/
-/models/
+!/models/
+/models/*
+!/models/model_registry.json
+!/src/fih26_engine/models/
+!/src/fih26_engine/models/**
+!/reports/**/*.csv
 /output/*
 !/output/metrics.json
 !/output/analysis/

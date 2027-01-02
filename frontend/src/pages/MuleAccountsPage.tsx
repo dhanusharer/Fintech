@@ -42,13 +42,19 @@ export const MuleAccountsPage: React.FC = () => {
 
   useEffect(() => {
     const t = window.setTimeout(() => {
-      setDebouncedSearch(search);
-      setPage(1);
-      if (search.trim()) setSearchParams({ search: search.trim() });
-      else setSearchParams({});
+      const trimmed = search.trim();
+      setDebouncedSearch((prev) => {
+        if (prev !== trimmed) setPage(1);
+        return trimmed;
+      });
+      const currentParam = (searchParams.get('search') || '').trim();
+      if (currentParam !== trimmed) {
+        if (trimmed) setSearchParams({ search: trimmed }, { replace: true });
+        else setSearchParams({}, { replace: true });
+      }
     }, 240);
     return () => window.clearTimeout(t);
-  }, [search, setSearchParams]);
+  }, [search, searchParams, setSearchParams]);
 
   const { data, isLoading, isFetching } = useQuery({
     queryKey: ['mule-accounts-list', debouncedSearch, tierFilter, splitFilter, page],

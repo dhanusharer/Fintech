@@ -1,0 +1,6 @@
+fold_id,d1_accounts,d5_accounts,identity_clusters,d1_mules_all,d1_mules_h3,d5_mules_h3,xfold_account_overlap,xfold_customer_overlap,xfold_cluster_overlap,xfold_pan_overlap,xfold_mobile_overlap,xfold_aadhaar_overlap,d1_d5_duplicate_rows_added
+0,235230,34454,133786,1393.0,571.0,78.0,0,0,0,0,0,0,0
+1,235611,34403,133786,1467.0,611.0,102.0,0,0,0,0,0,0,0
+2,235338,34584,133783,1414.0,557.0,89.0,0,0,0,0,0,0,0
+3,235293,34334,133762,1369.0,586.0,98.0,0,0,0,0,0,0,0
+4,235588,34485,133785,1372.0,521.0,80.0,0,0,0,0,0,0,0
